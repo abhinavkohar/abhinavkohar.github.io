@@ -26,22 +26,25 @@ a { color: inherit; text-decoration: underline; text-decoration-color: #a9b6b2; 
 a:hover { color: var(--signal); text-decoration-color: currentColor; }
 :focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
 
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) min(44vw, 42rem); min-height: min(100svh, 56rem); border-bottom: 1px solid var(--ink); }
-.intro { display: flex; flex-direction: column; padding: 1.75rem 3rem 3rem var(--edge); }
+.hero { --h: min(100svh, 56rem, 61vw); display: grid; grid-template-columns: minmax(0, 1fr) auto; border-bottom: 1px solid var(--ink); }
+.intro { display: flex; flex-direction: column; min-height: var(--h); padding: 1.75rem 3rem 3rem var(--edge); }
+.shot { display: block; width: calc(var(--h) * .75); height: 100%; object-fit: cover; }
 nav { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
 nav a { text-decoration: none; }
 h1 { margin: 0 0 2rem; font-size: clamp(3.5rem, 8.6vw, 8.25rem); font-weight: 600; font-stretch: 112%; line-height: .9; letter-spacing: -.045em; }
-.who { display: grid; gap: 1.75rem 2.5rem; margin-top: auto; padding-top: 3rem; }
-.face { display: block; width: 8rem; height: auto; aspect-ratio: 1; object-fit: cover; object-position: 50% 100%; }
-@media (min-width: 64rem) {
-  .who { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
-  .face { order: 1; width: clamp(8rem, 12vw, 13rem); aspect-ratio: 480 / 941; }
-}
+.who { margin-top: auto; padding-top: 3rem; }
 .lead { max-width: 34ch; margin: 0; text-wrap: balance; font-size: clamp(1.25rem, 1.75vw, 1.6rem); line-height: 1.32; letter-spacing: -.01em; }
 .intro p:not(.lead) { max-width: 46ch; margin: 1rem 0 0; color: var(--muted); }
 .links { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin-top: 1.75rem; }
 
 .play { display: flex; flex-direction: column; margin: 0; border-left: 1px solid var(--ink); }
+@media (max-width: 111.99rem) {
+  .play { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); border-left: 0; border-top: 1px solid var(--ink); }
+  .play .field { order: 1; min-height: 30rem; }
+  .play figcaption { align-content: end; padding: 2rem 2rem 2.5rem var(--edge); border-top: 0; border-right: 1px solid var(--ink); font-size: 1.0625rem; }
+  .play button { display: block; margin: .6rem 0 0; }
+}
+@media (min-width: 112rem) { .hero { grid-template-columns: minmax(0, 1fr) auto minmax(18rem, 25vw); } }
 .field { position: relative; flex: 1; min-height: 22rem; background: #dfe6ff; }
 canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; touch-action: manipulation; }
 canvas:focus-visible { outline-offset: -3px; }
@@ -68,16 +71,19 @@ time, .when { color: var(--muted); }
 .what { font-weight: 500; text-wrap: pretty; }
 .more { color: var(--muted); }
 section > p { margin: 0; color: var(--muted); }
+.own { max-width: 14rem; text-wrap: balance; margin: .5rem 0 0; font-size: .9375rem; line-height: 1.4; color: var(--muted); }
 main { padding-bottom: 7rem; }
 .note { max-width: 84rem; margin: 0; padding: 2.5rem var(--edge) 0; color: var(--muted); }
 .note + section { padding-top: 2.5rem; }
 
 @media (max-width: 56rem) {
-  .hero { grid-template-columns: 1fr; min-height: 0; border-bottom: 0; }
-  .intro { padding-right: var(--edge); }
+  .hero { grid-template-columns: 1fr; border-bottom: 0; }
+  .intro { min-height: 0; padding-right: var(--edge); }
+  .shot { width: 100%; height: auto; }
   h1 { font-size: clamp(3.25rem, 17vw, 7rem); }
-  .play { border-left: 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
-  .field { flex: none; height: 24rem; }
+  .play { grid-template-columns: 1fr; border-top: 0; border-bottom: 1px solid var(--ink); }
+  .play .field { order: 0; min-height: 0; height: 24rem; }
+  .play figcaption { padding: 1rem var(--edge) 1.25rem; border-right: 0; border-top: 1px solid var(--ink); }
   section { grid-template-columns: 1fr; padding-top: 3.5rem; }
 }
 @media (max-width: 34rem) {
@@ -91,7 +97,6 @@ main { padding-bottom: 7rem; }
 <div class="intro">
 <nav aria-label="Sections"><a href="#work">Work</a><a href="#views">Views</a><a href="#news">News</a><a href="#talks">Talks</a><a href="#experience">Experience</a><a href="#publications">Publications</a><a href="#patents">Patents</a><a href="#blog">Blog</a></nav>
 <div class="who">
-<img class="face" src="portrait.jpg" width="480" height="941" alt="Abhinav Kohar in Yosemite Valley, with Half Dome behind him">
 <div>
 <h1>Abhinav Kohar</h1>
 <p class="lead">I lead the AI platform at SLB, putting AI agents to work across the energy industry.</p>
@@ -100,6 +105,7 @@ main { padding-bottom: 7rem; }
 </div>
 </div>
 </div>
+<img class="shot" src="photo.jpg" width="1080" height="1440" fetchpriority="high" alt="Abhinav Kohar in a Yosemite meadow, with Half Dome behind him">
 <figure class="play">
 <div class="field"><canvas id="net" tabindex="0" role="application" aria-label="A small neural network colors this area by what it believes. Use the arrow keys to move and Enter to tell it that it is wrong."></canvas></div>
 <figcaption><p>A real neural network, learning in your browser. <span class="mouse">Click</span><span class="touch">Tap</span> anywhere to tell it that it’s wrong, and watch it change its mind.</p><p><output id="score">Learning…</output> <button id="again" type="button">Start over</button></p></figcaption>
@@ -120,7 +126,7 @@ main { padding-bottom: 7rem; }
 </section>
 
 <section id="views">
-<h2>What I think</h2>
+<div><h2>What I think</h2><p class="own">Views here are my own, not my employer’s.</p></div>
 <ul class="say">
 <li><p>If your agent works only when the prompt is perfect, you don’t have an agent. You have a demo.</p><a href="https://www.linkedin.com/feed/update/urn:li:activity:7467940052359315457/">On agents in production</a></li>
 <li><p>The companies that win the next five years won’t be the ones deploying the most AI. They’ll be the ones who make every layer earn its keep.</p><a href="https://www.linkedin.com/feed/update/urn:li:activity:7465063012706672641/">On the cost of AI</a></li>
@@ -206,8 +212,10 @@ main { padding-bottom: 7rem; }
 </section>
 
 <section id="blog">
-<h2>Blog</h2>
-<p>Coming soon.</p>
+<div><h2>Blog</h2><p class="own">Views here are my own, not my employer’s.</p></div>
+<ul>
+<li><time datetime="2026-12">Dec 2026</time><div><a class="what" href="blog/mental-models/">Five mental models for engineering leaders</a><div class="more">Five charts you can set to your own team, from AI coding tools to platform budgets</div></div></li>
+</ul>
 </section>
 </main>
 
