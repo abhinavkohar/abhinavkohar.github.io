@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>From tokens to barrels</title>
+<title>Generative AI ROI in Oil and Gas: From Tokens to Barrels</title>
 <meta name="author" content="Abhinav Kohar">
-<meta name="description" content="Generative AI could be worth $37 billion a year to oil and gas by 2030. Five charts on where the money is and what stands in the way.">
+<meta name="description" content="Generative AI could be worth $37 billion a year to oil and gas by 2030. Five interactive charts from new AI research show the return and what blocks it.">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://abhinavkohar.github.io/blog/tokens-to-barrels/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Abhinav Kohar">
@@ -16,8 +17,14 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="From tokens to barrels, beside one hundred dots stacked in the shape of a forecast">
+<meta property="article:published_time" content="2026-12-24T17:22:39-06:00">
+<meta property="article:author" content="https://abhinavkohar.github.io/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%232446e0' d='M0 0h32v32H0z'/%3E%3Ccircle cx='16' cy='16' r='7.5' fill='%2316289a' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/mona-sans@5.3.1/files/mona-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"From tokens to barrels","description":"Generative AI could be worth $37 billion a year to oil and gas by 2030. Five interactive charts from new AI research show the return and what blocks it.","image":"https://abhinavkohar.github.io/blog/tokens-to-barrels/share.jpg","datePublished":"2026-12-24T17:22:39-06:00","dateModified":"2026-12-24T17:48:00-06:00","inLanguage":"en","mainEntityOfPage":"https://abhinavkohar.github.io/blog/tokens-to-barrels/","author":{"@type":"Person","@id":"https://abhinavkohar.github.io/#abhinav-kohar","name":"Abhinav Kohar","url":"https://abhinavkohar.github.io/","jobTitle":"Head of AI Platform","worksFor":{"@type":"Organization","name":"SLB"}},"keywords":["generative AI","AI research","return on investment","oil and gas","AI agents"]}
+</script>
 <style>
 @font-face { font-family: "Mona Sans"; font-weight: 200 900; font-stretch: 75% 125%; font-display: swap; src: url(https://cdn.jsdelivr.net/npm/@fontsource-variable/mona-sans@5.3.1/files/mona-sans-latin-wdth-normal.woff2) format("woff2"); }
 :root { --ink: #1c2b2a; --muted: #586765; --rule: #dfe5e2; --signal: #2446e0; --deep: #16289a; --quiet: #8a9793; --edge: clamp(1.25rem, 5vw, 5rem); }
@@ -33,7 +40,7 @@ nav a { font-size: 1.0625rem; text-decoration: none; }
 h1 { max-width: 15ch; margin: clamp(3.5rem, 12vh, 7rem) 0 1.75rem; font-size: clamp(2.75rem, 6.6vw, 6.25rem); font-weight: 600; font-stretch: 112%; line-height: .95; letter-spacing: -.045em; text-wrap: balance; }
 .dek { max-width: 34ch; margin: 0; font-size: clamp(1.25rem, 1.75vw, 1.6rem); line-height: 1.32; letter-spacing: -.01em; text-wrap: balance; }
 .meta { margin: 1rem 0 0; font-size: .9375rem; color: var(--muted); }
-.meta time { margin-right: 1.25rem; }
+.meta time, .meta span { margin-right: 1.25rem; }
 
 section { display: grid; grid-template-columns: minmax(9rem, 1fr) minmax(0, 3fr); gap: 1rem 2rem; max-width: 84rem; padding: 5.5rem var(--edge) 0; }
 h2 { position: sticky; top: 2rem; align-self: start; margin: 0; font-size: 1.375rem; font-weight: 600; line-height: 1.2; letter-spacing: -.015em; }
@@ -75,6 +82,9 @@ svg .clear { paint-order: stroke; stroke: #fff; stroke-width: 6px; stroke-linejo
 .tip b { font-weight: 600; }
 .tip span { color: var(--muted); }
 figcaption { margin-top: 1rem; font-size: .9375rem; line-height: 1.45; color: var(--muted); }
+.more { max-width: 40rem; margin: 0; padding: 0; list-style: none; }
+.more li { padding: .7rem 0; border-top: 1px solid var(--rule); }
+.more li:first-child { padding-top: 0; border-top: 0; }
 main { padding-bottom: 7rem; }
 
 @media (max-width: 75rem) { #forecast .now { min-height: 2.5em; } }
@@ -92,14 +102,14 @@ main { padding-bottom: 7rem; }
 <nav><a href="../../">Abhinav Kohar</a></nav>
 <h1>From tokens to barrels</h1>
 <p class="dek">I put generative AI’s value to oil and gas at $37 billion a year by 2030, up from about $2 billion in 2025.</p>
-<p class="meta"><time datetime="2026-12-24">December 24, 2026</time> The main ideas from <a href="https://www.preprints.org/manuscript/202611.2610">my paper</a>. Views here are my own, not my employer’s.</p>
+<p class="meta"><time datetime="2026-12-24">December 24, 2026</time> <span>Generative AI research</span> The main ideas from <a href="https://www.preprints.org/manuscript/202611.2610">my paper</a>. Views here are my own, not my employer’s.</p>
 </header>
 
 <main>
 <section>
 <h2>The record</h2>
 <div class="text">
-<p class="claim">Few of the dollars are generative</p>
+<h3 class="claim">Few of the dollars are generative</h3>
 <p>I went through the claims oil companies have made about AI since 2023. Five companies put a dollar figure on theirs, led by Aramco with $1.8 billion for 2024.</p>
 <figure class="chart" id="record">
 <p class="now" aria-live="polite"></p>
@@ -116,7 +126,7 @@ main { padding-bottom: 7rem; }
 <section>
 <h2>Saved hours</h2>
 <div class="text">
-<p class="claim">Decide where the saved time goes</p>
+<h3 class="claim">Decide where the saved time goes</h3>
 <p>Programmers with an AI assistant finished a task 56% faster in one trial. Yet MIT researchers found that 5% of organizations had put enterprise generative AI tools into production. I read that gap as a capture problem. Saved time turns into cash when you redesign the work around it.</p>
 <p>Give an analyst an AI assistant. It can help with about 16 hours of a 40-hour week and save a quarter of them, so four hours come free. Picture Friday afternoon.</p>
 <p>You earn on the hours you put to other work. My model assumes you manage 40%, which nets $2,200 a year after you pay for the tool.</p>
@@ -137,7 +147,7 @@ main { padding-bottom: 7rem; }
 <section>
 <h2>Token prices</h2>
 <div class="text">
-<p class="claim">Cheaper tokens won’t fix the return</p>
+<h3 class="claim">Cheaper tokens won’t fix the return</h3>
 <p>The price of GPT-3.5-level AI fell from $20 to 7 cents per million tokens between late 2022 and late 2024. Published estimates of the return on AI still sit near $3 for each $1 spent.</p>
 <p>Tokens are one line on your AI bill. You also pay people to connect systems, clean data and change how teams work. Say tokens are a fifth of the bill, then let the price fall another 286-fold.</p>
 <figure class="chart" id="price">
@@ -156,7 +166,7 @@ main { padding-bottom: 7rem; }
 <section>
 <h2>The forecast</h2>
 <div class="text">
-<p class="claim">$37 billion a year, give or take ten</p>
+<h3 class="claim">$37 billion a year, give or take ten</h3>
 <p>I ran a model 200,000 times and let each input vary within a range. Eight runs in ten land between $27 billion and $46 billion a year by 2030. That spread comes from the inputs alone, so the true uncertainty is wider. This page runs the same model, and you can change the two inputs that move it most.</p>
 <figure class="chart" id="forecast">
 <p class="now" aria-live="polite"></p>
@@ -175,7 +185,7 @@ main { padding-bottom: 7rem; }
 <section>
 <h2>Where it sits</h2>
 <div class="text">
-<p class="claim">Put operations ahead of office work</p>
+<h3 class="claim">Put operations ahead of office work</h3>
 <p>Subsurface, production and drilling hold more than half of the 2030 value. Enterprise functions such as tax, finance and software hold $2.9 billion.</p>
 <figure class="chart" id="areas">
 <p class="now" aria-live="polite"></p>
@@ -202,6 +212,13 @@ main { padding-bottom: 7rem; }
 <p><a href="https://www.preprints.org/manuscript/202611.2610">From Tokens to Barrels</a> lists the source for each figure, the model inputs, and seven predictions you can check by 2028. It is a preprint, so it has not been through peer review yet.</p>
 <p>I work at SLB, which sells AI software to oil and gas companies. The company figures here come from public sources.</p>
 </div>
+</section>
+<section>
+<h2>Keep reading</h2>
+<ul class="more">
+<li><a href="../ai-startup-investment-theses-2027/">Five AI startup investment theses for 2027 and beyond</a></li>
+<li><a href="../mental-models/">Five mental models for engineering leaders</a></li>
+</ul>
 </section>
 </main>
 
