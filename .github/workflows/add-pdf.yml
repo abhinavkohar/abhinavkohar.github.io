@@ -1,0 +1,20 @@
+name: Add paper PDF
+on:
+  push:
+    paths: [".github/workflows/add-pdf.yml"]
+permissions:
+  contents: write
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -fsSL --retry 3 -o methane/methane-leak-quantification.pdf https://zenodo.org/records/24695051/files/methane.pdf
+          echo "03e0ee99a0367056d2d4e53c7307b333  methane/methane-leak-quantification.pdf" | md5sum -c
+          touch .nojekyll
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add methane .nojekyll
+          git commit -m "Add Methane paper PDF"
+          git push
