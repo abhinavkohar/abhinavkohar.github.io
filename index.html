@@ -21,7 +21,14 @@ a:hover { color: var(--signal); text-decoration-color: currentColor; }
 nav { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
 nav a { text-decoration: none; }
 h1 { margin: auto 0 0; padding-top: 3rem; font-size: clamp(3.5rem, 8.6vw, 8.25rem); font-weight: 600; font-stretch: 112%; line-height: .9; letter-spacing: -.045em; }
-.lead { max-width: 34ch; margin: 2rem 0 0; font-size: clamp(1.25rem, 1.75vw, 1.6rem); line-height: 1.32; letter-spacing: -.01em; }
+.bio { display: grid; gap: 1.75rem 2.5rem; margin-top: 2rem; }
+.face { width: 7.5rem; aspect-ratio: 1; overflow: hidden; }
+.face img { display: block; width: 183%; max-width: none; height: auto; margin: -43% 0 0 -22%; }
+@media (min-width: 64rem) {
+  .bio { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+  .face { order: 1; width: clamp(8rem, 12vw, 12rem); }
+}
+.lead { max-width: 34ch; margin: 0; font-size: clamp(1.25rem, 1.75vw, 1.6rem); line-height: 1.32; letter-spacing: -.01em; }
 .intro p:not(.lead) { max-width: 46ch; margin: 1rem 0 0; color: var(--muted); }
 .links { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin-top: 1.75rem; }
 
@@ -69,9 +76,14 @@ main { padding-bottom: 7rem; }
 <div class="intro">
 <nav aria-label="Sections"><a href="#news">News</a><a href="#experience">Experience</a><a href="#publications">Publications</a><a href="#patents">Patents</a><a href="#blog">Blog</a></nav>
 <h1>Abhinav Kohar</h1>
+<div class="bio">
+<div class="face"><img src="https://avatars.githubusercontent.com/u/9128229?v=4&amp;s=460" width="460" height="460" alt="Abhinav Kohar, smiling, outdoors"></div>
+<div>
 <p class="lead">I run the AI platform at SLB. My org builds Lumi™ AI and Tela™, the systems that put agentic AI into energy operations.</p>
 <p>Before this, I led SLB’s AI Hub for the Americas. What I want to build next is autonomous systems and physical AI.</p>
 <div class="links"><a href="https://www.linkedin.com/in/abhinav-kohar/">LinkedIn</a><a href="https://scholar.google.com/citations?user=58RCAO0AAAAJ">Google Scholar</a><a href="https://github.com/abhinavkohar">GitHub</a></div>
+</div>
+</div>
 </div>
 <figure class="log">
 <div class="tracks" aria-hidden="true"><span>Gamma ray<small>API</small></span><span class="depth">Depth<small>m</small></span><span>Resistivity<small>ohm-m</small></span><span>Density<small>g/cm³</small></span></div>
