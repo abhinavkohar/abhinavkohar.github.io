@@ -59,6 +59,8 @@ time, .when { color: var(--muted); }
 .more { color: var(--muted); }
 section > p { margin: 0; color: var(--muted); }
 main { padding-bottom: 7rem; }
+.note { max-width: 84rem; margin: 0; padding: 2.5rem var(--edge) 0; color: var(--muted); }
+.note + section { padding-top: 2.5rem; }
 
 @media (max-width: 56rem) {
   .hero { grid-template-columns: 1fr; min-height: 0; border-bottom: 0; }
@@ -77,7 +79,7 @@ main { padding-bottom: 7rem; }
 <body>
 <header class="hero">
 <div class="intro">
-<nav aria-label="Sections"><a href="#work">Work</a><a href="#views">Views</a><a href="#news">News</a><a href="#experience">Experience</a><a href="#publications">Publications</a><a href="#patents">Patents</a><a href="#blog">Blog</a></nav>
+<nav aria-label="Sections"><a href="#work">Work</a><a href="#views">Views</a><a href="#news">News</a><a href="#talks">Talks</a><a href="#experience">Experience</a><a href="#publications">Publications</a><a href="#patents">Patents</a><a href="#blog">Blog</a></nav>
 <div class="who">
 <img class="face" src="portrait.jpg" width="480" height="941" alt="Abhinav Kohar in Yosemite Valley, with Half Dome behind him">
 <div>
@@ -95,6 +97,8 @@ main { padding-bottom: 7rem; }
 </header>
 
 <main>
+<p class="note">Below is a partial list of my work.</p>
+
 <section id="work">
 <h2>What I lead</h2>
 <ul class="wide">
@@ -121,6 +125,21 @@ main { padding-bottom: 7rem; }
 <li><time datetime="2022-10">Oct 2022</time><div><a class="what" href="https://www.linkedin.com/feed/update/urn:li:activity:6982706932998402048/">Discover a career without limits</a><div class="more">SLB video</div></div></li>
 <li><time datetime="2018-09">Sep 2018</time><div><a class="what" href="https://siebelschool.illinois.edu/news/five-leading-illinois-cs-students-named-2019-siebel-scholars">Five leading Illinois CS students named 2019 Siebel Scholars</a><div class="more">University of Illinois</div></div></li>
 <li><time datetime="2013-10">Oct 2013</time><div><a class="what" href="https://www.daijiworld.com/news/newsDisplay.aspx?newsID=197634">President awards medals to IIT-Patna toppers</a><div class="more">IANS, via Daijiworld</div></div></li>
+</ul>
+</section>
+
+<section id="talks">
+<h2>Invited talks</h2>
+<ul>
+<li><time datetime="2024-12">Dec 2024</time><div><a class="what" href="https://www.globalbigdataconference.com/virtual/global-artificial-intelligence-conference/schedule-144.html">Operationalizing Generative AI applications</a><div class="more">Talk, Global Artificial Intelligence Virtual Conference</div></div></li>
+<li><time datetime="2024-11">Nov 2024</time><div><a class="what" href="https://aicorespot.io/the-future-of-work-ai-influence-on-digital-workforce-transformation/">AI-Powered Workspaces: Driving Innovation and Efficiency</a><div class="more">Panel, The Future of Work, AICorespot</div></div></li>
+<li><time datetime="2024-10">Oct 2024</time><div><a class="what" href="https://www.linkedin.com/feed/update/urn:li:activity:7256784441312698370/">Harnessing Generative AI for Enhanced Developer Productivity at Scale</a><div class="more">Keynote fireside chat, AI Tech Stack World Series, Los Angeles</div></div></li>
+<li><time datetime="2024-10">Oct 2024</time><div><a class="what" href="https://www.linkedin.com/feed/update/urn:li:activity:7251988501796147201/">Operationalizing a Next-Generation GenAI Platform</a><div class="more">Talk and panel, Generative AI Week, Atlanta</div></div></li>
+<li><time datetime="2023-10">Oct 2023</time><div><a class="what" href="https://www.joinideas.org/ai2023/">AI and Its Application</a><div class="more">Panel, IDEAS Global AI Conference, Los Angeles</div></div></li>
+<li><time datetime="2023-09">Sep 2023</time><div><a class="what" href="https://www.globalbigdataconference.com/virtual/global-artificial-intelligence-conference/schedule-139.html">The Future of AI: Unlocking the Power of Large Language Models</a><div class="more">Talk, Global Artificial Intelligence Virtual Conference</div></div></li>
+<li><time datetime="2023-05">May 2023</time><div><a class="what" href="https://www.linkedin.com/feed/update/urn:li:activity:7067162764342956034/">Advances in Edge AI</a><div class="more">Talk and NLP panel, AI &amp; Big Data Expo North America, Santa Clara</div></div></li>
+<li><time datetime="2023-04">Apr 2023</time><div><span class="what">Reinforcement learning and its applications</span><div class="more">Webinar, International Data Engineering and Science Association</div></div></li>
+<li><time datetime="2022">2022</time><div><a class="what" href="https://www.youtube.com/watch?v=WblMx3VAhCs">Edge Computing and AI for Operational Efficiency and Production</a><div class="more">Talk, The AI Summit and IoT World, Austin</div></div></li>
 </ul>
 </section>
 
