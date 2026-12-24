@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Abhinav Kohar</title>
-<meta name="description" content="Abhinav Kohar runs the AI platform at SLB. Experience, publications, patents and news.">
+<title>Abhinav Kohar, Head of AI Platform at SLB</title>
+<meta name="description" content="Abhinav Kohar leads the AI platform at SLB, putting AI agents to work across the energy industry. Views, news, publications and patents.">
 <link rel="canonical" href="https://abhinavkohar.github.io/">
 <style>
 @font-face { font-family: "Mona Sans"; font-weight: 200 900; font-stretch: 75% 125%; font-display: swap; src: url(https://cdn.jsdelivr.net/npm/@fontsource-variable/mona-sans@5.3.1/files/mona-sans-latin-wdth-normal.woff2) format("woff2"); }
@@ -20,28 +20,26 @@ a:hover { color: var(--signal); text-decoration-color: currentColor; }
 .intro { display: flex; flex-direction: column; padding: 1.75rem 3rem 3rem var(--edge); }
 nav { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
 nav a { text-decoration: none; }
-h1 { margin: auto 0 0; padding-top: 3rem; font-size: clamp(3.5rem, 8.6vw, 8.25rem); font-weight: 600; font-stretch: 112%; line-height: .9; letter-spacing: -.045em; }
-.bio { display: grid; gap: 1.75rem 2.5rem; margin-top: 2rem; }
-.face { width: 7.5rem; aspect-ratio: 1; overflow: hidden; }
-.face img { display: block; width: 183%; max-width: none; height: auto; margin: -43% 0 0 -22%; }
+h1 { margin: 0 0 2rem; font-size: clamp(3.5rem, 8.6vw, 8.25rem); font-weight: 600; font-stretch: 112%; line-height: .9; letter-spacing: -.045em; }
+.who { display: grid; gap: 1.75rem 2.5rem; margin-top: auto; padding-top: 3rem; }
+.face { display: block; width: 8rem; height: auto; aspect-ratio: 1; object-fit: cover; object-position: 50% 100%; }
 @media (min-width: 64rem) {
-  .bio { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
-  .face { order: 1; width: clamp(8rem, 12vw, 12rem); }
+  .who { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+  .face { order: 1; width: clamp(8rem, 12vw, 13rem); aspect-ratio: 480 / 941; }
 }
-.lead { max-width: 34ch; margin: 0; font-size: clamp(1.25rem, 1.75vw, 1.6rem); line-height: 1.32; letter-spacing: -.01em; }
+.lead { max-width: 34ch; margin: 0; text-wrap: balance; font-size: clamp(1.25rem, 1.75vw, 1.6rem); line-height: 1.32; letter-spacing: -.01em; }
 .intro p:not(.lead) { max-width: 46ch; margin: 1rem 0 0; color: var(--muted); }
 .links { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin-top: 1.75rem; }
 
-.log { display: flex; flex-direction: column; margin: 0; border-left: 1px solid var(--ink); }
-.tracks { display: grid; grid-template-columns: 34fr 8fr 26fr 32fr; padding: 1.75rem 0 .6rem; border-bottom: 1px solid var(--ink); font-size: .875rem; font-stretch: 85%; line-height: 1.3; }
-.tracks span { padding-left: .75rem; }
-.tracks .depth { padding: 0; text-align: center; }
-.tracks small { display: block; font-size: inherit; color: var(--muted); }
-.plot { position: relative; flex: 1; min-height: 22rem; }
-canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: ns-resize; touch-action: pan-y; }
+.play { display: flex; flex-direction: column; margin: 0; border-left: 1px solid var(--ink); }
+.field { position: relative; flex: 1; min-height: 22rem; background: #dfe6ff; }
+canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; touch-action: manipulation; }
 canvas:focus-visible { outline-offset: -3px; }
-figcaption { padding: .8rem 1rem 1rem .75rem; border-top: 1px solid var(--ink); font-size: .875rem; line-height: 1.4; color: var(--muted); }
-output { color: var(--signal); }
+figcaption { display: grid; gap: .35rem; padding: .9rem 1rem 1rem; border-top: 1px solid var(--ink); font-size: .9375rem; line-height: 1.4; color: var(--muted); }
+figcaption p { margin: 0; }
+output { color: var(--ink); }
+button { margin-left: .75rem; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-decoration-color: #a9b6b2; text-underline-offset: .22em; cursor: pointer; }
+button:hover { color: var(--signal); }
 .touch { display: none; }
 @media (hover: none) { .touch { display: inline; } .mouse { display: none; } }
 
@@ -50,6 +48,12 @@ h2 { margin: 0; font-size: 1.375rem; font-weight: 600; line-height: 1.2; letter-
 ul { margin: 0; padding: 0; list-style: none; }
 li { display: grid; grid-template-columns: 7rem minmax(0, 40rem); gap: 0 1.5rem; padding: .85rem 0; border-top: 1px solid var(--rule); }
 li:first-child { padding-top: 0; border-top: 0; }
+.say li { display: block; max-width: 48rem; padding: 1.75rem 0; }
+.say li:first-child { padding-top: 0; }
+.say p { margin: 0 0 .6rem; font-size: clamp(1.375rem, 2.1vw, 1.875rem); font-weight: 500; line-height: 1.25; letter-spacing: -.02em; text-wrap: pretty; }
+.say a { color: var(--muted); }
+.say a:hover { color: var(--signal); }
+.wide li { grid-template-columns: 14rem minmax(0, 33rem); }
 time, .when { color: var(--muted); }
 .what { font-weight: 500; text-wrap: pretty; }
 .more { color: var(--muted); }
@@ -59,14 +63,13 @@ main { padding-bottom: 7rem; }
 @media (max-width: 56rem) {
   .hero { grid-template-columns: 1fr; min-height: 0; border-bottom: 0; }
   .intro { padding-right: var(--edge); }
-  h1 { font-size: clamp(3.25rem, 17vw, 7rem); padding-top: 4.5rem; }
-  .log { border-left: 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
-  .tracks { padding-top: .8rem; }
-  .plot { flex: none; height: 26rem; }
+  h1 { font-size: clamp(3.25rem, 17vw, 7rem); }
+  .play { border-left: 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+  .field { flex: none; height: 24rem; }
   section { grid-template-columns: 1fr; padding-top: 3.5rem; }
 }
 @media (max-width: 34rem) {
-  li { grid-template-columns: 1fr; }
+  li, .wide li { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
@@ -74,25 +77,43 @@ main { padding-bottom: 7rem; }
 <body>
 <header class="hero">
 <div class="intro">
-<nav aria-label="Sections"><a href="#news">News</a><a href="#experience">Experience</a><a href="#publications">Publications</a><a href="#patents">Patents</a><a href="#blog">Blog</a></nav>
-<h1>Abhinav Kohar</h1>
-<div class="bio">
-<div class="face"><img src="https://avatars.githubusercontent.com/u/9128229?v=4&amp;s=460" width="460" height="460" alt="Abhinav Kohar, smiling, outdoors"></div>
+<nav aria-label="Sections"><a href="#work">Work</a><a href="#views">Views</a><a href="#news">News</a><a href="#experience">Experience</a><a href="#publications">Publications</a><a href="#patents">Patents</a><a href="#blog">Blog</a></nav>
+<div class="who">
+<img class="face" src="portrait.jpg" width="480" height="941" alt="Abhinav Kohar in Yosemite Valley, with Half Dome behind him">
 <div>
-<p class="lead">I run the AI platform at SLB. My org builds Lumi™ AI and Tela™, the systems that put agentic AI into energy operations.</p>
-<p>Before this, I led SLB’s AI Hub for the Americas. What I want to build next is autonomous systems and physical AI.</p>
+<h1>Abhinav Kohar</h1>
+<p class="lead">I lead the AI platform at SLB, putting AI agents to work across the energy industry.</p>
+<p>My org builds Lumi™ AI and Tela™ and spans 10 countries. What I want to build next is autonomous systems and physical AI.</p>
 <div class="links"><a href="https://www.linkedin.com/in/abhinav-kohar/">LinkedIn</a><a href="https://scholar.google.com/citations?user=58RCAO0AAAAJ">Google Scholar</a><a href="https://github.com/abhinavkohar">GitHub</a></div>
 </div>
 </div>
 </div>
-<figure class="log">
-<div class="tracks" aria-hidden="true"><span>Gamma ray<small>API</small></span><span class="depth">Depth<small>m</small></span><span>Resistivity<small>ohm-m</small></span><span>Density<small>g/cm³</small></span></div>
-<div class="plot"><canvas id="log" tabindex="0" role="slider" aria-orientation="vertical" aria-label="Depth of the hidden stretch of the density curve" aria-valuemin="1200" aria-valuemax="1480" aria-valuenow="1303"></canvas></div>
-<figcaption>A synthetic well log. <span class="mouse">Move over it</span><span class="touch">Tap it</span> to hide a stretch of density, and this page predicts the gap from the other two curves. <output id="miss"></output></figcaption>
+<figure class="play">
+<div class="field"><canvas id="net" tabindex="0" role="application" aria-label="A small neural network colors this area by what it believes. Use the arrow keys to move and Enter to tell it that it is wrong."></canvas></div>
+<figcaption><p>A real neural network, learning in your browser. <span class="mouse">Click</span><span class="touch">Tap</span> anywhere to tell it that it’s wrong, and watch it change its mind.</p><p><output id="score">Learning…</output> <button id="again" type="button">Start over</button></p></figcaption>
 </figure>
 </header>
 
 <main>
+<section id="work">
+<h2>What I lead</h2>
+<ul class="wide">
+<li><span class="what">Agent Hub</span><div class="more">Memory, tools, state, and a production backend for AI agents. More than 26 internal teams build on it.</div></li>
+<li><span class="what">Generative AI app builder</span><div class="more">Orchestration, guardrails, vector databases, and a hub of language models.</div></li>
+<li><span class="what">Foundation models</span><div class="more">Trained on seismic, time series, and well log data.</div></li>
+<li><span class="what">AI in production</span><div class="more">ModelOps, LLMOps, and observability for models running in production.</div></li>
+</ul>
+</section>
+
+<section id="views">
+<h2>What I think</h2>
+<ul class="say">
+<li><p>If your agent works only when the prompt is perfect, you don’t have an agent. You have a demo.</p><a href="https://www.linkedin.com/feed/update/urn:li:activity:7467940052359315457/">On agents in production</a></li>
+<li><p>The companies that win the next five years won’t be the ones deploying the most AI. They’ll be the ones who make every layer earn its keep.</p><a href="https://www.linkedin.com/feed/update/urn:li:activity:7465063012706672641/">On the cost of AI</a></li>
+<li><p>Generative AI could be worth $37 billion a year to oil and gas by 2030.</p><a href="https://www.preprints.org/manuscript/202611.2610">From my paper, From Tokens to Barrels</a></li>
+</ul>
+</section>
+
 <section id="news">
 <h2>Featured and in the news</h2>
 <ul>
@@ -106,7 +127,7 @@ main { padding-bottom: 7rem; }
 <section id="experience">
 <h2>Experience</h2>
 <ul>
-<li><span class="when">2024–now</span><div><span class="what">Head of AI Platform, SLB</span><div class="more">Agent infrastructure, a generative AI app builder, ModelOps, and foundation models for seismic, time series, and well log data. The team spans 10 countries.</div></div></li>
+<li><span class="when">2024–now</span><div><span class="what">Head of AI Platform, SLB</span><div class="more">Lead the org behind Lumi™ AI and Tela™: team leads, data scientists, engineers, and product managers across 10 countries.</div></div></li>
 <li><span class="when">2019–2024</span><div><span class="what">Head of AI Hub, Americas, SLB</span><div class="more">Grew the org from 10 to 52. Built equipment health, methane leak detection, contract analytics, and supply chain products.</div></div></li>
 <li><span class="when">2020–2023</span><div><span class="what">Community leader, SLB</span><div class="more">Led the AI special interest group, the IT and software community, and the knowledge management community, a year each.</div></div></li>
 <li><span class="when">2017–2019</span><div><span class="what">Graduate Research Assistant, University of Illinois Urbana-Champaign</span><div class="more">Deep learning for non-uniform, high-frequency time series, advised by Jian Peng and Justin Sirignano.</div></div></li>
@@ -132,6 +153,7 @@ main { padding-bottom: 7rem; }
 <ul>
 <li><span class="when">2026</span><div><a class="what" href="https://www.preprints.org/manuscript/202611.2610">From Tokens to Barrels: The Real Return on Generative AI in Oil and Gas (2021–2026) and Where the Next $37 Billion a Year Will Come From</a><div class="more">Preprints.org</div></div></li>
 <li><span class="when">2026</span><div><a class="what" href="https://www.preprints.org/manuscript/202610.3125">Machine Learning, Foundation Models, Skills, and Agents in the Energy Industry: A Systematic, Evidence-Graded Survey</a><div class="more">Preprints.org</div></div></li>
+<li><span class="when">2026</span><div><span class="what">DimWeight-AI: Automated Dimension and Weight Extraction from Engineering Drawings</span><div class="more">IEEE Conference on Engineering Informatics</div></div></li>
 <li><span class="when">2025</span><div><a class="what" href="methane/">Methane Leak Quantification on Edge Devices Using Deep Learning</a><div class="more">IJSBAR 78(1). <a href="methane/methane-leak-quantification.pdf">Read the PDF</a></div></div></li>
 <li><span class="when">2025</span><div><a class="what" href="https://doi.org/10.2118/229309-MS">Architecting Asset Specific Time Series Foundation Model and its Applications for Asset Performance Management</a><div class="more">ADIPEC</div></div></li>
 <li><span class="when">2024</span><div><a class="what" href="https://doi.org/10.2118/218870-MS">Condition-Based Maintenance of Oilfield Cement Pumper: A Data-Driven Approach</a><div class="more">SPE Western Regional Meeting</div></div></li>
@@ -162,85 +184,99 @@ main { padding-bottom: 7rem; }
 
 <script>
 (() => {
-  const canvas = document.getElementById('log'), ctx = canvas.getContext('2d'), miss = document.getElementById('miss');
-  const N = 560, TOP = 1200, STEP = .5, HALF = 36;
-
-  // A made-up formation: beds of shale, wet sand, pay sand and limestone, as [gamma ray, log10 resistivity, density].
-  let seed = 20260724;
-  const rnd = () => (seed = seed * 48271 % 2147483647) / 2147483647, noise = () => rnd() + rnd() + rnd() - 1.5;
-  const rock = { shale: [112, .45, 2.47], silt: [82, .7, 2.4], wet: [40, .1, 2.27], pay: [34, 1.65, 2.16], lime: [20, 2.1, 2.66] };
-  const next = { shale: ['wet', 'pay', 'silt', 'lime'], silt: ['shale', 'wet', 'shale'], wet: ['shale', 'silt'], pay: ['wet', 'shale'], lime: ['shale', 'silt'] };
-  let gr = [], rt = [], rho = [], bed = 'shale', left = 40, por = 0, wob = 0;
-  for (let i = 0; i < N; i++) {
-    if (left-- <= 0) { bed = next[bed][Math.floor(rnd() * next[bed].length)]; left = bed === 'lime' ? 5 + rnd() * 9 : 12 + rnd() * 38; }
-    por = .9 * por + .035 * noise(); wob = .82 * wob + 5 * noise();
-    gr.push(rock[bed][0] + wob); rt.push(rock[bed][1] - 2.2 * por + .05 * noise()); rho.push(rock[bed][2] - .5 * por + .016 * noise());
-  }
-  const smooth = a => a.map((_, i) => { let s = 0, w = 0; for (let k = -4; k <= 4; k++) if (a[i + k] !== undefined) { const g = 5 - Math.abs(k); s += g * a[i + k]; w += g; } return s / w; });
-  gr = smooth(gr); rt = smooth(rt); rho = smooth(rho);
-
-  // Predict hidden density from gamma ray and resistivity: a weighted average of the 7 most similar depths still visible.
-  const at = (a, i) => a[Math.max(0, Math.min(N - 1, i))];
-  const feats = gr.map((_, i) => [-5, 0, 5].flatMap(k => [at(gr, i + k) / 40, at(rt, i + k) * 1.4]));
-  const predict = (a, b) => {
-    const out = [];
-    for (let i = a; i <= b; i++) {
-      const near = [];
-      for (let j = 0; j < N; j++) if (j < a || j > b) near.push([feats[i].reduce((s, v, n) => s + (v - feats[j][n]) ** 2, 0), rho[j]]);
-      near.sort((p, q) => p[0] - q[0]);
-      const best = near.slice(0, 7).map(([d, v]) => [1 / (d + .01), v]);
-      out.push(best.reduce((s, [w, v]) => s + w * v, 0) / best.reduce((s, [w]) => s + w, 0));
-    }
-    return out.map((_, i) => { let s = 0, w = 0; for (let k = -2; k <= 2; k++) if (out[i + k] !== undefined) { s += out[i + k]; w++; } return s / w; });
-  };
-
-  let mid = 206, shown = 1, W, H, guess;
-  const sand = [242, 206, 62], shale = [124, 140, 122];
-  const tint = v => { const t = Math.max(0, Math.min(1, (v - 34) / 76)); return 'rgb(' + sand.map((c, i) => Math.round(c + (shale[i] - c) * t)) + ')'; };
-  const draw = () => {
-    const y = i => i / (N - 1) * H, from = Math.floor((1 - shown) * (N - 1));
-    const x1 = W * .34, x2 = W * .42, x3 = W * .68;
-    const X = { gr: v => v / 150 * x1, rt: v => x2 + (v + .7) / 3.4 * (x3 - x2), rho: v => x3 + (v - 1.98) / .86 * (W - x3) };
-    const line = (a, f, start, color, width, end = N - 1, off = 0) => { ctx.beginPath(); for (let i = start; i <= end; i++) ctx.lineTo(f(a[i - off]), y(i)); ctx.strokeStyle = color; ctx.lineWidth = width; ctx.lineJoin = 'round'; ctx.stroke(); };
-    ctx.clearRect(0, 0, W, H);
-    ctx.lineWidth = 1; ctx.strokeStyle = '#e4e9e6'; ctx.beginPath();
-    for (let v = 0; v <= 2; v++) { const x = Math.round(X.rt(v)) + .5; ctx.moveTo(x, 0); ctx.lineTo(x, H); }
-    for (const v of [2.2, 2.4, 2.6]) { const x = Math.round(X.rho(v)) + .5; ctx.moveTo(x, 0); ctx.lineTo(x, H); }
-    ctx.stroke();
-    for (let i = from; i < N; i++) { ctx.fillStyle = tint(gr[i]); ctx.fillRect(0, y(i) - .5, X.gr(gr[i]), H / N + 1.2); }
-    line(gr, X.gr, from, '#1c2b2a', 1.25); line(rt, X.rt, from, '#1c2b2a', 1.25);
-    ctx.strokeStyle = '#1c2b2a'; ctx.lineWidth = 1; ctx.beginPath();
-    for (const x of [x1, x2, x3]) { ctx.moveTo(Math.round(x) + .5, 0); ctx.lineTo(Math.round(x) + .5, H); } ctx.stroke();
-    ctx.fillStyle = '#586765'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.font = (W < 480 ? 11 : 12.5) + 'px "Mona Sans", system-ui, sans-serif';
-    for (let i = 40; i < N - 20; i += 80) ctx.fillText(TOP + i * STEP, (x1 + x2) / 2, y(i));
-    const a = mid - HALF, b = mid + HALF;
-    if (shown < 1) return line(rho, X.rho, from, '#1c2b2a', 1.25);
-    ctx.fillStyle = 'rgba(36, 70, 224, .09)'; ctx.fillRect(x3 + 1, y(a), W - x3, y(b) - y(a));
-    line(rho, X.rho, 0, '#1c2b2a', 1.25, a); line(rho, X.rho, b, '#1c2b2a', 1.25);
-    line(rho, X.rho, a, 'rgba(28, 43, 42, .32)', 1.25, b); line(guess, X.rho, a, '#2446e0', 2.25, b, a);
-  };
-  const move = m => {
-    mid = Math.max(HALF, Math.min(N - 1 - HALF, Math.round(m)));
-    const a = mid - HALF, b = mid + HALF;
-    guess = predict(a, b);
-    miss.textContent = 'Average miss here: ' + (guess.reduce((s, v, i) => s + Math.abs(v - rho[a + i]), 0) / guess.length).toFixed(3) + ' g/cm³.';
-    canvas.setAttribute('aria-valuenow', TOP + mid * STEP);
-    canvas.setAttribute('aria-valuetext', 'Hidden from ' + (TOP + a * STEP) + ' to ' + (TOP + b * STEP) + ' metres. ' + miss.textContent);
-    if (shown === 1) draw();
-  };
-  const size = () => { const d = Math.min(devicePixelRatio || 1, 2.5), r = canvas.getBoundingClientRect(); W = r.width; H = r.height; canvas.width = W * d; canvas.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); draw(); };
-  const point = e => move((e.clientY - canvas.getBoundingClientRect().top) / H * (N - 1));
-  canvas.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') point(e); });
-  canvas.addEventListener('click', point);
-  canvas.addEventListener('keydown', e => { const d = { ArrowUp: -8, ArrowDown: 8, ArrowLeft: -8, ArrowRight: 8, PageUp: -72, PageDown: 72 }[e.key]; if (d) { e.preventDefault(); move(mid + d); } });
-
-  // Logs are recorded while the tool is pulled up the hole, so the curves arrive from the bottom.
-  move(mid);
+  const canvas = document.getElementById('net'), ctx = canvas.getContext('2d'), score = document.getElementById('score');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!still) { shown = 0; const t0 = performance.now(); requestAnimationFrame(function up(t) { const p = Math.max(0, Math.min(1, (t - t0) / 1500)); shown = p < 1 ? 1 - (1 - p) ** 3 : 1; draw(); if (p < 1) requestAnimationFrame(up); }); }
-  new ResizeObserver(size).observe(canvas);
-  document.fonts?.ready.then(() => shown === 1 && draw());
+
+  // A network with two hidden layers of 16 units. It sees a position and answers one question: which kind of dot belongs here?
+  const H = 16, B = 2 * H, C = B + H, D = C + H * H, E = D + H, F = E + H, P = F + 1;
+  const w = new Float64Array(P), g = new Float64Array(P), m = new Float64Array(P), v = new Float64Array(P);
+  const h1 = new Float64Array(H), h2 = new Float64Array(H), d2 = new Float64Array(H);
+  let seed = 42, t = 0;
+  const rnd = () => (seed = seed * 48271 % 2147483647) / 2147483647, bell = () => rnd() + rnd() + rnd() + rnd() - 2;
+  const birth = () => {
+    m.fill(0); v.fill(0); t = 0;
+    for (let i = 0; i < P; i++) w[i] = bell() * (i < B ? 2.2 : i < C ? 1.2 : i < D ? .48 : i < E ? 0 : i < F ? .4 : 0);
+  };
+  const ask = (x, y) => {
+    for (let i = 0; i < H; i++) h1[i] = Math.tanh(w[2 * i] * x + w[2 * i + 1] * y + w[B + i]);
+    let o = w[F];
+    for (let j = 0; j < H; j++) { let s = w[D + j]; for (let i = 0; i < H; i++) s += w[C + j * H + i] * h1[i]; o += w[E + j] * (h2[j] = Math.tanh(s)); }
+    return o;
+  };
+  const learn = dots => {
+    g.fill(0); let total = 0;
+    for (const p of dots) {
+      const e = (1 / (1 + Math.exp(-ask(p.x, p.y))) - p.c) * p.k; total += p.k; g[F] += e;
+      for (let j = 0; j < H; j++) { g[E + j] += e * h2[j]; g[D + j] += d2[j] = e * w[E + j] * (1 - h2[j] * h2[j]); }
+      for (let i = 0; i < H; i++) {
+        let s = 0; for (let j = 0; j < H; j++) { s += d2[j] * w[C + j * H + i]; g[C + j * H + i] += d2[j] * h1[i]; }
+        s *= 1 - h1[i] * h1[i]; g[2 * i] += s * p.x; g[2 * i + 1] += s * p.y; g[B + i] += s;
+      }
+    }
+    t++; const a = 1 - .9 ** t, b = 1 - .999 ** t;
+    for (let i = 0; i < P; i++) { const G = g[i] / total + 4e-4 * w[i]; m[i] = .9 * m[i] + .1 * G; v[i] = .999 * v[i] + .001 * G * G; w[i] -= .012 * (m[i] / a) / (Math.sqrt(v[i] / b) + 1e-8); }
+  };
+
+  // Two interleaved spirals: easy for a person, a real puzzle for a small network.
+  const base = [];
+  for (let i = 0; i < 76; i++) for (const c of [0, 1]) { const u = i / 75, r = .1 + .86 * Math.sqrt(u), a = 1.75 * 2 * Math.PI * u + c * Math.PI; base.push({ x: r * Math.cos(a), y: r * Math.sin(a), c, k: 1 }); }
+  let yours = [], count = 0, left = 0, W = 0, HT = 0, unit = 1, cursor = null, seen = true, running = false;
+
+  const ramp = [[255, 255, 255], [222, 229, 255], [170, 187, 255], [104, 131, 246], [36, 70, 224], [22, 40, 150]];
+  const tone = u => { const p = u * (ramp.length - 1), i = Math.min(ramp.length - 2, Math.floor(p)), f = p - i; return ramp[i].map((c, n) => c + (ramp[i + 1][n] - c) * f); };
+  const BANDS = 12, bands = Array.from({ length: BANDS }, (_, i) => tone(i / (BANDS - 1)));
+  const paint = document.createElement('canvas'), pctx = paint.getContext('2d');
+  const draw = () => {
+    if (!W) return;
+    let sure = 0; for (const p of base) sure += Math.abs(ask(p.x, p.y)) / base.length;
+    const cell = left ? 8 : 5, gw = Math.ceil(W / cell) + 1, gh = Math.ceil(HT / cell) + 1, grid = new Float32Array(gw * gh);
+    for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) { const o = 2.4 * ask((i * cell - W / 2) / unit, (j * cell - HT / 2) / unit) / (sure + .6); grid[j * gw + i] = .5 + .5 * o / (.8 + Math.abs(o)); }
+    const q = 2, pw = Math.ceil(W / q), ph = Math.ceil(HT / q);
+    if (paint.width !== pw || paint.height !== ph) { paint.width = pw; paint.height = ph; }
+    const img = pctx.createImageData(pw, ph), px = img.data;
+    for (let y = 0, n = 0; y < ph; y++) {
+      const fy = y * q / cell, j = Math.floor(fy), b = fy - j;
+      for (let x = 0; x < pw; x++, n += 4) {
+        const fx = x * q / cell, i = Math.floor(fx), a = fx - i, k = j * gw + i;
+        const z = (grid[k] * (1 - a) + grid[k + 1] * a) * (1 - b) + (grid[k + gw] * (1 - a) + grid[k + gw + 1] * a) * b;
+        const c = bands[Math.min(BANDS - 1, Math.floor(z * BANDS))]; px[n] = c[0]; px[n + 1] = c[1]; px[n + 2] = c[2]; px[n + 3] = 255;
+      }
+    }
+    pctx.putImageData(img, 0, 0);
+    ctx.imageSmoothingQuality = 'high'; ctx.drawImage(paint, 0, 0, pw * q, ph * q);
+    const size = Math.max(2.6, unit * .0125);
+    for (const p of base.concat(yours)) {
+      const r = p.k > 1 ? size * 1.9 : size; ctx.beginPath(); ctx.arc(W / 2 + p.x * unit, HT / 2 + p.y * unit, r, 0, 7);
+      ctx.fillStyle = p.c ? '#16289a' : '#fff'; ctx.strokeStyle = p.c ? '#fff' : '#16289a'; ctx.lineWidth = p.k > 1 ? 2.5 : 1.25; ctx.fill(); ctx.stroke();
+    }
+    if (cursor) { ctx.beginPath(); ctx.arc(W / 2 + cursor.x * unit, HT / 2 + cursor.y * unit, 12, 0, 7); ctx.strokeStyle = '#1c2b2a'; ctx.lineWidth = 2; ctx.stroke(); }
+  };
+  const tell = () => {
+    const all = base.concat(yours), right = Math.floor(100 * all.filter(p => (ask(p.x, p.y) > 0) === !!p.c).length / all.length);
+    const after = ' after ' + count + (count === 1 ? ' correction.' : ' corrections.');
+    score.textContent = !count ? 'It gets ' + right + '% of the dots right. Can you get it below 90%?'
+      : !left && right < 90 ? 'You win. It’s down to ' + right + '%' + after : 'It gets ' + right + '% right' + after;
+  };
+  const run = () => {
+    if (!left || !seen) { running = false; if (!left) { draw(); tell(); } return; }
+    const all = base.concat(yours);
+    if (still) { while (left > 0) { learn(all); left--; } } else for (let i = 0; i < 3 && left > 0; i++, left--) learn(all);
+    draw(); if (left % 12 < 3) tell();
+    requestAnimationFrame(run);
+  };
+  const go = n => { left = Math.max(left, n); if (!running) { running = true; requestAnimationFrame(run); } };
+  const correct = (x, y) => { yours.push({ x, y, c: ask(x, y) > 0 ? 0 : 1, k: 6 }); if (yours.length > 40) yours.shift(); count++; tell(); go(450); };
+
+  canvas.addEventListener('click', e => { const r = canvas.getBoundingClientRect(); cursor = null; correct((e.clientX - r.left - W / 2) / unit, (e.clientY - r.top - HT / 2) / unit); });
+  canvas.addEventListener('keydown', e => {
+    const d = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[e.key];
+    if (d) { e.preventDefault(); cursor = cursor || { x: 0, y: 0 }; cursor.x = Math.max(-.95, Math.min(.95, cursor.x + d[0] * .08)); cursor.y = Math.max(-.95, Math.min(.95, cursor.y + d[1] * .08)); draw(); }
+    if (e.key === 'Enter' && cursor) correct(cursor.x, cursor.y);
+  });
+  document.getElementById('again').addEventListener('click', () => { yours = []; count = 0; cursor = null; birth(); go(900); });
+  new ResizeObserver(() => { const d = Math.min(devicePixelRatio || 1, 2), r = canvas.getBoundingClientRect(); W = r.width; HT = r.height; unit = Math.min(W, HT) * .47; canvas.width = W * d; canvas.height = HT * d; ctx.setTransform(d, 0, 0, d, 0, 0); draw(); }).observe(canvas);
+  new IntersectionObserver(e => { seen = e[0].isIntersecting; if (seen && left) go(left); }).observe(canvas);
+  birth(); go(900);
 })();
 </script>
 </body>
