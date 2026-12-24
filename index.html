@@ -3,29 +3,233 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Abhinav Kohar - Publications</title>
+<title>Abhinav Kohar</title>
+<meta name="description" content="Abhinav Kohar runs the AI platform at SLB. Experience, publications, patents and news.">
+<link rel="canonical" href="https://abhinavkohar.github.io/">
 <style>
-body { max-width: 40rem; margin: 3rem auto; padding: 0 1rem; font: 1rem/1.6 system-ui, sans-serif; color: #222; }
-h1 { font-size: 1.75rem; }
-h2 { font-size: 1.15rem; margin-top: 2rem; }
-li { margin-bottom: .75rem; }
-a { color: #0550ae; }
+@font-face { font-family: "Mona Sans"; font-weight: 200 900; font-stretch: 75% 125%; font-display: swap; src: url(https://cdn.jsdelivr.net/npm/@fontsource-variable/mona-sans@5.3.1/files/mona-sans-latin-wdth-normal.woff2) format("woff2"); }
+:root { --ink: #1c2b2a; --muted: #586765; --rule: #dfe5e2; --signal: #2446e0; --edge: clamp(1.25rem, 5vw, 5rem); }
+* { box-sizing: border-box; }
+html { color-scheme: light; scroll-behavior: smooth; }
+body { margin: 0; background: #fff; color: var(--ink); font: 400 1.0625rem/1.5 "Mona Sans", system-ui, sans-serif; }
+a { color: inherit; text-decoration: underline; text-decoration-color: #a9b6b2; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+a:hover { color: var(--signal); text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) min(44vw, 42rem); min-height: min(100svh, 56rem); border-bottom: 1px solid var(--ink); }
+.intro { display: flex; flex-direction: column; padding: 1.75rem 3rem 3rem var(--edge); }
+nav { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
+nav a { text-decoration: none; }
+h1 { margin: auto 0 0; padding-top: 3rem; font-size: clamp(3.5rem, 8.6vw, 8.25rem); font-weight: 600; font-stretch: 112%; line-height: .9; letter-spacing: -.045em; }
+.lead { max-width: 34ch; margin: 2rem 0 0; font-size: clamp(1.25rem, 1.75vw, 1.6rem); line-height: 1.32; letter-spacing: -.01em; }
+.intro p:not(.lead) { max-width: 46ch; margin: 1rem 0 0; color: var(--muted); }
+.links { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin-top: 1.75rem; }
+
+.log { display: flex; flex-direction: column; margin: 0; border-left: 1px solid var(--ink); }
+.tracks { display: grid; grid-template-columns: 34fr 8fr 26fr 32fr; padding: 1.75rem 0 .6rem; border-bottom: 1px solid var(--ink); font-size: .875rem; font-stretch: 85%; line-height: 1.3; }
+.tracks span { padding-left: .75rem; }
+.tracks .depth { padding: 0; text-align: center; }
+.tracks small { display: block; font-size: inherit; color: var(--muted); }
+.plot { position: relative; flex: 1; min-height: 22rem; }
+canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: ns-resize; touch-action: pan-y; }
+canvas:focus-visible { outline-offset: -3px; }
+figcaption { padding: .8rem 1rem 1rem .75rem; border-top: 1px solid var(--ink); font-size: .875rem; line-height: 1.4; color: var(--muted); }
+output { color: var(--signal); }
+.touch { display: none; }
+@media (hover: none) { .touch { display: inline; } .mouse { display: none; } }
+
+section { display: grid; grid-template-columns: minmax(9rem, 1fr) minmax(0, 3fr); gap: 1rem 2rem; max-width: 84rem; margin: 0; padding: 4.5rem var(--edge) 0; scroll-margin-top: 0; }
+h2 { margin: 0; font-size: 1.375rem; font-weight: 600; line-height: 1.2; letter-spacing: -.015em; text-wrap: balance; }
+ul { margin: 0; padding: 0; list-style: none; }
+li { display: grid; grid-template-columns: 7rem minmax(0, 40rem); gap: 0 1.5rem; padding: .85rem 0; border-top: 1px solid var(--rule); }
+li:first-child { padding-top: 0; border-top: 0; }
+time, .when { color: var(--muted); }
+.what { font-weight: 500; text-wrap: pretty; }
+.more { color: var(--muted); }
+section > p { margin: 0; color: var(--muted); }
+main { padding-bottom: 7rem; }
+
+@media (max-width: 56rem) {
+  .hero { grid-template-columns: 1fr; min-height: 0; border-bottom: 0; }
+  .intro { padding-right: var(--edge); }
+  h1 { font-size: clamp(3.25rem, 17vw, 7rem); padding-top: 4.5rem; }
+  .log { border-left: 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+  .tracks { padding-top: .8rem; }
+  .plot { flex: none; height: 26rem; }
+  section { grid-template-columns: 1fr; padding-top: 3.5rem; }
+}
+@media (max-width: 34rem) {
+  li { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
+<header class="hero">
+<div class="intro">
+<nav aria-label="Sections"><a href="#news">News</a><a href="#experience">Experience</a><a href="#publications">Publications</a><a href="#patents">Patents</a><a href="#blog">Blog</a></nav>
 <h1>Abhinav Kohar</h1>
-<p><a href="https://scholar.google.com/citations?user=58RCAO0AAAAJ">Google Scholar</a></p>
+<p class="lead">I run the AI platform at SLB. My org builds Lumi™ AI and Tela™, the systems that put agentic AI into energy operations.</p>
+<p>Before this, I led SLB’s AI Hub for the Americas. What I want to build next is autonomous systems and physical AI.</p>
+<div class="links"><a href="https://www.linkedin.com/in/abhinav-kohar/">LinkedIn</a><a href="https://scholar.google.com/citations?user=58RCAO0AAAAJ">Google Scholar</a><a href="https://github.com/abhinavkohar">GitHub</a></div>
+</div>
+<figure class="log">
+<div class="tracks" aria-hidden="true"><span>Gamma ray<small>API</small></span><span class="depth">Depth<small>m</small></span><span>Resistivity<small>ohm-m</small></span><span>Density<small>g/cm³</small></span></div>
+<div class="plot"><canvas id="log" tabindex="0" role="slider" aria-orientation="vertical" aria-label="Depth of the hidden stretch of the density curve" aria-valuemin="1200" aria-valuemax="1480" aria-valuenow="1303"></canvas></div>
+<figcaption>A synthetic well log. <span class="mouse">Move over it</span><span class="touch">Tap it</span> to hide a stretch of density, and this page predicts the gap from the other two curves. <output id="miss"></output></figcaption>
+</figure>
+</header>
+
+<main>
+<section id="news">
+<h2>Featured and in the news</h2>
+<ul>
+<li><time datetime="2026-07">Jul 2026</time><div><a class="what" href="https://www.slb.com/about/who-we-are/our-history/finding-success-by-walking-away-from-certainty">Finding success by walking away from certainty</a><div class="more">SLB 100th anniversary series</div></div></li>
+<li><time datetime="2022-10">Oct 2022</time><div><a class="what" href="https://www.linkedin.com/feed/update/urn:li:activity:6982706932998402048/">Discover a career without limits</a><div class="more">SLB video</div></div></li>
+<li><time datetime="2018-09">Sep 2018</time><div><a class="what" href="https://siebelschool.illinois.edu/news/five-leading-illinois-cs-students-named-2019-siebel-scholars">Five leading Illinois CS students named 2019 Siebel Scholars</a><div class="more">University of Illinois</div></div></li>
+<li><time datetime="2013-10">Oct 2013</time><div><a class="what" href="https://www.daijiworld.com/news/newsDisplay.aspx?newsID=197634">President awards medals to IIT-Patna toppers</a><div class="more">IANS, via Daijiworld</div></div></li>
+</ul>
+</section>
+
+<section id="experience">
+<h2>Experience</h2>
+<ul>
+<li><span class="when">2024–now</span><div><span class="what">Head of AI Platform, SLB</span><div class="more">Agent infrastructure, a generative AI app builder, ModelOps, and foundation models for seismic, time series, and well log data. The team spans 10 countries.</div></div></li>
+<li><span class="when">2019–2024</span><div><span class="what">Head of AI Hub, Americas, SLB</span><div class="more">Grew the org from 10 to 52. Built equipment health, methane leak detection, contract analytics, and supply chain products.</div></div></li>
+<li><span class="when">2020–2023</span><div><span class="what">Community leader, SLB</span><div class="more">Led the AI special interest group, the IT and software community, and the knowledge management community, a year each.</div></div></li>
+<li><span class="when">2017–2019</span><div><span class="what">Graduate Research Assistant, University of Illinois Urbana-Champaign</span><div class="more">Deep learning for non-uniform, high-frequency time series, advised by Jian Peng and Justin Sirignano.</div></div></li>
+<li><span class="when">2018</span><div><span class="what">Senior Data Scientist, Schlumberger</span><div class="more">Failure prediction for hydraulic fracturing pumps.</div></div></li>
+<li><span class="when">2015–2017</span><div><span class="what">Co-founder, Kredit Konnection</span><div class="more">Online lending marketplace built on alternative credit scoring.</div></div></li>
+<li><span class="when">2014–2015</span><div><span class="what">Machine Learning Engineer, SHL</span><div class="more">World Economic Graph, a map of skill supply and demand.</div></div></li>
+<li><span class="when">2013–2014</span><div><span class="what">Software Engineer, Microsoft</span><div class="more">Keyword recommendations for Bing Ads.</div></div></li>
+<li><span class="when">2011–2013</span><div><span class="what">Research roles</span><div class="more">IIT Patna, University of Houston, and Honeywell.</div></div></li>
+</ul>
+</section>
+
+<section id="education">
+<h2>Education and honors</h2>
+<ul>
+<li><span class="when">Master’s</span><div><span class="what">Computer Science, University of Illinois Urbana-Champaign</span><div class="more">Siebel Scholar, class of 2019</div></div></li>
+<li><span class="when">Bachelor’s</span><div><span class="what">Computer Science and Engineering, Indian Institute of Technology Patna</span><div class="more">President of India Gold Medal, 2013. DAAD-WISE Scholar, 2012.</div></div></li>
+<li><span class="when">2008</span><div><span class="what">Silver Medal, Indian National Mathematics Olympiad</span></div></li>
+</ul>
+</section>
+
+<section id="publications">
 <h2>Publications</h2>
 <ul>
-<li><a href="https://www.preprints.org/manuscript/202611.2610">From Tokens to Barrels: The Real Return on Generative AI in Oil and Gas (2021–2026) and Where the Next $37 Billion a Year Will Come From</a>. Preprints.org, 2026.</li>
-<li><a href="https://www.preprints.org/manuscript/202610.3125">Machine Learning, Foundation Models, Skills, and Agents in the Energy Industry: A Systematic, Evidence-Graded Survey</a>. Preprints.org, 2026.</li>
-<li><a href="methane/">Methane Leak Quantification on Edge Devices Using Deep Learning</a>. IJSBAR 78(1), 2025. <a href="methane/methane-leak-quantification.pdf">PDF</a></li>
-<li><a href="https://doi.org/10.2118/229309-MS">Architecting Asset Specific Time Series Foundation Model and its Applications for Asset Performance Management</a>. ADIPEC, 2025.</li>
-<li><a href="https://doi.org/10.2118/218870-MS">Condition-Based Maintenance of Oilfield Cement Pumper: A Data-Driven Approach</a>. SPE Western Regional Meeting, 2024.</li>
-<li><a href="https://doi.org/10.2118/218834-MS">MWD Tools’ Electronic Components Data-Driven Failure Detection</a>. SPE Western Regional Meeting, 2024.</li>
-<li><a href="https://doi.org/10.2523/IPTC-24515-MS">Mitigating Nonproductive Time: A Novel Algorithm for DSL Fault Detection</a>. IPTC, 2024.</li>
-<li><a href="https://hdl.handle.net/2142/105959">Deep learning models for high-frequency financial data</a>. M.S. thesis, University of Illinois Urbana-Champaign, 2019.</li>
-<li><a href="https://doi.org/10.1109/ESTIMedia.2012.6507035">Support for power efficient mobile video playback on simultaneous hybrid display</a>. IEEE ESTIMedia, 2012.</li>
+<li><span class="when">2026</span><div><a class="what" href="https://www.preprints.org/manuscript/202611.2610">From Tokens to Barrels: The Real Return on Generative AI in Oil and Gas (2021–2026) and Where the Next $37 Billion a Year Will Come From</a><div class="more">Preprints.org</div></div></li>
+<li><span class="when">2026</span><div><a class="what" href="https://www.preprints.org/manuscript/202610.3125">Machine Learning, Foundation Models, Skills, and Agents in the Energy Industry: A Systematic, Evidence-Graded Survey</a><div class="more">Preprints.org</div></div></li>
+<li><span class="when">2025</span><div><a class="what" href="methane/">Methane Leak Quantification on Edge Devices Using Deep Learning</a><div class="more">IJSBAR 78(1). <a href="methane/methane-leak-quantification.pdf">Read the PDF</a></div></div></li>
+<li><span class="when">2025</span><div><a class="what" href="https://doi.org/10.2118/229309-MS">Architecting Asset Specific Time Series Foundation Model and its Applications for Asset Performance Management</a><div class="more">ADIPEC</div></div></li>
+<li><span class="when">2024</span><div><a class="what" href="https://doi.org/10.2118/218870-MS">Condition-Based Maintenance of Oilfield Cement Pumper: A Data-Driven Approach</a><div class="more">SPE Western Regional Meeting</div></div></li>
+<li><span class="when">2024</span><div><a class="what" href="https://doi.org/10.2118/218834-MS">MWD Tools’ Electronic Components Data-Driven Failure Detection</a><div class="more">SPE Western Regional Meeting</div></div></li>
+<li><span class="when">2024</span><div><a class="what" href="https://doi.org/10.2523/IPTC-24515-MS">Mitigating Nonproductive Time: A Novel Algorithm for DSL Fault Detection</a><div class="more">International Petroleum Technology Conference</div></div></li>
+<li><span class="when">2019</span><div><a class="what" href="https://hdl.handle.net/2142/105959">Deep learning models for high-frequency financial data</a><div class="more">M.S. thesis, University of Illinois Urbana-Champaign</div></div></li>
+<li><span class="when">2013</span><div><span class="what">Parallel K-Spanning Tree based on MapReduce</span><div class="more">HiPC Student Research Symposium</div></div></li>
+<li><span class="when">2012</span><div><a class="what" href="https://doi.org/10.1109/ESTIMedia.2012.6507035">Support for power efficient mobile video playback on simultaneous hybrid display</a><div class="more">IEEE ESTIMedia</div></div></li>
 </ul>
+</section>
+
+<section id="patents">
+<h2>Patents</h2>
+<ul>
+<li><span class="when">2026</span><div><a class="what" href="https://patents.google.com/patent/US20260078660A1/en">Generative AI agents for production engineering in oil and gas</a><div class="more">US application 2026/0078660</div></div></li>
+<li><span class="when">2026</span><div><a class="what" href="https://patents.google.com/patent/US20260080134A1/en">Automated wellbore analysis</a><div class="more">US application 2026/0080134</div></div></li>
+<li><span class="when">2026</span><div><a class="what" href="https://patents.google.com/patent/WO2026060206A1/en">Integrated generative artificial intelligence platform for energy applications</a><div class="more">International application WO 2026/060206</div></div></li>
+<li><span class="when">2026</span><div><a class="what" href="https://patents.google.com/patent/WO2026060221A1/en">Autonomous hierarchical multi-agent system for energy applications</a><div class="more">International application WO 2026/060221</div></div></li>
+<li><span class="when">2026</span><div><a class="what" href="https://patents.google.com/patent/WO2026060092A1/en">Generative artificial intelligence panel of experts framework</a><div class="more">International application WO 2026/060092</div></div></li>
+</ul>
+</section>
+
+<section id="blog">
+<h2>Blog</h2>
+<p>Coming soon.</p>
+</section>
+</main>
+
+<script>
+(() => {
+  const canvas = document.getElementById('log'), ctx = canvas.getContext('2d'), miss = document.getElementById('miss');
+  const N = 560, TOP = 1200, STEP = .5, HALF = 36;
+
+  // A made-up formation: beds of shale, wet sand, pay sand and limestone, as [gamma ray, log10 resistivity, density].
+  let seed = 20260724;
+  const rnd = () => (seed = seed * 48271 % 2147483647) / 2147483647, noise = () => rnd() + rnd() + rnd() - 1.5;
+  const rock = { shale: [112, .45, 2.47], silt: [82, .7, 2.4], wet: [40, .1, 2.27], pay: [34, 1.65, 2.16], lime: [20, 2.1, 2.66] };
+  const next = { shale: ['wet', 'pay', 'silt', 'lime'], silt: ['shale', 'wet', 'shale'], wet: ['shale', 'silt'], pay: ['wet', 'shale'], lime: ['shale', 'silt'] };
+  let gr = [], rt = [], rho = [], bed = 'shale', left = 40, por = 0, wob = 0;
+  for (let i = 0; i < N; i++) {
+    if (left-- <= 0) { bed = next[bed][Math.floor(rnd() * next[bed].length)]; left = bed === 'lime' ? 5 + rnd() * 9 : 12 + rnd() * 38; }
+    por = .9 * por + .035 * noise(); wob = .82 * wob + 5 * noise();
+    gr.push(rock[bed][0] + wob); rt.push(rock[bed][1] - 2.2 * por + .05 * noise()); rho.push(rock[bed][2] - .5 * por + .016 * noise());
+  }
+  const smooth = a => a.map((_, i) => { let s = 0, w = 0; for (let k = -4; k <= 4; k++) if (a[i + k] !== undefined) { const g = 5 - Math.abs(k); s += g * a[i + k]; w += g; } return s / w; });
+  gr = smooth(gr); rt = smooth(rt); rho = smooth(rho);
+
+  // Predict hidden density from gamma ray and resistivity: a weighted average of the 7 most similar depths still visible.
+  const at = (a, i) => a[Math.max(0, Math.min(N - 1, i))];
+  const feats = gr.map((_, i) => [-5, 0, 5].flatMap(k => [at(gr, i + k) / 40, at(rt, i + k) * 1.4]));
+  const predict = (a, b) => {
+    const out = [];
+    for (let i = a; i <= b; i++) {
+      const near = [];
+      for (let j = 0; j < N; j++) if (j < a || j > b) near.push([feats[i].reduce((s, v, n) => s + (v - feats[j][n]) ** 2, 0), rho[j]]);
+      near.sort((p, q) => p[0] - q[0]);
+      const best = near.slice(0, 7).map(([d, v]) => [1 / (d + .01), v]);
+      out.push(best.reduce((s, [w, v]) => s + w * v, 0) / best.reduce((s, [w]) => s + w, 0));
+    }
+    return out.map((_, i) => { let s = 0, w = 0; for (let k = -2; k <= 2; k++) if (out[i + k] !== undefined) { s += out[i + k]; w++; } return s / w; });
+  };
+
+  let mid = 206, shown = 1, W, H, guess;
+  const sand = [242, 206, 62], shale = [124, 140, 122];
+  const tint = v => { const t = Math.max(0, Math.min(1, (v - 34) / 76)); return 'rgb(' + sand.map((c, i) => Math.round(c + (shale[i] - c) * t)) + ')'; };
+  const draw = () => {
+    const y = i => i / (N - 1) * H, from = Math.floor((1 - shown) * (N - 1));
+    const x1 = W * .34, x2 = W * .42, x3 = W * .68;
+    const X = { gr: v => v / 150 * x1, rt: v => x2 + (v + .7) / 3.4 * (x3 - x2), rho: v => x3 + (v - 1.98) / .86 * (W - x3) };
+    const line = (a, f, start, color, width, end = N - 1, off = 0) => { ctx.beginPath(); for (let i = start; i <= end; i++) ctx.lineTo(f(a[i - off]), y(i)); ctx.strokeStyle = color; ctx.lineWidth = width; ctx.lineJoin = 'round'; ctx.stroke(); };
+    ctx.clearRect(0, 0, W, H);
+    ctx.lineWidth = 1; ctx.strokeStyle = '#e4e9e6'; ctx.beginPath();
+    for (let v = 0; v <= 2; v++) { const x = Math.round(X.rt(v)) + .5; ctx.moveTo(x, 0); ctx.lineTo(x, H); }
+    for (const v of [2.2, 2.4, 2.6]) { const x = Math.round(X.rho(v)) + .5; ctx.moveTo(x, 0); ctx.lineTo(x, H); }
+    ctx.stroke();
+    for (let i = from; i < N; i++) { ctx.fillStyle = tint(gr[i]); ctx.fillRect(0, y(i) - .5, X.gr(gr[i]), H / N + 1.2); }
+    line(gr, X.gr, from, '#1c2b2a', 1.25); line(rt, X.rt, from, '#1c2b2a', 1.25);
+    ctx.strokeStyle = '#1c2b2a'; ctx.lineWidth = 1; ctx.beginPath();
+    for (const x of [x1, x2, x3]) { ctx.moveTo(Math.round(x) + .5, 0); ctx.lineTo(Math.round(x) + .5, H); } ctx.stroke();
+    ctx.fillStyle = '#586765'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = (W < 480 ? 11 : 12.5) + 'px "Mona Sans", system-ui, sans-serif';
+    for (let i = 40; i < N - 20; i += 80) ctx.fillText(TOP + i * STEP, (x1 + x2) / 2, y(i));
+    const a = mid - HALF, b = mid + HALF;
+    if (shown < 1) return line(rho, X.rho, from, '#1c2b2a', 1.25);
+    ctx.fillStyle = 'rgba(36, 70, 224, .09)'; ctx.fillRect(x3 + 1, y(a), W - x3, y(b) - y(a));
+    line(rho, X.rho, 0, '#1c2b2a', 1.25, a); line(rho, X.rho, b, '#1c2b2a', 1.25);
+    line(rho, X.rho, a, 'rgba(28, 43, 42, .32)', 1.25, b); line(guess, X.rho, a, '#2446e0', 2.25, b, a);
+  };
+  const move = m => {
+    mid = Math.max(HALF, Math.min(N - 1 - HALF, Math.round(m)));
+    const a = mid - HALF, b = mid + HALF;
+    guess = predict(a, b);
+    miss.textContent = 'Average miss here: ' + (guess.reduce((s, v, i) => s + Math.abs(v - rho[a + i]), 0) / guess.length).toFixed(3) + ' g/cm³.';
+    canvas.setAttribute('aria-valuenow', TOP + mid * STEP);
+    canvas.setAttribute('aria-valuetext', 'Hidden from ' + (TOP + a * STEP) + ' to ' + (TOP + b * STEP) + ' metres. ' + miss.textContent);
+    if (shown === 1) draw();
+  };
+  const size = () => { const d = Math.min(devicePixelRatio || 1, 2.5), r = canvas.getBoundingClientRect(); W = r.width; H = r.height; canvas.width = W * d; canvas.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); draw(); };
+  const point = e => move((e.clientY - canvas.getBoundingClientRect().top) / H * (N - 1));
+  canvas.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') point(e); });
+  canvas.addEventListener('click', point);
+  canvas.addEventListener('keydown', e => { const d = { ArrowUp: -8, ArrowDown: 8, ArrowLeft: -8, ArrowRight: 8, PageUp: -72, PageDown: 72 }[e.key]; if (d) { e.preventDefault(); move(mid + d); } });
+
+  // Logs are recorded while the tool is pulled up the hole, so the curves arrive from the bottom.
+  move(mid);
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!still) { shown = 0; const t0 = performance.now(); requestAnimationFrame(function up(t) { const p = Math.max(0, Math.min(1, (t - t0) / 1500)); shown = p < 1 ? 1 - (1 - p) ** 3 : 1; draw(); if (p < 1) requestAnimationFrame(up); }); }
+  new ResizeObserver(size).observe(canvas);
+  document.fonts?.ready.then(() => shown === 1 && draw());
+})();
+</script>
 </body>
 </html>
