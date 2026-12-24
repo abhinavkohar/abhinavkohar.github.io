@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From tokens to barrels</title>
+<meta name="author" content="Abhinav Kohar">
+<meta name="description" content="Generative AI could be worth $37 billion a year to oil and gas by 2030. Five charts on where the money is and what stands in the way.">
+<link rel="canonical" href="https://abhinavkohar.github.io/blog/tokens-to-barrels/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Abhinav Kohar">
+<meta property="og:url" content="https://abhinavkohar.github.io/blog/tokens-to-barrels/">
+<meta property="og:title" content="From tokens to barrels">
+<meta property="og:description" content="Generative AI could be worth $37 billion a year to oil and gas by 2030. Five charts on where the money is and what stands in the way.">
+<meta property="og:image" content="https://abhinavkohar.github.io/blog/tokens-to-barrels/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="From tokens to barrels, beside one hundred dots stacked in the shape of a forecast">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%232446e0' d='M0 0h32v32H0z'/%3E%3Ccircle cx='16' cy='16' r='7.5' fill='%2316289a' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
+<style>
+@font-face { font-family: "Mona Sans"; font-weight: 200 900; font-stretch: 75% 125%; font-display: swap; src: url(https://cdn.jsdelivr.net/npm/@fontsource-variable/mona-sans@5.3.1/files/mona-sans-latin-wdth-normal.woff2) format("woff2"); }
+:root { --ink: #1c2b2a; --muted: #586765; --rule: #dfe5e2; --signal: #2446e0; --deep: #16289a; --quiet: #8a9793; --edge: clamp(1.25rem, 5vw, 5rem); }
+* { box-sizing: border-box; }
+html { color-scheme: light; }
+body { margin: 0; background: #fff; color: var(--ink); font: 400 1.125rem/1.6 "Mona Sans", system-ui, sans-serif; }
+a { color: inherit; text-decoration: underline; text-decoration-color: #a9b6b2; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+a:hover { color: var(--signal); text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+
+header { padding: 1.75rem var(--edge) 0; }
+nav a { font-size: 1.0625rem; text-decoration: none; }
+h1 { max-width: 15ch; margin: clamp(3.5rem, 12vh, 7rem) 0 1.75rem; font-size: clamp(2.75rem, 6.6vw, 6.25rem); font-weight: 600; font-stretch: 112%; line-height: .95; letter-spacing: -.045em; text-wrap: balance; }
+.dek { max-width: 34ch; margin: 0; font-size: clamp(1.25rem, 1.75vw, 1.6rem); line-height: 1.32; letter-spacing: -.01em; text-wrap: balance; }
+.meta { margin: 1rem 0 0; font-size: .9375rem; color: var(--muted); }
+.meta time { margin-right: 1.25rem; }
+
+section { display: grid; grid-template-columns: minmax(9rem, 1fr) minmax(0, 3fr); gap: 1rem 2rem; max-width: 84rem; padding: 5.5rem var(--edge) 0; }
+h2 { position: sticky; top: 2rem; align-self: start; margin: 0; font-size: 1.375rem; font-weight: 600; line-height: 1.2; letter-spacing: -.015em; }
+.text { max-width: 52rem; }
+.text > p { max-width: 40rem; margin: 0 0 1.1rem; }
+.text > .claim { margin: 0 0 1.25rem; font-size: clamp(1.625rem, 2.6vw, 2.375rem); font-weight: 500; line-height: 1.15; letter-spacing: -.025em; text-wrap: balance; }
+
+.chart { display: none; margin: 2.25rem 0; padding: 1.5rem 0 1.25rem; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); }
+.js .chart { display: block; }
+.now { min-height: 1.25em; margin: 0 0 1.25rem; font-size: clamp(1.25rem, 1.9vw, 1.5rem); font-weight: 500; line-height: 1.25; letter-spacing: -.015em; text-wrap: balance; }
+.set { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: .5rem 3rem; font-size: 1rem; line-height: 1.35; }
+.dial { display: grid; grid-template-columns: 1fr auto; gap: 0 1rem; align-content: end; }
+.dial output { font-weight: 600; }
+.dial input { grid-column: 1 / -1; }
+.tick { display: flex; gap: .75rem; align-items: center; grid-column: 1 / -1; padding: .5rem 0; }
+.tick input { flex: none; width: 1.35rem; height: 1.35rem; margin: 0; accent-color: var(--signal); }
+input[type=range] { --at: 50%; appearance: none; width: 100%; height: 2.75rem; margin: 0; background: none; cursor: pointer; }
+input[type=range]:focus-visible { outline-offset: -5px; }
+input[type=range]::-webkit-slider-runnable-track { height: 2px; background: linear-gradient(var(--signal), var(--signal)) 0 0 / var(--at) 100% no-repeat #b9c5c1; }
+input[type=range]::-webkit-slider-thumb { appearance: none; width: 24px; height: 24px; margin-top: -11px; border: 5px solid #fff; border-radius: 50%; background: var(--deep); box-shadow: 0 0 0 2px var(--signal); }
+input[type=range]::-moz-range-track { height: 2px; background: #b9c5c1; }
+input[type=range]::-moz-range-progress { height: 2px; background: var(--signal); }
+input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border: 5px solid #fff; border-radius: 50%; background: var(--deep); box-shadow: 0 0 0 2px var(--signal); }
+
+.key { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin: 1rem 0 0; font-size: .9375rem; line-height: 1.4; }
+.key span { display: inline-flex; gap: .5rem; align-items: center; }
+.key i { flex: none; width: 1rem; height: 1rem; border-radius: 3px; }
+.key .line { height: 3px; border-radius: 2px; }
+.key .dot { border-radius: 50%; }
+.plot { position: relative; margin-top: 1.25rem; }
+svg { display: block; overflow: visible; font: 500 15px "Mona Sans", system-ui, sans-serif; }
+svg text { fill: var(--muted); }
+svg .strong { fill: var(--ink); font-size: 17px; font-weight: 600; }
+#record circle { transition: fill .35s, stroke .35s; }
+svg .clear { paint-order: stroke; stroke: #fff; stroke-width: 6px; stroke-linejoin: round; }
+#price svg { cursor: ew-resize; touch-action: pan-y; }
+.tip { position: absolute; z-index: 1; display: grid; padding: .5rem .75rem; background: #fff; border: 1px solid var(--ink); font-size: .9375rem; line-height: 1.4; white-space: nowrap; pointer-events: none; }
+.tip[hidden] { display: none; }
+.tip b { font-weight: 600; }
+.tip span { color: var(--muted); }
+figcaption { margin-top: 1rem; font-size: .9375rem; line-height: 1.45; color: var(--muted); }
+main { padding-bottom: 7rem; }
+
+@media (max-width: 75rem) { #forecast .now { min-height: 2.5em; } }
+@media (max-width: 56rem) {
+  section { grid-template-columns: minmax(0, 1fr); padding-top: 4rem; }
+  .now { min-height: 2.5em; }
+  h2 { position: static; color: var(--muted); font-size: 1.125rem; }
+}
+@media (max-width: 24rem) { #forecast .now { min-height: 3.75em; } }
+@media (prefers-reduced-motion: reduce) { #record circle { transition: none; } }
+</style>
+</head>
+<body>
+<header>
+<nav><a href="../../">Abhinav Kohar</a></nav>
+<h1>From tokens to barrels</h1>
+<p class="dek">I put generative AI’s value to oil and gas at $37 billion a year by 2030, up from about $2 billion in 2025.</p>
+<p class="meta"><time datetime="2026-12-24">December 24, 2026</time> The main ideas from <a href="https://www.preprints.org/manuscript/202611.2610">my paper</a>. Views here are my own, not my employer’s.</p>
+</header>
+
+<main>
+<section>
+<h2>The record</h2>
+<div class="text">
+<p class="claim">Few of the dollars are generative</p>
+<p>I went through the AI results oil companies have published since 2023. Five companies put a dollar figure on theirs, led by Aramco with $1.8 billion for 2024.</p>
+<figure class="chart" id="record">
+<p class="now" aria-live="polite"></p>
+<div class="set">
+<div class="tick"><input type="checkbox" id="gen"><label for="gen">Count generative AI alone</label></div>
+</div>
+<div class="plot"><svg role="img" aria-label="AI value each company reports: Aramco $1.8 billion, ADNOC $500 million, Equinor $130 million, Petrobras $120 million, Chevron more than $100 million. The Petrobras figure is the one that comes from generative AI."></svg></div>
+<figcaption>Each dot is $10 million.</figcaption>
+</figure>
+<p>Tick the box to drop older machine learning and the totals that mix it in. One result is left: $120 million in tax savings at Petrobras, announced by its software vendor. The other eight generative AI results I found count time saved.</p>
+</div>
+</section>
+
+<section>
+<h2>Saved hours</h2>
+<div class="text">
+<p class="claim">Decide where the saved time goes</p>
+<p>Programmers with an AI assistant finished a task 56% faster in one trial. Yet MIT researchers found that 5% of organizations had put enterprise generative AI tools into production. I read that gap as a capture problem. Saved time turns into cash when you redesign the work around it.</p>
+<p>Give an analyst an AI assistant. It can help with about 16 hours of a 40-hour week and save a quarter of them, so four hours come free. Picture Friday afternoon.</p>
+<p>You earn on the hours you put to other work. My model assumes you manage 40%, which nets $2,200 a year after you pay for the tool.</p>
+<figure class="chart" id="hours">
+<p class="now" aria-live="polite"></p>
+<div class="set">
+<div class="dial"><label for="saves">Time AI saves where it can help</label><output for="saves"></output><input type="range" id="saves" min="5" max="50" step="5" value="25" data-unit="%"></div>
+<div class="dial"><label for="keep">Saved time you turn into money</label><output for="keep"></output><input type="range" id="keep" min="0" max="100" step="5" value="40" data-unit="%"></div>
+</div>
+<p class="key"><span><i style="background:#eef2f0"></i>Other work</span><span><i style="background:#cdd6d3"></i>AI can help</span><span><i style="background:#fff;box-shadow:inset 0 0 0 1.5px #2446e0"></i>Saved</span><span><i style="background:#2446e0"></i>Turned into money</span></p>
+<div class="plot"><svg role="img" aria-label="A working week of five days and eight hours a day. AI can help on Thursday and Friday, and the hours it saves fill up from Friday afternoon."></svg></div>
+<figcaption>Assumes the analyst costs $70,000 a year and the tool costs $600, the most likely values in my model.</figcaption>
+</figure>
+<p>Below 9% the tool costs more than it earns. Before you buy the licenses, write down what Friday afternoon is for: work you now pay a contractor to do, or the wells your team had no time to review.</p>
+</div>
+</section>
+
+<section>
+<h2>Token prices</h2>
+<div class="text">
+<p class="claim">Cheaper tokens won’t fix the return</p>
+<p>The price of GPT-3.5-level output fell from $20 to 7 cents per million tokens between late 2022 and late 2024. Published estimates of the return on AI still sit near $3 for each $1 spent.</p>
+<p>Tokens are one line on your AI bill. You also pay people to connect systems, clean data and change how teams work. Say tokens are a fifth of the bill, then let the price fall another 286-fold.</p>
+<figure class="chart" id="price">
+<p class="now" aria-live="polite"></p>
+<div class="set">
+<div class="dial"><label for="tokens">Tokens as a share of your AI bill</label><output for="tokens"></output><input type="range" id="tokens" min="5" max="60" step="5" value="20" data-unit="%"></div>
+<div class="dial"><label for="cheaper">How many times cheaper tokens get</label><output for="cheaper"></output><input type="range" id="cheaper" min="0" max="8" value="8" data-steps="1 2 3 5 10 20 50 100 286" data-unit="×"></div>
+</div>
+<div class="plot"><svg role="img" aria-label="The return on each dollar rises at first as tokens get cheaper, then levels off"></svg></div>
+<figcaption>Assumes $1 returns $3 today and you use the same number of tokens. The 20% is a starting guess, so put in your own.</figcaption>
+</figure>
+<p>At that share, free tokens would take you from $3 to $3.75. Companies also spend the saving on more tokens, through longer prompts and agents that loop. Put your next dollar into data and integration.</p>
+</div>
+</section>
+
+<section>
+<h2>The forecast</h2>
+<div class="text">
+<p class="claim">$37 billion a year, give or take ten</p>
+<p>I ran a model 200,000 times and let each input vary within a range. Eight runs in ten land between $27 billion and $46 billion a year by 2030. This page runs the same model, so you can change the two inputs that move it most.</p>
+<figure class="chart" id="forecast">
+<p class="now" aria-live="polite"></p>
+<div class="set">
+<div class="dial"><label for="pool">Value of all AI to producers in 2030</label><output for="pool"></output><input type="range" id="pool" min="50" max="150" value="111" data-pre="$" data-unit="B"></div>
+<div class="dial"><label for="part">Share that comes from generative AI</label><output for="part"></output><input type="range" id="part" min="16" max="43" value="29" data-unit="%"></div>
+</div>
+<p class="key"><span><i class="dot" style="background:#2446e0"></i>Middle 80 runs in 100</span><span><i class="dot" style="background:#cdd6d3"></i>Lowest and highest 10</span></p>
+<div class="plot"><svg role="img" aria-label="One hundred dots stacked by forecast value for 2030, most of them between $27 billion and $46 billion"></svg><div class="tip" hidden></div></div>
+<figcaption>Each dot is 1% of 20,000 runs. The sliders move the middle of each range.</figcaption>
+</figure>
+<p>I had to judge the second input, because the big disclosures don’t split it out. Tag each AI result in your company as generative or older machine learning and you will have a better number than mine.</p>
+</div>
+</section>
+
+<section>
+<h2>Where it sits</h2>
+<div class="text">
+<p class="claim">Put operations ahead of office work</p>
+<p>Subsurface, production and drilling hold more than half of the 2030 value. Tax, finance, software and the rest of the office hold $2.9 billion.</p>
+<figure class="chart" id="areas">
+<p class="now" aria-live="polite"></p>
+<div class="set">
+<div class="tick"><input type="checkbox" id="open"><label for="open">Show areas with no public generative AI result</label></div>
+</div>
+<div class="plot"><svg role="img"></svg><div class="tip" hidden></div></div>
+<figcaption>Value a year in 2030. The dot is the middle run, and eight runs in ten land inside the band. A result counts if it comes with a number.</figcaption>
+</figure>
+<p>The evidence is thinnest in production operations. My model puts that area at $5.7 billion a year, and I found no public generative AI result there with a number on it.</p>
+</div>
+</section>
+
+<section>
+<h2>What I’d do</h2>
+<div class="text">
+<p>McKinsey sized <a href="https://www.mckinsey.com/industries/oil-and-gas/our-insights/can-upstream-oil-and-gas-produce-value-from-ais-230-billion-dollar-pay-zone">more than 550 uses for AI</a> in upstream oil and gas, and ten of them drive nearly half the value. Fund a few of those. Give each AI agent a number your asset manager already reports, such as downtime or cost per well, and pay vendors on it.</p>
+</div>
+</section>
+
+<section>
+<h2>The paper</h2>
+<div class="text">
+<p><a href="https://www.preprints.org/manuscript/202611.2610">From Tokens to Barrels</a> lists the source for each figure, the model inputs, and seven predictions you can check in 2028. It is a preprint, so it has not been through peer review yet.</p>
+<p>I work at SLB, which sells AI software to oil and gas companies. The company figures here come from public sources.</p>
+</div>
+</section>
+</main>
+
+<script>
+(() => {
+  document.documentElement.classList.add('js');
+  const NS = 'http://www.w3.org/2000/svg', INK = '#1c2b2a', MUTED = '#586765', RULE = '#dfe5e2', SOFT = '#cdd6d3', PALE = '#eef2f0', QUIET = '#8a9793', BLUE = '#2446e0', TINT = '#8c9df1';
+  const add = (parent, name, attrs, text) => { const e = document.createElementNS(NS, name); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; parent.append(e); return e; };
+  const path = pts => 'M' + pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L');
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const money = n => '$' + Math.abs(n).toLocaleString('en-US');
+  const cents = n => '$' + (Math.abs(n - Math.round(n)) < .005 ? Math.round(n) : n.toFixed(2));
+  const one = n => n.toFixed(1);
+
+  // Each chart redraws from its own controls, at the real pixel width, so labels stay readable on a phone.
+  const setup = (id, draw) => {
+    const fig = document.getElementById(id), svg = fig.querySelector('svg'), box = svg.parentNode, tip = fig.querySelector('.tip'), inputs = [...fig.querySelectorAll('input')], now = fig.querySelector('.now');
+    const go = () => {
+      const v = {}, w = Math.floor(box.clientWidth); if (!w) return;
+      for (const i of inputs) {
+        if (i.type === 'checkbox') { v[i.id] = i.checked; continue; }
+        v[i.id] = i.dataset.steps ? +i.dataset.steps.split(' ')[i.value] : +i.value;
+        const text = (i.dataset.pre || '') + v[i.id] + (i.dataset.unit || ''); i.setAttribute('aria-valuetext', text); fig.querySelector('output[for=' + i.id + ']').textContent = text;
+        i.style.setProperty('--at', 100 * (i.value - i.min) / (i.max - i.min) + '%');
+      }
+      if (tip) tip.hidden = true;
+      const say = draw(svg, w, v); if (now.textContent !== say) now.textContent = say;
+    };
+    fig.addEventListener('input', go); new ResizeObserver(go).observe(box);
+    return { svg, box, tip, inputs, go };
+  };
+  const frame = (svg, w, h) => { svg.setAttribute('width', w); svg.setAttribute('height', h); svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h); svg.replaceChildren(); };
+  const show = (c, x, y, lines) => {
+    c.tip.replaceChildren(...lines.map((s, i) => { const e = document.createElement(i ? 'span' : 'b'); e.textContent = s; return e; })); c.tip.hidden = false;
+    c.tip.style.left = clamp(x - c.tip.offsetWidth / 2, 0, c.box.clientWidth - c.tip.offsetWidth) + 'px'; c.tip.style.top = y - c.tip.offsetHeight - 14 + 'px';
+  };
+  const spot = (c, e) => { const r = c.svg.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+
+  // The record: one dot for each $10 million, drawn once per width so ticking the box can fade the dots
+  const claims = [['Aramco', 180, '$1.8 billion, 2024', 'Mixed with older AI'], ['ADNOC', 50, '$500 million, 2023', 'No generative AI named'], ['Equinor', 13, '$130 million, 2025', 'Older machine learning'], ['Petrobras', 12, '$120 million, 2024', ''], ['Chevron', 10, 'Over $100 million, 2026', 'Mixed with older AI']];
+  let made = { w: 0 };
+  setup('record', (svg, w, v) => {
+    if (made.w !== w) {
+      const wide = w >= 600, side = wide ? 200 : 0, high = wide ? 3 : 4, g = Math.min(13, (w - side) / (180 / high)), head = wide ? 0 : 28, step = wide ? 64 : head + high * g + 22;
+      frame(svg, w, step * claims.length - 22); made = { w, rows: [] };
+      claims.forEach((c, i) => {
+        const y = i * step, dots = [], name = add(svg, 'text', { x: 0, y: y + 15, class: 'strong' }, c[0]), note = add(svg, 'text', wide ? { x: 0, y: y + 36 } : { x: 98, y: y + 15 });
+        for (let k = 0; k < c[1]; k++) { const col = Math.floor(k / high); dots.push(add(svg, 'circle', { cx: side + g * (col + .5), cy: y + head + g * (k % high + .5), r: g * .36, 'stroke-width': 1.25, style: 'transition-delay:' + Math.round(500 * (1 - col * high / 180)) + 'ms' })); }
+        made.rows.push({ note, name, dots, c });
+      });
+    }
+    for (const r of made.rows) {
+      const off = v.gen && r.c[3]; r.note.textContent = off ? r.c[3] : r.c[2]; r.name.style.fill = off ? MUTED : INK;
+      for (const d of r.dots) { d.style.fill = off ? '#fff' : BLUE; d.style.stroke = off ? '#b9c5c1' : BLUE; }
+    }
+    return v.gen ? 'One figure is generative AI: $120 million.' : 'Five companies put a dollar figure on AI.';
+  });
+
+  // Saved hours: 40 hours, 16 of them open to AI. Money = cost x 40% x time saved x share captured, less the tool
+  setup('hours', (svg, w, v) => {
+    const gap = 6, cw = (w - 4 * gap) / 5, rh = w < 560 ? 24 : 29, T = 28, saved = 16 * v.saves / 100, kept = saved * v.keep / 100, net = Math.round(70000 * .4 * v.saves * v.keep / 1e4 - 600);
+    frame(svg, w, T + 8 * rh);
+    ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].forEach((d, i) => {
+      add(svg, 'text', { x: i * (cw + gap), y: 15 }, d);
+      for (let h = 0; h < 8; h++) add(svg, 'rect', { x: i * (cw + gap), y: T + h * rh, width: cw, height: rh - 3, rx: 3, fill: i < 3 ? PALE : SOFT });
+    });
+    for (let i = 0; i < Math.ceil(saved - 1e-9); i++) {
+      const x = (4 - Math.floor(i / 8)) * (cw + gap), y = T + (7 - i % 8) * rh, full = rh - 3, a = clamp(saved - i, 0, 1) * full, b = clamp(kept - i, 0, 1) * full;
+      add(svg, 'rect', { x: x + .75, y: y + full - a + .75, width: cw - 1.5, height: Math.max(1, a - 1.5), rx: Math.min(2.5, a / 3), fill: '#fff', stroke: BLUE, 'stroke-width': 1.5 });
+      if (b > 0) add(svg, 'rect', { x, y: y + full - b, width: cw, height: b, rx: Math.min(3, b / 2), fill: BLUE });
+    }
+    const n = +one(saved), m = +one(kept);
+    return n + (n === 1 ? ' hour' : ' hours') + ' saved, ' + (m || 'none') + ' turned into money. You ' + (net < 0 ? 'lose ' : 'net ') + money(net) + ' a year.';
+  });
+
+  // Token prices: the return is 3 / (everything else + tokens / price cut)
+  const L = 40, R = 26, LOG = Math.log(286), back = (s, k) => 3 / (1 - s + s / k);
+  const price = setup('price', (svg, w, v) => {
+    const s = v.tokens / 100, k = v.cheaper, h = 330, T = 44, B = 58, x = c => L + (w - L - R) * Math.log(c) / LOG, y = d => h - B - (h - T - B) * d / 8, cap = 3 / (1 - s);
+    frame(svg, w, h);
+    add(svg, 'text', { x: 0, y: 14 }, 'Return on each $1 you spend');
+    for (const d of [0, 2, 4, 6, 8]) { add(svg, 'line', { x1: L, x2: w - R, y1: y(d), y2: y(d), stroke: RULE }); add(svg, 'text', { x: L - 10, y: y(d) + 5, 'text-anchor': 'end' }, '$' + d); }
+    for (const t of w < 520 ? [1, 10, 100] : [1, 3, 10, 30, 100, 286]) add(svg, 'text', { x: x(t), y: h - 34, 'text-anchor': 'middle' }, t === 1 ? 'Today' : t + '×');
+    add(svg, 'text', { x: (L + w - R) / 2, y: h - 8, 'text-anchor': 'middle' }, 'How many times cheaper tokens get');
+    add(svg, 'line', { x1: L, x2: w - R, y1: y(cap), y2: y(cap), stroke: MUTED, 'stroke-width': 1.5, 'stroke-dasharray': '6 4' });
+    add(svg, 'text', { x: L + 6, y: y(cap) - 10, class: 'clear' }, 'Limit with free tokens: ' + cents(cap));
+    const pts = []; for (let i = 0; i <= 120; i++) { const c = Math.exp(LOG * i / 120); pts.push([x(c), y(back(s, c))]); }
+    add(svg, 'path', { d: path(pts), fill: 'none', stroke: BLUE, 'stroke-width': 2.5, 'stroke-linejoin': 'round' });
+    add(svg, 'line', { x1: x(k), x2: x(k), y1: y(back(s, k)), y2: h - B, stroke: QUIET });
+    add(svg, 'circle', { cx: x(k), cy: y(back(s, k)), r: 8, fill: BLUE, stroke: '#fff', 'stroke-width': 2 });
+    const right = x(k) + 70 > w; add(svg, 'text', { x: x(k) + (right ? -12 : 12), y: y(back(s, k)) + 30, 'text-anchor': right ? 'end' : 'start', class: 'strong clear' }, cents(back(s, k)));
+    return k === 1 ? 'At today’s prices, $1 returns $3.' : 'Make tokens ' + k + ' times cheaper and $1 returns ' + cents(back(s, k)) + '.';
+  });
+  const drag = e => {
+    const c = Math.exp(LOG * clamp((spot(price, e)[0] - L) / (price.box.clientWidth - L - R), 0, 1)), i = price.inputs[1], all = i.dataset.steps.split(' ');
+    i.value = all.reduce((best, s, j) => Math.abs(Math.log(s / c)) < Math.abs(Math.log(all[best] / c)) ? j : best, 0); price.go();
+  };
+  price.svg.addEventListener('pointerdown', e => { price.svg.setPointerCapture(e.pointerId); drag(e); });
+  price.svg.addEventListener('pointermove', e => { if (price.svg.hasPointerCapture(e.pointerId)) drag(e); });
+
+  // The model from the paper (inputs in its Table 2), 20,000 runs with a fixed seed. Values in $ billion a year.
+  const N = 20000, areas = [
+    { name: 'Subsurface and reservoir', weight: .22, part: [.20, .35, .50], results: 3 }, { name: 'Production operations', weight: .26, part: [.10, .20, .35], results: 0 },
+    { name: 'Drilling and completions', weight: .24, part: [.10, .20, .30], results: 2 }, { name: 'Engineering and documents', weight: .07, part: [.45, .65, .85], results: 1 },
+    { name: 'Maintenance and integrity', weight: .14, part: [.15, .30, .45], results: 1 }, { name: 'Office functions and IT', results: 2 },
+    { name: 'Safety and emissions', weight: .07, part: [.15, .30, .45], results: 0 }, { name: 'Midstream, refining, trading', results: 0 }];
+  const field = new Float64Array(N), rest = new Float64Array(N); areas.forEach(a => { a.runs = new Float64Array(N); });
+  (() => {
+    let seed = 42;
+    const U = () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+    const tri = (a, m, b) => { const u = U(); return u < (m - a) / (b - a) ? a + Math.sqrt(u * (b - a) * (m - a)) : b - Math.sqrt((1 - u) * (b - a) * (b - m)); };
+    const bell = () => Math.sqrt(-2 * Math.log(1 - U())) * Math.cos(2 * Math.PI * U());
+    const gamma = k => { const d = k - 1 / 3, c = 1 / Math.sqrt(9 * d); for (;;) { const x = bell(), v = (1 + c * x) ** 3; if (v > 0 && Math.log(1 - U()) < .5 * x * x + d - d * v + d * Math.log(v)) return d * v; } };
+    for (let i = 0; i < N; i++) {
+      const pool = tri(50, 125, 150), w = areas.map(a => a.weight ? gamma(40 * a.weight) : 0), sum = w.reduce((a, b) => a + b);
+      areas.forEach((a, j) => { if (a.weight) field[i] += a.runs[i] = pool * w[j] / sum * tri(...a.part); });
+      areas[7].runs[i] = 365 * 83.6e6 * (.5 + .7 * U()) * tri(.20, .35, .50) * tri(.10, .20, .35) / 1e9;
+      areas[5].runs[i] = 12.4e6 * tri(.10, .15, .25) * tri(.40, .60, .80) * (tri(4e4, 7e4, 11e4) * tri(.25, .40, .55) * tri(.15, .25, .40) * tri(.25, .40, .60) - tri(300, 600, 1200)) / 1e9;
+      rest[i] = areas[5].runs[i] + areas[7].runs[i];
+    }
+  })();
+  const at = (sorted, q) => sorted[Math.min(N - 1, Math.floor(q * N))];
+  areas.forEach(a => { a.runs.sort(); a.low = at(a.runs, .1); a.mid = at(a.runs, .5); a.high = at(a.runs, .9); });
+
+  // The forecast: 100 dots, each at the middle of its 1% of runs
+  let dots = [];
+  const forecast = setup('forecast', (svg, w, v) => {
+    const scale = v.pool / 111 * v.part / 29, total = field.map((f, i) => f * scale + rest[i]).sort(), q = p => at(total, p), top = [30, 60, 90, 120].find(t => t >= q(.99)) || 150, cols = 30, cell = w / cols;
+    const stacks = Array(cols).fill(0), seats = Array.from({ length: 100 }, (_, i) => { const val = q((i + .5) / 100), c = Math.min(cols - 1, Math.floor(val / top * cols)); return { val, i, c, row: stacks[c]++ }; });
+    const room = w < 560 ? 150 : 270, size = Math.min(cell, room / Math.max(...stacks)), h = 40 + room + 58, base = 40 + room, x = d => w * d / top, mid = q(.5);
+    frame(svg, w, h);
+    const label = 'Middle: $' + Math.round(mid) + ' billion', half = label.length * 4.6;
+    add(svg, 'line', { x1: x(mid), x2: x(mid), y1: 26, y2: base - 8 - size * stacks[Math.min(cols - 1, Math.floor(mid / top * cols))], stroke: INK, 'stroke-width': 1.5 });
+    add(svg, 'text', { x: clamp(x(mid), half, w - half), y: 15, 'text-anchor': 'middle', class: 'strong' }, label);
+    dots = seats.map(s => ({ ...s, x: cell * (s.c + .5), y: base - 3 - size * (s.row + .5) }));
+    for (const d of dots) add(svg, 'circle', { cx: d.x, cy: d.y, r: size * .43, fill: d.i < 10 || d.i > 89 ? SOFT : BLUE, stroke: '#fff', 'stroke-width': 1 });
+    add(svg, 'line', { x1: 0, x2: w, y1: base, y2: base, stroke: INK });
+    for (let i = 0; i <= 6; i += w < 420 ? 2 : 1) add(svg, 'text', { x: x(top * i / 6), y: base + 22, 'text-anchor': i ? i < 6 ? 'middle' : 'end' : 'start' }, i === 6 ? '$' + top + 'B' : '$' + top * i / 6);
+    add(svg, 'text', { x: w / 2, y: base + 50, 'text-anchor': 'middle' }, 'Value a year in 2030, in billions');
+    add(svg, 'line', { x1: x(2.2), x2: x(2.2), y1: base - 52, y2: base, stroke: QUIET, 'stroke-width': 1.5 }); add(svg, 'text', { x: x(2.2), y: base - 60 }, '2025: $2.2B');
+    return '$' + Math.round(mid) + ' billion a year. Eight runs in ten land between $' + Math.round(q(.1)) + ' and $' + Math.round(q(.9)) + ' billion.';
+  });
+  forecast.svg.addEventListener('pointermove', e => {
+    const s = spot(forecast, e); let best = null, d = 30; for (const p of dots) { const r = Math.hypot(p.x - s[0], p.y - s[1]); if (r < d) { d = r; best = p; } }
+    if (best) show(forecast, best.x, best.y, ['$' + one(best.val) + ' billion', (99 - best.i) + ' of 100 dots land higher']); else forecast.tip.hidden = true;
+  });
+  forecast.svg.addEventListener('pointerleave', () => { forecast.tip.hidden = true; });
+
+  // Where it sits
+  let rows = [];
+  const where = setup('areas', (svg, w, v) => {
+    const wide = w >= 600, side = wide ? 236 : 0, step = wide ? 46 : 56, H = step * areas.length, x = d => side + 8 + (w - side - 64) * d / 13;
+    frame(svg, w, H + 34); rows = [];
+    svg.setAttribute('aria-label', 'Value a year in 2030, in billions of dollars. ' + areas.map(a => a.name + ': ' + one(a.mid) + ', from ' + one(a.low) + ' to ' + one(a.high) + ', ' + (a.results || 'no') + ' public results').join('. ') + '.');
+    for (const t of [0, 4, 8, 12]) { add(svg, 'line', { x1: x(t), x2: x(t), y1: 0, y2: H, stroke: RULE }); add(svg, 'text', { x: x(t), y: H + 24, 'text-anchor': 'middle' }, t ? '$' + t + 'B' : '$0'); }
+    areas.forEach((a, i) => {
+      const y = i * step + (wide ? step / 2 : 38), off = v.open && a.results;
+      add(svg, 'text', { x: 0, y: wide ? y + 5 : y - 18, class: 'clear', style: 'fill:' + (off ? MUTED : INK) }, a.name);
+      add(svg, 'rect', { x: x(a.low), y: y - 3, width: x(a.high) - x(a.low), height: 6, rx: 3, fill: off ? SOFT : TINT });
+      add(svg, 'circle', { cx: x(a.mid), cy: y, r: 8, fill: off ? QUIET : BLUE, stroke: '#fff', 'stroke-width': 2 });
+      add(svg, 'text', { x: x(a.high) + 10, y: y + 6, class: 'strong clear', style: off ? 'fill:' + MUTED : '' }, '$' + one(a.mid) + 'B');
+      rows.push({ a, y, x: x(a.mid) });
+    });
+    return v.open ? 'Three areas worth $9.5 billion have no public result.' : 'Subsurface, production and drilling hold 54% of the value.';
+  });
+  where.svg.addEventListener('pointermove', e => {
+    const s = spot(where, e), i = Math.floor(s[1] / (where.box.clientWidth >= 600 ? 46 : 56)), r = rows[i]; if (!r) { where.tip.hidden = true; return; }
+    show(where, r.x, r.y, [r.a.name + ': $' + one(r.a.mid) + ' billion', 'Eight runs in ten: $' + one(r.a.low) + ' to $' + one(r.a.high) + ' billion', (r.a.results || 'No') + ' public generative AI result' + (r.a.results === 1 ? '' : r.a.results ? 's' : '')]);
+  });
+  where.svg.addEventListener('pointerleave', () => { where.tip.hidden = true; });
+})();
+</script>
+</body>
+</html>
