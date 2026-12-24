@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Five mental models for engineering leaders</title>
+<title>5 Mental Models for Engineering Leadership in the AI Era</title>
 <meta name="author" content="Abhinav Kohar">
-<meta name="description" content="Where to use AI, how busy to keep people, when to add more, and what to spend on tools. Five charts you can set to your own team.">
+<meta name="description" content="Five mental models for engineering leaders, with interactive charts: where AI coding tools help, how busy to keep reviewers and what to spend on platforms.">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://abhinavkohar.github.io/blog/mental-models/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Abhinav Kohar">
@@ -16,8 +17,14 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Five mental models for engineering leaders, beside twelve dots joined by 66 lines">
+<meta property="article:published_time" content="2026-12-24T16:32:39-06:00">
+<meta property="article:author" content="https://abhinavkohar.github.io/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%232446e0' d='M0 0h32v32H0z'/%3E%3Ccircle cx='16' cy='16' r='7.5' fill='%2316289a' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/mona-sans@5.3.1/files/mona-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"Five mental models for engineering leaders","description":"Five mental models for engineering leaders, with interactive charts: where AI coding tools help, how busy to keep reviewers and what to spend on platforms.","image":"https://abhinavkohar.github.io/blog/mental-models/share.jpg","datePublished":"2026-12-24T16:32:39-06:00","dateModified":"2026-12-24T17:48:00-06:00","inLanguage":"en","mainEntityOfPage":"https://abhinavkohar.github.io/blog/mental-models/","author":{"@type":"Person","@id":"https://abhinavkohar.github.io/#abhinav-kohar","name":"Abhinav Kohar","url":"https://abhinavkohar.github.io/","jobTitle":"Head of AI Platform","worksFor":{"@type":"Organization","name":"SLB"}},"keywords":["engineering leadership","mental models","AI coding tools","AI agents","platform engineering"]}
+</script>
 <style>
 @font-face { font-family: "Mona Sans"; font-weight: 200 900; font-stretch: 75% 125%; font-display: swap; src: url(https://cdn.jsdelivr.net/npm/@fontsource-variable/mona-sans@5.3.1/files/mona-sans-latin-wdth-normal.woff2) format("woff2"); }
 :root { --ink: #1c2b2a; --muted: #586765; --rule: #dfe5e2; --signal: #2446e0; --deep: #16289a; --quiet: #8a9793; --edge: clamp(1.25rem, 5vw, 5rem); }
@@ -33,7 +40,7 @@ nav a { font-size: 1.0625rem; text-decoration: none; }
 h1 { max-width: 15ch; margin: clamp(3.5rem, 12vh, 7rem) 0 1.75rem; font-size: clamp(2.75rem, 6.6vw, 6.25rem); font-weight: 600; font-stretch: 112%; line-height: .95; letter-spacing: -.045em; text-wrap: balance; }
 .dek { max-width: 34ch; margin: 0; font-size: clamp(1.25rem, 1.75vw, 1.6rem); line-height: 1.32; letter-spacing: -.01em; text-wrap: balance; }
 .meta { margin: 1rem 0 0; font-size: .9375rem; color: var(--muted); }
-.meta time { margin-right: 1.25rem; }
+.meta time, .meta span { margin-right: 1.25rem; }
 
 section { display: grid; grid-template-columns: minmax(9rem, 1fr) minmax(0, 3fr); gap: 1rem 2rem; max-width: 84rem; padding: 5.5rem var(--edge) 0; }
 h2 { position: sticky; top: 2rem; align-self: start; margin: 0; font-size: 1.375rem; font-weight: 600; line-height: 1.2; letter-spacing: -.015em; }
@@ -76,6 +83,9 @@ figcaption { margin-top: 1rem; font-size: .9375rem; line-height: 1.45; color: va
 .sources { max-width: 40rem; margin: 0; padding: 0; list-style: none; font-size: 1rem; }
 .sources li { padding: .7rem 0; border-top: 1px solid var(--rule); }
 .sources li:first-child { padding-top: 0; border-top: 0; }
+.more { max-width: 40rem; margin: 0; padding: 0; list-style: none; }
+.more li { padding: .7rem 0; border-top: 1px solid var(--rule); }
+.more li:first-child { padding-top: 0; border-top: 0; }
 main { padding-bottom: 7rem; }
 
 @media (max-width: 56rem) {
@@ -91,14 +101,14 @@ main { padding-bottom: 7rem; }
 <nav><a href="../../">Abhinav Kohar</a></nav>
 <h1>Five mental models for engineering leaders</h1>
 <p class="dek">Each one comes down to a line of arithmetic. Set the sliders to your own team.</p>
-<p class="meta"><time datetime="2026-12-24">December 24, 2026</time> Views here are my own, not my employer’s.</p>
+<p class="meta"><time datetime="2026-12-24">December 24, 2026</time> <span>Engineering leadership and AI</span> Views here are my own, not my employer’s.</p>
 </header>
 
 <main>
 <section>
 <h2>Amdahl’s law</h2>
 <div class="text">
-<p class="claim">Speed up the slowest part</p>
+<h3 class="claim">Speed up the slowest part</h3>
 <p>You give your team an AI tool and they write code twice as fast. A 100-day project now takes 85 days, because the 70 days of deciding and reviewing stayed the same.</p>
 <p>Gene Amdahl made the argument about computers in 1967. For software, Bain puts writing and testing code at <a href="https://www.bain.com/insights/from-pilots-to-payoff-generative-ai-in-software-development-technology-report-2025/">25% to 35% of the time</a> from idea to launch.</p>
 <figure class="chart" id="amdahl">
@@ -118,7 +128,7 @@ main { padding-bottom: 7rem; }
 <section>
 <h2>The queue curve</h2>
 <div class="text">
-<p class="claim">Leave slack where others wait</p>
+<h3 class="claim">Leave slack where others wait</h3>
 <p>Picture the reviewer six teams depend on. Requests arrive at random and take a day each on average. At 80% busy, a new request waits four days before the reviewer opens it. At 90% it waits nine, and at 95% it waits nineteen.</p>
 <figure class="chart" id="queue">
 <p class="now" aria-live="polite"></p>
@@ -136,7 +146,7 @@ main { padding-bottom: 7rem; }
 <section>
 <h2>Lusser’s law</h2>
 <div class="text">
-<p class="claim">Reliability multiplies</p>
+<h3 class="claim">Reliability multiplies</h3>
 <p>Your AI agent gets each step right 95% of the time. Give it a 20-step job and it finishes 36 times in 100.</p>
 <p>Robert Lusser <a href="https://mathshistory.st-andrews.ac.uk/Extras/reliability_history/">worked out the rule</a> while studying why missiles failed: multiply the reliability of the parts to get the reliability of the whole.</p>
 <figure class="chart" id="lusser">
@@ -157,7 +167,7 @@ main { padding-bottom: 7rem; }
 <section>
 <h2>Brooks’s law</h2>
 <div class="text">
-<p class="claim">More people, more conversations</p>
+<h3 class="claim">More people, more conversations</h3>
 <p>Fred Brooks managed IBM’s OS/360 project and concluded that adding people to a late software project makes it later. New people need teaching, and they add a conversation with each person already on the team. Five people make 10 pairs. Twelve make 66.</p>
 <figure class="chart" id="brooks">
 <p class="now" aria-live="polite"></p>
@@ -175,7 +185,7 @@ main { padding-bottom: 7rem; }
 <section>
 <h2>Compounding</h2>
 <div class="text">
-<p class="claim">Pay for tools early</p>
+<h3 class="claim">Pay for tools early</h3>
 <p>Take two teams of the same size. One spends all its time on features. The other gives a fifth of its time to tools that make it 3% faster each month. The tools team falls behind at first, draws level in month 16, and after three years has shipped 41% more.</p>
 <figure class="chart" id="compound">
 <p class="now" aria-live="polite"></p>
@@ -206,6 +216,13 @@ main { padding-bottom: 7rem; }
 <li>Phillip Armour, <a href="https://cacm.acm.org/opinion/a-little-queue-theory/">A Little Queue Theory</a>, Communications of the ACM, January 2015</li>
 <li>University of St Andrews, <a href="https://mathshistory.st-andrews.ac.uk/Extras/reliability_history/">A brief history of reliability</a></li>
 <li>Fred Brooks, The Mythical Man-Month, Addison-Wesley, 1975</li>
+</ul>
+</section>
+<section>
+<h2>Keep reading</h2>
+<ul class="more">
+<li><a href="../ai-startup-investment-theses-2027/">Five AI startup investment theses for 2027 and beyond</a></li>
+<li><a href="../tokens-to-barrels/">From tokens to barrels</a>, on what generative AI is worth to oil and gas</li>
 </ul>
 </section>
 </main>
