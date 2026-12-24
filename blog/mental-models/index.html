@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Five mental models for engineering leaders</title>
+<meta name="author" content="Abhinav Kohar">
+<meta name="description" content="Where to use AI, how busy to keep people, when to add more, and what to spend on tools. Five charts you can set to your own team.">
+<link rel="canonical" href="https://abhinavkohar.github.io/blog/mental-models/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Abhinav Kohar">
+<meta property="og:url" content="https://abhinavkohar.github.io/blog/mental-models/">
+<meta property="og:title" content="Five mental models for engineering leaders">
+<meta property="og:description" content="Five charts you can set to your own team, from AI coding tools to platform budgets.">
+<meta property="og:image" content="https://abhinavkohar.github.io/blog/mental-models/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Five mental models for engineering leaders, beside twelve dots joined by 66 lines">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%232446e0' d='M0 0h32v32H0z'/%3E%3Ccircle cx='16' cy='16' r='7.5' fill='%2316289a' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
+<style>
+@font-face { font-family: "Mona Sans"; font-weight: 200 900; font-stretch: 75% 125%; font-display: swap; src: url(https://cdn.jsdelivr.net/npm/@fontsource-variable/mona-sans@5.3.1/files/mona-sans-latin-wdth-normal.woff2) format("woff2"); }
+:root { --ink: #1c2b2a; --muted: #586765; --rule: #dfe5e2; --signal: #2446e0; --deep: #16289a; --quiet: #8a9793; --edge: clamp(1.25rem, 5vw, 5rem); }
+* { box-sizing: border-box; }
+html { color-scheme: light; }
+body { margin: 0; background: #fff; color: var(--ink); font: 400 1.125rem/1.6 "Mona Sans", system-ui, sans-serif; }
+a { color: inherit; text-decoration: underline; text-decoration-color: #a9b6b2; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+a:hover { color: var(--signal); text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+
+header { padding: 1.75rem var(--edge) 0; }
+nav a { font-size: 1.0625rem; text-decoration: none; }
+h1 { max-width: 15ch; margin: clamp(3.5rem, 12vh, 7rem) 0 1.75rem; font-size: clamp(2.75rem, 6.6vw, 6.25rem); font-weight: 600; font-stretch: 112%; line-height: .95; letter-spacing: -.045em; text-wrap: balance; }
+.dek { max-width: 34ch; margin: 0; font-size: clamp(1.25rem, 1.75vw, 1.6rem); line-height: 1.32; letter-spacing: -.01em; text-wrap: balance; }
+.meta { margin: 1rem 0 0; font-size: .9375rem; color: var(--muted); }
+.meta time { margin-right: 1.25rem; }
+
+section { display: grid; grid-template-columns: minmax(9rem, 1fr) minmax(0, 3fr); gap: 1rem 2rem; max-width: 84rem; padding: 5.5rem var(--edge) 0; }
+h2 { position: sticky; top: 2rem; align-self: start; margin: 0; font-size: 1.375rem; font-weight: 600; line-height: 1.2; letter-spacing: -.015em; }
+.text { max-width: 52rem; }
+.text > p { max-width: 40rem; margin: 0 0 1.1rem; }
+.text > .claim { margin: 0 0 1.25rem; font-size: clamp(1.625rem, 2.6vw, 2.375rem); font-weight: 500; line-height: 1.15; letter-spacing: -.025em; }
+
+.chart { display: none; margin: 2.25rem 0; padding: 1.5rem 0 1.25rem; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); }
+.js .chart { display: block; }
+.now { min-height: 1.25em; margin: 0 0 1.25rem; font-size: clamp(1.25rem, 1.9vw, 1.5rem); font-weight: 500; line-height: 1.25; letter-spacing: -.015em; }
+.set { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: .5rem 3rem; font-size: 1rem; line-height: 1.35; }
+.dial { display: grid; grid-template-columns: 1fr auto; gap: 0 1rem; align-content: end; }
+.dial output { font-weight: 600; }
+.dial input { grid-column: 1 / -1; }
+.tick { display: flex; gap: .75rem; align-items: center; grid-column: 1 / -1; padding: .5rem 0; }
+.tick input { flex: none; width: 1.35rem; height: 1.35rem; margin: 0; accent-color: var(--signal); }
+input[type=range] { --at: 50%; appearance: none; width: 100%; height: 2.75rem; margin: 0; background: none; cursor: pointer; }
+input[type=range]::-webkit-slider-runnable-track { height: 2px; background: linear-gradient(var(--signal), var(--signal)) 0 0 / var(--at) 100% no-repeat #b9c5c1; }
+input[type=range]::-webkit-slider-thumb { appearance: none; width: 24px; height: 24px; margin-top: -11px; border: 5px solid #fff; border-radius: 50%; background: var(--deep); box-shadow: 0 0 0 2px var(--signal); }
+input[type=range]::-moz-range-track { height: 2px; background: #b9c5c1; }
+input[type=range]::-moz-range-progress { height: 2px; background: var(--signal); }
+input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border: 5px solid #fff; border-radius: 50%; background: var(--deep); box-shadow: 0 0 0 2px var(--signal); }
+
+.key { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin: 1rem 0 0; font-size: .9375rem; line-height: 1.4; }
+.key span { display: inline-flex; gap: .5rem; align-items: center; }
+.key i { flex: none; width: 1rem; height: 1rem; border-radius: 3px; }
+.key .line { height: 3px; border-radius: 2px; }
+.key .dot { border-radius: 50%; }
+.plot { position: relative; margin-top: 1.25rem; }
+svg { display: block; overflow: visible; font: 500 15px "Mona Sans", system-ui, sans-serif; }
+svg text { fill: var(--muted); }
+svg .strong { fill: var(--ink); font-size: 17px; font-weight: 600; }
+#compound .now { min-height: 2.5em; }
+#queue svg { cursor: ew-resize; touch-action: pan-y; }
+.tip { position: absolute; z-index: 1; display: grid; padding: .5rem .75rem; background: #fff; border: 1px solid var(--ink); font-size: .9375rem; line-height: 1.4; white-space: nowrap; pointer-events: none; }
+.tip[hidden] { display: none; }
+.tip b { font-weight: 600; }
+.tip span { color: var(--muted); }
+figcaption { margin-top: 1rem; font-size: .9375rem; line-height: 1.45; color: var(--muted); }
+.sources { max-width: 40rem; margin: 0; padding: 0; list-style: none; font-size: 1rem; }
+.sources li { padding: .7rem 0; border-top: 1px solid var(--rule); }
+.sources li:first-child { padding-top: 0; border-top: 0; }
+main { padding-bottom: 7rem; }
+
+@media (max-width: 56rem) {
+  section { grid-template-columns: minmax(0, 1fr); padding-top: 4rem; }
+  .now { min-height: 2.5em; }
+  #compound .now { min-height: 3.75em; }
+  h2 { position: static; color: var(--muted); font-size: 1.125rem; }
+}
+</style>
+</head>
+<body>
+<header>
+<nav><a href="../../">Abhinav Kohar</a></nav>
+<h1>Five mental models for engineering leaders</h1>
+<p class="dek">Each one comes down to a line of arithmetic. Set the sliders to your own team.</p>
+<p class="meta"><time datetime="2026-12-24">December 24, 2026</time> Views here are my own, not my employer’s.</p>
+</header>
+
+<main>
+<section>
+<h2>Amdahl’s law</h2>
+<div class="text">
+<p class="claim">Speed up the slowest part</p>
+<p>You give your team an AI tool and they write code twice as fast. A 100-day project now takes 85 days, because the 70 days of deciding and reviewing stayed the same.</p>
+<p>Gene Amdahl made the argument about computers in 1967. For software, Bain puts writing and testing code at <a href="https://www.bain.com/insights/from-pilots-to-payoff-generative-ai-in-software-development-technology-report-2025/">25% to 35% of the time</a> from idea to launch.</p>
+<figure class="chart" id="amdahl">
+<p class="now" aria-live="polite"></p>
+<div class="set">
+<div class="dial"><label for="share">Time spent writing and testing code</label><output for="share"></output><input type="range" id="share" min="10" max="90" step="5" value="30" data-unit="%"></div>
+<div class="dial"><label for="speed">How much faster AI makes that part</label><output for="speed"></output><input type="range" id="speed" min="0" max="10" value="3" data-steps="1 1.25 1.5 2 3 4 5 10 20 50 100" data-unit="×"></div>
+</div>
+<p class="key"><span><i style="background:#cdd6d3"></i>Deciding, reviewing, releasing</span><span><i style="background:#2446e0"></i>Writing and testing code</span></p>
+<div class="plot"><svg role="img" aria-label="Two bars compare a 100-day project before and after the AI tool"></svg></div>
+<figcaption>The first slider starts at 30%, inside Bain’s range.</figcaption>
+</figure>
+<p>Instant coding would still leave you with a 70-day project. The bottleneck also moves: in <a href="https://www.bain.com/insights/the-missing-architecture-for-agentic-software-development-technology-report-2026/">Bain’s 2026 survey</a>, developers finished about 21% more tasks and review time rose by about 91%. Time how long a change waits for a reviewer before you buy another coding tool.</p>
+</div>
+</section>
+
+<section>
+<h2>The queue curve</h2>
+<div class="text">
+<p class="claim">Leave slack where others wait</p>
+<p>Picture the reviewer six teams depend on. Requests arrive at random and take a day each on average. At 80% busy, a new request waits four days before the reviewer opens it. At 90% it waits nine, and at 95% it waits nineteen.</p>
+<figure class="chart" id="queue">
+<p class="now" aria-live="polite"></p>
+<div class="set">
+<div class="dial"><label for="busy">How busy each reviewer is</label><output for="busy"></output><input type="range" id="busy" min="40" max="96" value="80" data-unit="%"></div>
+</div>
+<p class="key"><span><i class="line" style="background:#2446e0"></i>One reviewer</span><span><i class="line" style="background:#8a9793"></i>Two reviewers sharing the queue</span></p>
+<div class="plot"><svg role="img" aria-label="Waiting time rises slowly until a reviewer is about 80% busy, then climbs steeply"></svg></div>
+<figcaption>Assumes requests arrive at random and vary in size. You can drag the chart too.</figcaption>
+</figure>
+<p>That reviewer’s full calendar looks efficient, and six teams pay for it in weeks. You can take work away, or train a second person to share the queue. Even if the workload doubles and keeps both of them 80% busy, the wait drops from four days to under two. Phillip Armour <a href="https://cacm.acm.org/opinion/a-little-queue-theory/">works through similar math</a> for software teams.</p>
+</div>
+</section>
+
+<section>
+<h2>Lusser’s law</h2>
+<div class="text">
+<p class="claim">Reliability multiplies</p>
+<p>Your AI agent gets each step right 95% of the time. Give it a 20-step job and it finishes 36 times in 100.</p>
+<p>Robert Lusser <a href="https://mathshistory.st-andrews.ac.uk/Extras/reliability_history/">worked out the rule</a> while studying why missiles failed: multiply the reliability of the parts to get the reliability of the whole.</p>
+<figure class="chart" id="lusser">
+<p class="now" aria-live="polite"></p>
+<div class="set">
+<div class="dial"><label for="each">How often each step works</label><output for="each"></output><input type="range" id="each" min="0" max="9" value="4" data-steps="80 85 90 93 95 97 98 99 99.5 99.9" data-unit="%"></div>
+<div class="dial"><label for="steps">Steps in the job</label><output for="steps"></output><input type="range" id="steps" min="1" max="50" value="20"></div>
+<div class="tick"><input type="checkbox" id="check"><label for="check">Check each step, and retry it once if it failed</label></div>
+</div>
+<p class="key"><span><i class="dot" style="background:#2446e0"></i>Finished</span><span><i class="dot" style="background:#fff;box-shadow:inset 0 0 0 1.5px #8a9793"></i>Stopped partway</span></p>
+<div class="plot"><svg role="img" aria-label="One hundred dots, one for each run, filled when the run finishes"></svg><div class="tip" hidden></div></div>
+<figcaption>Each dot is one run, at the expected rate. Assumes steps fail independently and the check catches each failure.</figcaption>
+</figure>
+<p>Tick the box. If you can catch a failed step and retry it once, the same agent finishes 95 times in 100. Build that check before you give the agent a longer job.</p>
+</div>
+</section>
+
+<section>
+<h2>Brooks’s law</h2>
+<div class="text">
+<p class="claim">More people, more conversations</p>
+<p>Fred Brooks managed IBM’s OS/360 project and concluded that adding people to a late software project makes it later. New people need teaching, and they add a conversation with each person already on the team. Five people make 10 pairs. Twelve make 66.</p>
+<figure class="chart" id="brooks">
+<p class="now" aria-live="polite"></p>
+<div class="set">
+<div class="dial"><label for="people">People on the team</label><output for="people"></output><input type="range" id="people" min="3" max="20" value="12"></div>
+<div class="tick"><input type="checkbox" id="split"><label for="split">Split into two teams with one point of contact</label></div>
+</div>
+<div class="plot"><svg role="img" aria-label="A ring of dots, one for each person, with a line between each pair who need to talk"></svg><div class="tip" hidden></div></div>
+<figcaption>Each line is a pair of people who need to stay in sync.</figcaption>
+</figure>
+<p>Split those 12 into two teams with one point of contact and the count falls to 31. Draw the boundary where the two halves talk least, and agree on the interface before you split.</p>
+</div>
+</section>
+
+<section>
+<h2>Compounding</h2>
+<div class="text">
+<p class="claim">Pay for tools early</p>
+<p>Take two teams of the same size. One spends all its time on features. The other gives a fifth of its time to tools that make it 3% faster each month. The tools team falls behind at first, draws level in month 16, and after three years has shipped 41% more.</p>
+<figure class="chart" id="compound">
+<p class="now" aria-live="polite"></p>
+<div class="set">
+<div class="dial"><label for="tools">Time spent on tools</label><output for="tools"></output><input type="range" id="tools" min="5" max="50" step="5" value="20" data-unit="%"></div>
+<div class="dial"><label for="gain">Faster each month because of them</label><output for="gain"></output><input type="range" id="gain" min="0" max="6" step="0.5" value="3" data-unit="%"></div>
+</div>
+<p class="key"><span><i class="line" style="background:#2446e0"></i>Tools team</span><span><i class="line" style="background:#8a9793"></i>Features team</span></p>
+<div class="plot"><svg role="img" aria-label="Total feature work shipped by each team over 36 months"></svg><div class="tip" hidden></div></div>
+<figcaption>Assumes a steady gain. Totals count months of feature work at today’s pace.</figcaption>
+</figure>
+<p>Set the gain to 1% and the tools team is still behind after three years. Ask any platform team for that one number, measured on the teams it serves, before you fund another year.</p>
+</div>
+</section>
+
+<section>
+<h2>Try it</h2>
+<div class="text">
+<p>Pick the model closest to your worst delay. Put in last quarter’s numbers and take the chart to your next planning meeting.</p>
+</div>
+</section>
+
+<section>
+<h2>Sources</h2>
+<ul class="sources">
+<li>Gene Amdahl, <a href="https://doi.org/10.1145/1465482.1465560">Validity of the single processor approach to achieving large scale computing capabilities</a>, 1967</li>
+<li>Bain &amp; Company, <a href="https://www.bain.com/insights/from-pilots-to-payoff-generative-ai-in-software-development-technology-report-2025/">Technology Report 2025</a> and <a href="https://www.bain.com/insights/the-missing-architecture-for-agentic-software-development-technology-report-2026/">Technology Report 2026</a></li>
+<li>Phillip Armour, <a href="https://cacm.acm.org/opinion/a-little-queue-theory/">A Little Queue Theory</a>, Communications of the ACM, January 2015</li>
+<li>University of St Andrews, <a href="https://mathshistory.st-andrews.ac.uk/Extras/reliability_history/">A brief history of reliability</a></li>
+<li>Fred Brooks, The Mythical Man-Month, Addison-Wesley, 1975</li>
+</ul>
+</section>
+</main>
+
+<script>
+(() => {
+  document.documentElement.classList.add('js');
+  const NS = 'http://www.w3.org/2000/svg', INK = '#1c2b2a', MUTED = '#586765', RULE = '#dfe5e2', SOFT = '#cdd6d3', QUIET = '#8a9793', BLUE = '#2446e0';
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const add = (parent, name, attrs, text) => { const e = document.createElementNS(NS, name); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; parent.append(e); return e; };
+  const round = n => n < 10 ? Math.round(n * 10) / 10 : Math.round(n);
+  const days = n => round(n) + (round(n) === 1 ? ' day' : ' days');
+  const range = (a, b, step, f) => { const out = []; for (let v = a; v <= b + 1e-9; v += step) out.push(f(v)); return out; };
+  const path = pts => 'M' + pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L');
+
+  // Each chart redraws from its own controls, at the real pixel width, so labels stay readable on a phone.
+  const setup = (id, draw) => {
+    const fig = document.getElementById(id), svg = fig.querySelector('svg'), box = svg.parentNode, tip = fig.querySelector('.tip'), inputs = [...fig.querySelectorAll('input')], now = fig.querySelector('.now');
+    const go = () => {
+      const v = {}, w = Math.floor(box.clientWidth); if (!w) return;
+      for (const i of inputs) {
+        if (i.type === 'checkbox') { v[i.id] = i.checked; continue; }
+        v[i.id] = i.dataset.steps ? +i.dataset.steps.split(' ')[i.value] : +i.value;
+        const text = v[i.id] + (i.dataset.unit || ''); i.setAttribute('aria-valuetext', text); fig.querySelector('output[for=' + i.id + ']').textContent = text;
+        i.style.setProperty('--at', 100 * (i.value - i.min) / (i.max - i.min) + '%');
+      }
+      if (tip) tip.hidden = true;
+      const say = draw(svg, w, v); if (now.textContent !== say) now.textContent = say;
+    };
+    fig.addEventListener('input', go); new ResizeObserver(go).observe(box);
+    return { svg, box, tip, inputs, go };
+  };
+  const frame = (svg, w, h) => { svg.setAttribute('width', w); svg.setAttribute('height', h); svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h); svg.replaceChildren(); };
+  const show = (c, x, y, lines) => {
+    c.tip.replaceChildren(...lines.map((s, i) => { const e = document.createElement(i ? 'span' : 'b'); e.textContent = s; return e; })); c.tip.hidden = false;
+    c.tip.style.left = Math.max(0, Math.min(c.box.clientWidth - c.tip.offsetWidth, x - c.tip.offsetWidth / 2)) + 'px'; c.tip.style.top = y - c.tip.offsetHeight - 14 + 'px';
+  };
+  const spot = (c, e) => { const r = c.svg.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+
+  // Amdahl: 1 / ((1 - share) + share / speed)
+  setup('amdahl', (svg, w, v) => {
+    const other = 100 - v.share, code = v.share / v.speed, total = other + code, k = (w - 92) / 100, at = other * k;
+    frame(svg, w, 184);
+    const row = (y, name, part, sum) => {
+      add(svg, 'text', { x: 0, y: y - 11 }, name);
+      add(svg, 'rect', { x: 0, y, width: at - 1, height: 28, rx: 4, fill: SOFT });
+      add(svg, 'rect', { x: at + 1, y, width: Math.max(2, part * k - 1), height: 28, rx: Math.min(4, part * k / 2), fill: BLUE });
+      if (at > 34) add(svg, 'text', { x: 10, y: y + 20, style: 'fill:' + INK }, other);
+      if (part * k > 36) add(svg, 'text', { x: at + 11, y: y + 20, style: 'fill:#fff' }, round(part));
+      add(svg, 'text', { x: at + Math.max(3, part * k) + 12, y: y + 20, class: 'strong' }, days(sum));
+    };
+    row(24, 'Today', v.share, 100); row(92, 'With the AI tool', code, total);
+    add(svg, 'line', { x1: at, x2: at, y1: 16, y2: 140, stroke: MUTED, 'stroke-width': 1.5, 'stroke-dasharray': '6 4' });
+    const note = 'Limit: ' + days(other) + ', even with instant coding', wide = note.length * 8;
+    add(svg, 'text', at + wide < w ? { x: at, y: 162 } : at > wide ? { x: at, y: 162, 'text-anchor': 'end' } : { x: 0, y: 162 }, note);
+    return 'A 100-day project takes ' + days(total) + '.';
+  });
+
+  // Queues: one server waits u / (1 - u); two servers on one queue wait u² / (1 - u²)
+  const one = p => p / (100 - p), two = p => p * p / (1e4 - p * p), L = 36, R = 78;
+  const queue = setup('queue', (svg, w, v) => {
+    const h = 350, T = 46, B = 58, x = p => L + (w - L - R) * (p - 40) / 56, y = d => h - B - (h - T - B) * d / 24, p = v.busy;
+    frame(svg, w, h);
+    add(svg, 'text', { x: 0, y: 14 }, 'Days a request waits');
+    for (const d of [0, 5, 10, 15, 20]) { add(svg, 'line', { x1: L, x2: w - R, y1: y(d), y2: y(d), stroke: RULE }); add(svg, 'text', { x: L - 10, y: y(d) + 5, 'text-anchor': 'end' }, d); }
+    for (const t of w < 520 ? [40, 60, 80] : [40, 50, 60, 70, 80, 90]) add(svg, 'text', { x: x(t), y: h - 34, 'text-anchor': 'middle' }, t + '%');
+    add(svg, 'text', { x: (L + w - R) / 2, y: h - 8, 'text-anchor': 'middle' }, 'How busy each reviewer is');
+    add(svg, 'line', { x1: x(p), x2: x(p), y1: T, y2: h - B, stroke: QUIET });
+    add(svg, 'path', { d: path(range(40, 96, .5, q => [x(q), y(two(q))])), fill: 'none', stroke: QUIET, 'stroke-width': 2, 'stroke-linejoin': 'round' });
+    add(svg, 'path', { d: path(range(40, 96, .5, q => [x(q), y(one(q))])), fill: 'none', stroke: BLUE, 'stroke-width': 2.5, 'stroke-linejoin': 'round' });
+    add(svg, 'circle', { cx: x(p), cy: y(two(p)), r: 6, fill: QUIET, stroke: '#fff', 'stroke-width': 2 });
+    add(svg, 'circle', { cx: x(p), cy: y(one(p)), r: 8, fill: BLUE, stroke: '#fff', 'stroke-width': 2 });
+    const left = x(p) - L > 90; add(svg, 'text', { x: x(p) + (left ? -14 : 14), y: y(one(p)) - (left ? 8 : 12), 'text-anchor': left ? 'end' : 'start', class: 'strong' }, days(one(p)));
+    if (y(0) - y(two(p)) > 16) add(svg, 'text', { x: x(p) + 15, y: Math.min(y(0) - 5, y(two(p)) + 24), class: 'strong' }, days(two(p)));
+    return 'At ' + p + '% busy, a request waits ' + days(one(p)) + '. With two reviewers it waits ' + days(two(p)) + '.';
+  });
+  const drag = e => { queue.inputs[0].value = Math.round(40 + 56 * (spot(queue, e)[0] - L) / (queue.box.clientWidth - L - R)); queue.go(); };
+  queue.svg.addEventListener('pointerdown', e => { queue.svg.setPointerCapture(e.pointerId); drag(e); });
+  queue.svg.addEventListener('pointermove', e => { if (queue.svg.hasPointerCapture(e.pointerId)) drag(e); });
+
+  // Lusser: reliability of the whole is the product of the parts
+  let runs = {};
+  const lusser = setup('lusser', (svg, w, v) => {
+    const p = v.each / 100, step = v.check ? 1 - (1 - p) ** 2 : p, done = Math.round(100 * step ** v.steps), cols = w < 560 ? 10 : 20, gap = Math.min(38, w / cols), r = gap * .35;
+    frame(svg, gap * cols, gap * 100 / cols);
+    runs = { cols, gap, done, stop: i => Math.max(1, Math.min(v.steps, Math.ceil(Math.log((i + .5) / 100) / Math.log(step)))), steps: v.steps };
+    for (let i = 0; i < 100; i++) add(svg, 'circle', { cx: gap * (i % cols + .5), cy: gap * (Math.floor(i / cols) + .5), r, fill: i < done ? BLUE : '#fff', stroke: i < done ? BLUE : QUIET, 'stroke-width': 1.5 });
+    return done + ' of 100 runs finish.';
+  });
+  lusser.svg.addEventListener('pointermove', e => {
+    const s = spot(lusser, e), g = runs.gap, i = Math.floor(s[1] / g) * runs.cols + Math.max(0, Math.min(runs.cols - 1, Math.floor(s[0] / g))); if (!(i >= 0 && i < 100)) return;
+    show(lusser, g * (i % runs.cols + .5), g * Math.floor(i / runs.cols), [i < runs.done ? 'Finished all ' + runs.steps + ' steps' : 'Stopped at step ' + runs.stop(i) + ' of ' + runs.steps]);
+  });
+  lusser.svg.addEventListener('pointerleave', () => { lusser.tip.hidden = true; });
+
+  // Brooks: n (n - 1) / 2 pairs
+  let team = { at: [], links: [] }, near = -1, moving = 0;
+  const ink = () => {
+    const svg = brooks.svg; svg.replaceChildren();
+    for (const l of team.links) { const on = near < 0 || l[0] === near || l[1] === near; add(svg, 'line', { x1: team.at[l[0]][0], y1: team.at[l[0]][1], x2: team.at[l[1]][0], y2: team.at[l[1]][1], stroke: BLUE, 'stroke-width': near >= 0 && on ? 1.75 : 1.25, 'stroke-opacity': near < 0 ? .45 : on ? 1 : .12 }); }
+    team.at.forEach(p => add(svg, 'circle', { cx: p[0], cy: p[1], r: 9, fill: BLUE, stroke: '#fff', 'stroke-width': 2.5 }));
+  };
+  const brooks = setup('brooks', (svg, w, v) => {
+    const n = v.people, a = v.split ? Math.ceil(n / 2) : n, h = 330, gap = Math.min(36, w * .05), r = v.split ? Math.min(118, (w - 24 - 2 * gap) / 4) : Math.min(148, w / 2 - 12);
+    const ring = (count, cx, turn) => Array.from({ length: count }, (_, i) => { const t = turn + 2 * Math.PI * i / count; return [cx + r * Math.cos(t), h / 2 + r * Math.sin(t)]; });
+    const goal = v.split ? ring(a, w / 2 - r - gap, 0).concat(ring(n - a, w / 2 + r + gap, Math.PI)) : ring(n, w / 2, -Math.PI / 2), links = [];
+    for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) if (!v.split || i < a === j < a || i === 0 && j === a) links.push([i, j]);
+    svg.setAttribute('width', w); svg.setAttribute('height', h); svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+    const from = goal.map((g, i) => team.at[i] || [w / 2, h / 2]), start = performance.now(), id = ++moving; near = -1; team = { at: goal, links };
+    const first = !svg.childElementCount;
+    if (still || first) requestAnimationFrame(ink); else requestAnimationFrame(function tween(t) {
+      if (id !== moving) return; const u = Math.min(1, Math.max(0, (t - start) / 320)), k = 1 - (1 - u) ** 3;
+      team.at = goal.map((g, i) => [from[i][0] + (g[0] - from[i][0]) * k, from[i][1] + (g[1] - from[i][1]) * k]); ink(); if (u < 1) requestAnimationFrame(tween);
+    });
+    return v.split ? 'Split in two, ' + n + ' people make ' + links.length + ' pairs.' : n + ' people make ' + links.length + ' pairs to keep in sync.';
+  });
+  brooks.svg.addEventListener('pointermove', e => {
+    const s = spot(brooks, e); let best = -1, d = 40; team.at.forEach((p, i) => { const q = Math.hypot(p[0] - s[0], p[1] - s[1]); if (q < d) { d = q; best = i; } });
+    if (best === near) return; near = best; ink(); if (best < 0) { brooks.tip.hidden = true; return; }
+    const c = team.links.filter(l => l[0] === best || l[1] === best).length; show(brooks, team.at[best][0], team.at[best][1], [c + (c === 1 ? ' conversation' : ' conversations')]);
+  });
+  brooks.svg.addEventListener('pointerleave', () => { near = -1; ink(); brooks.tip.hidden = true; });
+
+  // Compounding: each month ships (1 - tools) * (1 + gain) ^ month
+  let plan = null;
+  const compound = setup('compound', (svg, w, v) => {
+    const s = v.tools / 100, g = v.gain / 100, N = 36, sum = [0]; let level = 0;
+    for (let m = 1; m <= N; m++) { sum.push(sum[m - 1] + (1 - s) * (1 + g) ** (m - 1)); if (!level && sum[m] >= m) level = m; }
+    const top = [40, 60, 80, 120].find(t => t >= Math.max(sum[N], N)), h = 340, T = 34, B = 58, r = 44, x = m => L + (w - L - r) * m / N, y = d => h - B - (h - T - B) * d / top;
+    frame(svg, w, h);
+    add(svg, 'text', { x: 0, y: 14 }, 'Feature work shipped, in months');
+    for (let i = 0; i <= 4; i++) { const d = top * i / 4; add(svg, 'line', { x1: L, x2: w - r, y1: y(d), y2: y(d), stroke: RULE }); add(svg, 'text', { x: L - 10, y: y(d) + 5, 'text-anchor': 'end' }, d); }
+    for (const m of w < 520 ? [0, 12, 24, 36] : [0, 6, 12, 18, 24, 30, 36]) add(svg, 'text', { x: x(m), y: h - 34, 'text-anchor': 'middle' }, m);
+    add(svg, 'text', { x: (L + w - r) / 2, y: h - 8, 'text-anchor': 'middle' }, 'Months from today');
+    add(svg, 'path', { d: path([[x(0), y(0)], [x(N), y(N)]]), fill: 'none', stroke: QUIET, 'stroke-width': 2 });
+    add(svg, 'path', { d: path(sum.map((d, m) => [x(m), y(d)])), fill: 'none', stroke: BLUE, 'stroke-width': 2.5, 'stroke-linejoin': 'round' });
+    add(svg, 'text', { x: w - r + 10, y: y(sum[N]) + 6, class: 'strong' }, Math.round(sum[N]));
+    if (Math.abs(y(N) - y(sum[N])) > 18) add(svg, 'text', { x: w - r + 10, y: y(N) + 6 }, N);
+    if (level) { add(svg, 'circle', { cx: x(level), cy: y(level), r: 6, fill: '#fff', stroke: BLUE, 'stroke-width': 2.5 }); const text = (w < 520 ? 'Month ' : 'Level in month ') + level, left = x(level) - L > text.length * 9 + 16; const under = y(level) + 22 < y(0) - 2; add(svg, 'text', { x: x(level) + (left ? -12 : under ? 12 : 0), y: y(level) + (left ? -10 : under ? 22 : -34), 'text-anchor': left ? 'end' : 'start', class: 'strong' }, text); }
+    plan = { x, y, sum, over: add(svg, 'g', {}), T, base: h - B };
+    const gap = Math.round(100 * (sum[N] / N - 1));
+    return level ? 'The tools team draws level in month ' + level + (gap ? ' and ships ' + gap + '% more over three years.' : '.') : 'The tools team is still ' + Math.abs(gap) + '% behind after three years.';
+  });
+  compound.svg.addEventListener('pointermove', e => {
+    const m = Math.max(0, Math.min(36, Math.round(36 * (spot(compound, e)[0] - L) / (compound.box.clientWidth - L - 44)))), q = plan; q.over.replaceChildren();
+    add(q.over, 'line', { x1: q.x(m), x2: q.x(m), y1: q.T, y2: q.base, stroke: QUIET });
+    add(q.over, 'circle', { cx: q.x(m), cy: q.y(m), r: 5, fill: QUIET, stroke: '#fff', 'stroke-width': 2 }); add(q.over, 'circle', { cx: q.x(m), cy: q.y(q.sum[m]), r: 6, fill: BLUE, stroke: '#fff', 'stroke-width': 2 });
+    show(compound, q.x(m), Math.min(q.y(m), q.y(q.sum[m])), ['Month ' + m, 'Tools team ' + Math.round(q.sum[m] * 10) / 10, 'Features team ' + m]);
+  });
+  compound.svg.addEventListener('pointerleave', () => { plan.over.replaceChildren(); compound.tip.hidden = true; });
+})();
+</script>
+</body>
+</html>
