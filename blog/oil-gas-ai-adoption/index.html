@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Oil and Gas Is Slow to Adopt AI: 3 Rules to Break</title>
+<meta name="author" content="Abhinav Kohar">
+<meta name="description" content="Oil and gas takes about 16 years to adopt a new technology, and AI doubles in months. Three rules the energy industry should break, with interactive charts.">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://abhinavkohar.github.io/blog/oil-gas-ai-adoption/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Abhinav Kohar">
+<meta property="og:url" content="https://abhinavkohar.github.io/blog/oil-gas-ai-adoption/">
+<meta property="og:title" content="Energy is slow at AI by design">
+<meta property="og:description" content="Three old rules keep AI out of energy. I would break each one, and the charts show why.">
+<meta property="og:image" content="https://abhinavkohar.github.io/blog/oil-gas-ai-adoption/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Energy is slow at AI by design, beside a curve that climbs away from a flat line">
+<meta property="article:published_time" content="2026-12-24T18:40:18-06:00">
+<meta property="article:author" content="https://abhinavkohar.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%232446e0' d='M0 0h32v32H0z'/%3E%3Ccircle cx='16' cy='16' r='7.5' fill='%2316289a' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/mona-sans@5.3.1/files/mona-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"Energy is slow at AI by design","description":"Oil and gas takes about 16 years to adopt a new technology, and AI doubles in months. Three rules the energy industry should break, with interactive charts.","image":"https://abhinavkohar.github.io/blog/oil-gas-ai-adoption/share.jpg","datePublished":"2026-12-24T18:40:18-06:00","dateModified":"2026-12-24T18:40:18-06:00","inLanguage":"en","mainEntityOfPage":"https://abhinavkohar.github.io/blog/oil-gas-ai-adoption/","author":{"@type":"Person","@id":"https://abhinavkohar.github.io/#abhinav-kohar","name":"Abhinav Kohar","url":"https://abhinavkohar.github.io/","jobTitle":"Head of AI Platform","worksFor":{"@type":"Organization","name":"SLB"}},"keywords":["AI adoption","oil and gas","energy industry","generative AI","utilities","engineering leadership"]}
+</script>
+<style>
+@font-face { font-family: "Mona Sans"; font-weight: 200 900; font-stretch: 75% 125%; font-display: swap; src: url(https://cdn.jsdelivr.net/npm/@fontsource-variable/mona-sans@5.3.1/files/mona-sans-latin-wdth-normal.woff2) format("woff2"); }
+:root { --ink: #1c2b2a; --muted: #586765; --rule: #dfe5e2; --signal: #2446e0; --deep: #16289a; --quiet: #8a9793; --edge: clamp(1.25rem, 5vw, 5rem); }
+* { box-sizing: border-box; }
+html { color-scheme: light; }
+body { margin: 0; background: #fff; color: var(--ink); font: 400 1.125rem/1.6 "Mona Sans", system-ui, sans-serif; }
+a { color: inherit; text-decoration: underline; text-decoration-color: #a9b6b2; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+a:hover { color: var(--signal); text-decoration-color: currentColor; }
+b { font-weight: 600; }
+:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+
+header { padding: 1.75rem var(--edge) 0; }
+nav a { font-size: 1.0625rem; text-decoration: none; }
+h1 { max-width: 15ch; margin: clamp(3.5rem, 12vh, 7rem) 0 1.75rem; font-size: clamp(2.75rem, 6.6vw, 6.25rem); font-weight: 600; font-stretch: 112%; line-height: .95; letter-spacing: -.045em; text-wrap: balance; }
+.dek { max-width: 34ch; margin: 0; font-size: clamp(1.25rem, 1.75vw, 1.6rem); line-height: 1.32; letter-spacing: -.01em; text-wrap: balance; }
+.meta { margin: 1rem 0 0; font-size: .9375rem; color: var(--muted); }
+.meta time, .meta span { margin-right: 1.25rem; }
+
+section { display: grid; grid-template-columns: minmax(9rem, 1fr) minmax(0, 3fr); gap: 1rem 2rem; max-width: 84rem; padding: 5.5rem var(--edge) 0; }
+h2 { position: sticky; top: 2rem; align-self: start; margin: 0; font-size: 1.375rem; font-weight: 600; line-height: 1.2; letter-spacing: -.015em; }
+.text { max-width: 52rem; }
+.text > p { max-width: 40rem; margin: 0 0 1.1rem; }
+.text > .claim { margin: 0 0 1.25rem; font-size: clamp(1.625rem, 2.6vw, 2.375rem); font-weight: 500; line-height: 1.15; letter-spacing: -.025em; text-wrap: balance; }
+
+.chart { display: none; margin: 2.25rem 0; padding: 1.5rem 0 1.25rem; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); }
+.js .chart { display: block; }
+.now { min-height: 1.25em; margin: 0 0 1.25rem; font-size: clamp(1.25rem, 1.9vw, 1.5rem); font-weight: 500; line-height: 1.25; letter-spacing: -.015em; text-wrap: balance; }
+.set { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: .5rem 3rem; font-size: 1rem; line-height: 1.35; }
+.dial { display: grid; grid-template-columns: 1fr auto; gap: 0 1rem; align-content: end; }
+.dial output { font-weight: 600; }
+.dial input { grid-column: 1 / -1; }
+input[type=range] { --at: 50%; appearance: none; width: 100%; height: 2.75rem; margin: 0; background: none; cursor: pointer; }
+input[type=range]:focus-visible { outline-offset: -5px; }
+input[type=range]::-webkit-slider-runnable-track { height: 2px; background: linear-gradient(var(--signal), var(--signal)) 0 0 / var(--at) 100% no-repeat #b9c5c1; }
+input[type=range]::-webkit-slider-thumb { appearance: none; width: 24px; height: 24px; margin-top: -11px; border: 5px solid #fff; border-radius: 50%; background: var(--deep); box-shadow: 0 0 0 2px var(--signal); }
+input[type=range]::-moz-range-track { height: 2px; background: #b9c5c1; }
+input[type=range]::-moz-range-progress { height: 2px; background: var(--signal); }
+input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border: 5px solid #fff; border-radius: 50%; background: var(--deep); box-shadow: 0 0 0 2px var(--signal); }
+
+.key { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin: 1rem 0 0; font-size: .9375rem; line-height: 1.4; }
+.key span { display: inline-flex; gap: .5rem; align-items: center; }
+.key i { flex: none; width: 1rem; height: 1rem; border-radius: 3px; }
+.key .line { height: 3px; border-radius: 2px; }
+.key .dot { border-radius: 50%; }
+.plot { position: relative; margin-top: 1.25rem; }
+svg { display: block; overflow: visible; font: 500 15px "Mona Sans", system-ui, sans-serif; }
+svg text { fill: var(--muted); }
+svg .strong { fill: var(--ink); font-size: 17px; font-weight: 600; }
+svg .clear { paint-order: stroke; stroke: #fff; stroke-width: 6px; stroke-linejoin: round; }
+.tip { position: absolute; z-index: 1; display: grid; padding: .5rem .75rem; background: #fff; border: 1px solid var(--ink); font-size: .9375rem; line-height: 1.4; white-space: nowrap; pointer-events: none; }
+.tip[hidden] { display: none; }
+.tip b { font-weight: 600; }
+.tip span { color: var(--muted); }
+figcaption { margin-top: 1rem; font-size: .9375rem; line-height: 1.45; color: var(--muted); }
+nav { display: flex; justify-content: space-between; align-items: baseline; max-width: calc(84rem - 2 * var(--edge)); }
+button { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; text-decoration: underline; text-decoration-color: #a9b6b2; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+button:hover { color: var(--signal); text-decoration-color: currentColor; }
+nav button { padding: .5rem 0; margin: -.5rem 0; font-size: 1.0625rem; }
+.share { display: flex; flex-wrap: wrap; gap: 0 1.75rem; max-width: 40rem; margin: -.5rem 0 0; }
+.share > * { padding: .5rem 0; }
+.menu { position: absolute; inset: 4.25rem max(var(--edge), 100% - 84rem + var(--edge)) auto auto; margin: 0; padding: .5rem 1.25rem; border: 1px solid var(--ink); background: #fff; color: inherit; }
+.menu > * { display: block; padding: .5rem 0; }
+.more { max-width: 40rem; margin: 0; padding: 0; list-style: none; }
+.more li { padding: .7rem 0; border-top: 1px solid var(--rule); }
+.more li:first-child { padding-top: 0; border-top: 0; }
+main { padding-bottom: 7rem; }
+
+@media (max-width: 56rem) {
+  section { grid-template-columns: minmax(0, 1fr); padding-top: 4rem; }
+  .now { min-height: 2.5em; }
+  h2 { position: static; color: var(--muted); font-size: 1.125rem; }
+}
+@media (max-width: 40rem) { .meta time, .meta span { display: block; } }
+.tick { display: flex; gap: .75rem; align-items: center; grid-column: 1 / -1; padding: .5rem 0; }
+.tick input { flex: none; width: 1.35rem; height: 1.35rem; margin: 0; accent-color: var(--signal); }
+</style>
+</head>
+<body>
+<header>
+<nav><a href="../../">Abhinav Kohar</a></nav>
+<h1>Energy is slow at AI by design</h1>
+<p class="dek">Three old rules keep AI out. I would break each one, and the charts show why.</p>
+<p class="meta"><time datetime="2026-12-24">December 24, 2026</time> <span>Generative AI in energy</span> Views here are my own, not my employer’s.</p>
+</header>
+
+<main>
+<section>
+<h2>The pace</h2>
+<div class="text">
+<p>Oil and gas takes <a href="https://www.energy.gov/sites/default/files/2022-11/26-TTG-OGTechDevelopment.pdf">about 16 years</a> to turn a new idea into common practice, according to a 2007 paper for the council that advises the US energy secretary. Start that clock at ChatGPT’s launch in November 2022 and it stops in 2038.</p>
+<p>Nobody in this business is afraid of computers. Oil and gas companies ran <a href="https://www.iea.org/reports/energy-and-ai/ai-for-energy-optimisation-and-innovation">24 of the world’s 500 fastest</a> in 2024. I work at SLB, which sells AI software to energy companies, and my own corner is behind too. In 2023, leaders of oilfield service companies told McKinsey that over 70% of companies would be piloting or scaling generative AI by 2025. <a href="https://www.mckinsey.com/west-coast/our-insights/gen-ai-in-the-ofse-industry-progress-lags-behind-intent">Under 25% were using it</a> when 2025 came.</p>
+<figure class="chart" id="pace">
+<p class="now" aria-live="polite"></p>
+<div class="set">
+<div class="tick"><input type="checkbox" id="full"><label for="full">Count only companies at full scale</label></div>
+</div>
+<p class="key"><span><i class="dot" style="background:#2446e0"></i>What McKinsey found in 2025</span><span><i class="dot" style="background:#dfe4fb;box-shadow:inset 0 0 0 1.5px #2446e0"></i>What leaders expected</span></p>
+<div class="plot"><svg role="img" aria-label="One hundred dots, one for each company in 100. Leaders expected 70 to be using generative AI, fewer than 25 were, and one had reached scale."></svg></div>
+<figcaption>Each dot is one oilfield service company in 100. McKinsey surveyed 164 executives in May 2025.</figcaption>
+</figure>
+<p>People built slow into this industry on purpose, because mistakes here can kill. I would keep the safety and break the three rules below.</p>
+</div>
+</section>
+
+<section>
+<h2>The clock</h2>
+<div class="text">
+<h3 class="claim">Approve the test once</h3>
+<p>METR, a nonprofit that tests AI models, tracks the longest job a model can finish half the time. <a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/">That length doubles every 3.6 months</a>. Your company wrote its approval process for pumps, and a pump stays the same while the paperwork moves.</p>
+<figure class="chart" id="clock">
+<p class="now" aria-live="polite"></p>
+<div class="set">
+<div class="dial"><label for="months">Time from first test to launch</label><output for="months"></output><input type="range" id="months" min="2" max="24" value="18" data-unit=" months"></div>
+<div class="tick"><input type="checkbox" id="swap"><label for="swap">Swap in a new model every month</label></div>
+</div>
+<p class="key"><span><i class="line" style="background:#2446e0"></i>The newest AI</span><span><i class="line" style="background:#1c2b2a"></i>Your AI</span><span><i style="background:#dfe4fb"></i>METR’s likely range</span></p>
+<div class="plot"><svg role="img" aria-label="The newest AI pulls away from the model you tested, slowly at first and then steeply"></svg><div class="tip" hidden></div></div>
+<figcaption>At 18 months, METR’s likely range runs from 12 to 400 times. Most of its tests are software jobs, so field work may lag.</figcaption>
+</figure>
+<p>Cut an 18-month approval by a third and you are still 10 times behind. That is my case for radical action. A better version of the old process can’t catch up.</p>
+<p><b>I’d break</b> the rule that a new model needs a new approval. Sign off on the tests a model must pass and what it may touch. Then let your team swap in any that passes.</p>
+<p><b>I’m wrong if</b> METR’s trend slows to one doubling a year by the end of 2027.</p>
+</div>
+</section>
+
+<section>
+<h2>The paycheck</h2>
+<div class="text">
+<h3 class="claim">Pay utilities to save</h3>
+<p>PPL, a Pennsylvania utility, had a crowded power line. It could rebuild the line for about $50 million or <a href="https://www.mass.gov/doc/ma-eoeea-pop-up-forum-on-grid-enhancing-technologies-ppl-electric-utilities-presentation/download">add sensors and software for $250,000</a>. PPL picked the sensors, and they save $23 million a year in congestion costs.</p>
+<p>US regulators reward the other choice. They let a utility earn <a href="https://www.spglobal.com/market-intelligence/en/news-insights/research/2026/12/modest-decline-in-authorized-roes-for-us-electric-gas-utilities">about 9.8% a year</a> on the money shareholders put into what it builds, so a project that costs 200 times more pays 200 times more.</p>
+<figure class="chart" id="pay">
+<p class="now" aria-live="polite"></p>
+<div class="set">
+<div class="dial"><label for="slice">Share of the savings the utility keeps</label><output for="slice"></output><input type="range" id="slice" min="0" max="25" value="0" data-unit="%"></div>
+</div>
+<div class="plot"><svg role="img" aria-label="Yearly profit for the utility from rebuilding the line and from adding sensors"></svg></div>
+<figcaption>First-year profit when shareholders pay half the cost. PPL’s own terms differ. Leaves out taxes and the way the line’s return shrinks with age.</figcaption>
+</figure>
+<p>Slide the share to 11% and the cheap fix pays better. The International Energy Agency says AI could find room for <a href="https://www.iea.org/reports/energy-and-ai/ai-for-energy-optimisation-and-innovation">up to 175 gigawatts</a> in power lines that already stand, so somebody should get paid to look.</p>
+<p><b>I’d break</b> the rule that ties a utility’s profit to what it builds. <a href="https://www.welch.senate.gov/wp-content/uploads/2025/04/Advancing-Grid-Enchanging-Technologies-Act-Section-by-Section-Summary.pdf">A 2025 bill in the US Senate</a> proposed letting it keep 10% to 25% of the savings for three years.</p>
+<p><b>I’m wrong if</b> sensors like these cover most crowded US power lines by 2030 with no new incentive.</p>
+</div>
+</section>
+
+<section>
+<h2>The pile</h2>
+<div class="text">
+<h3 class="claim">Give one field the whole team</h3>
+<p>McKinsey counted <a href="https://www.mckinsey.com/industries/oil-and-gas/our-insights/can-upstream-oil-and-gas-produce-value-from-ais-230-billion-dollar-pay-zone">more than 550 uses</a> for AI in upstream oil and gas, and ten of them hold nearly half the value. Most energy companies are still running small tests. In <a href="https://www.bain.com/insights/ai-in-energy-from-pilots-to-payoff/">Bain’s 2026 survey</a> of energy and resource companies, fewer than one in five executives said AI was paying off at scale.</p>
+<figure class="chart" id="pile">
+<p class="now" aria-live="polite"></p>
+<div class="set">
+<div class="dial"><label for="open">Projects your team runs at once</label><output for="open"></output><input type="range" id="open" min="0" max="5" value="5" data-steps="1 2 3 4 6 12"></div>
+</div>
+<p class="key"><span><i style="background:#eef2f0"></i>Waiting</span><span><i style="background:#cdd6d3"></i>In progress</span><span><i style="background:#2446e0"></i>Live</span></p>
+<div class="plot"><svg role="img" aria-label="A three-year plan for 12 AI projects. The fewer you run at once, the sooner they go live."></svg><div class="tip" hidden></div></div>
+<figcaption>An example team that needs three months for each project when nobody does anything else. Leaves out the time people lose switching.</figcaption>
+</figure>
+<p>One oil company in the same Bain report pointed its AI work at a single aging offshore field. It came back with plans for more than a dozen improvements, worth over $15 million a year.</p>
+<p><b>I’d break</b> the rule that each department gets its own pilot. Pick one oil field or one power plant and send everybody there. Start the next site when people at the first one use AI every day.</p>
+<p><b>I’m wrong if</b> a big operator puts AI into daily use across its fields by 2028 while it runs dozens of pilots.</p>
+</div>
+</section>
+
+<section>
+<h2>The hurry</h2>
+<div class="text">
+<p>Energy can move. MISO runs the grid for much of the central US, and it put software on the first round of studies for new power plants. Its supplier says <a href="https://pv-magazine-usa.com/2026/07/07/industry-leaders-see-challenges-to-speeding-interconnection-through-automation/">that round fell from nearly two years to three months</a>. A developer at the same event said the second round “essentially started over,” so there is more to automate.</p>
+<p>The average new US power plant waits <a href="https://rmi.org/interconnection-reform-ai-data-centers-generator-queues/">almost five years</a> between its first request and its first power. Five technology companies now <a href="https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary">invest more a year than the whole world invests in producing oil and gas</a>, and they need that power.</p>
+<p>Pick one of the three rules this week. Write down the date you will break it and put your name beside it.</p>
+</div>
+</section>
+
+<section>
+<h2>Keep reading</h2>
+<ul class="more">
+<li><a href="../ai-startup-investment-theses-2027/">Five AI startup investment theses for 2027 and beyond</a></li>
+<li><a href="../tokens-to-barrels/">From tokens to barrels</a>, on what generative AI is worth to oil and gas</li>
+<li><a href="../mental-models/">Five mental models for engineering leaders</a></li>
+</ul>
+</section>
+</main>
+
+<script>
+(() => {
+  // Share: a button at the top and links at the end. Phones open their own share sheet. Plain links, so nothing here tracks readers.
+  const url = document.querySelector('link[rel=canonical]').href, title = document.querySelector('h1').textContent, u = encodeURIComponent(url), t = encodeURIComponent(title), main = document.querySelector('main');
+  const make = (name, attrs, ...kids) => { const e = document.createElement(name); for (const k in attrs) e.setAttribute(k, attrs[k]); e.append(...kids); return e; };
+  const places = { LinkedIn: 'https://www.linkedin.com/sharing/share-offsite/?url=' + u, X: 'https://x.com/intent/post?text=' + t + '&url=' + u, Facebook: 'https://www.facebook.com/sharer/sharer.php?u=' + u, WhatsApp: 'https://wa.me/?text=' + t + '%20' + u, Reddit: 'https://www.reddit.com/submit?title=' + t + '&url=' + u };
+  const links = () => {
+    const copy = make('button', { type: 'button', 'aria-live': 'polite' }, 'Copy link');
+    copy.addEventListener('click', async () => { try { await navigator.clipboard.writeText(url); copy.textContent = 'Link copied'; } catch { prompt('Copy this link', url); } setTimeout(() => { copy.textContent = 'Copy link'; }, 2500); });
+    return [...Object.keys(places).map(p => make('a', { href: places[p], target: '_blank', rel: 'noopener', 'aria-label': 'Share on ' + p }, p)), make('a', { href: 'mailto:?subject=' + t + '&body=' + u, 'aria-label': 'Share by email' }, 'Email'), copy];
+  };
+  const row = make('div', { class: 'share' }, ...links()), button = make('button', { type: 'button' }, 'Share');
+  main.insertBefore(make('section', {}, make('h2', {}, 'Share'), row), main.lastElementChild);
+  if (navigator.share && matchMedia('(pointer: coarse)').matches) button.addEventListener('click', () => { navigator.share({ title, url }).catch(() => {}); });
+  else if ('popover' in button) { const menu = make('div', { class: 'menu', popover: 'auto' }, ...links()); document.body.append(menu); button.popoverTargetElement = menu; }
+  else button.addEventListener('click', () => row.scrollIntoView({ block: 'center' }));
+  document.querySelector('nav').append(button);
+})();
+</script>
+
+<script>
+(() => {
+  document.documentElement.classList.add('js');
+  const NS = 'http://www.w3.org/2000/svg', INK = '#1c2b2a', MUTED = '#586765', RULE = '#dfe5e2', PALE = '#eef2f0', QUIET = '#8a9793', BLUE = '#2446e0', TINT = '#dfe4fb';
+  const add = (parent, name, attrs, text) => { const e = document.createElementNS(NS, name); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; parent.append(e); return e; };
+  const path = pts => 'M' + pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L');
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const comma = n => n.toLocaleString('en-US');
+  const short = n => n < 10 ? Math.round(n * 10) / 10 : Math.round(n);
+
+  // Each chart redraws from its own controls, at the real pixel width, so labels stay readable on a phone.
+  const setup = (id, draw) => {
+    const fig = document.getElementById(id), svg = fig.querySelector('svg'), box = svg.parentNode, tip = fig.querySelector('.tip'), inputs = [...fig.querySelectorAll('input')], now = fig.querySelector('.now');
+    const go = () => {
+      const v = {}, w = Math.floor(box.clientWidth); if (!w) return;
+      for (const i of inputs) {
+        if (i.type === 'checkbox') { v[i.id] = i.checked; continue; }
+        v[i.id] = i.dataset.steps ? +i.dataset.steps.split(' ')[i.value] : +i.value;
+        const text = i.dataset.words ? i.dataset.words.split('|')[i.value] : (i.dataset.pre || '') + comma(v[i.id]) + (i.dataset.unit || ''); i.setAttribute('aria-valuetext', text); fig.querySelector('output[for=' + i.id + ']').textContent = text;
+        i.style.setProperty('--at', 100 * (i.value - i.min) / (i.max - i.min) + '%');
+      }
+      if (tip) tip.hidden = true;
+      const say = draw(svg, w, v); if (now.textContent !== say) now.textContent = say;
+    };
+    fig.addEventListener('input', go); new ResizeObserver(go).observe(box);
+    return { svg, box, tip, inputs, go };
+  };
+  const frame = (svg, w, h) => { svg.setAttribute('width', w); svg.setAttribute('height', h); svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h); svg.replaceChildren(); };
+  const show = (c, x, y, lines) => {
+    c.tip.replaceChildren(...lines.map((s, i) => { const e = document.createElement(i ? 'span' : 'b'); e.textContent = s; return e; })); c.tip.hidden = false;
+    c.tip.style.left = clamp(x - c.tip.offsetWidth / 2, 0, c.box.clientWidth - c.tip.offsetWidth) + 'px'; c.tip.style.top = y - c.tip.offsetHeight - 14 + 'px';
+  };
+  const spot = (c, e) => { const r = c.svg.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+
+  // The pace: McKinsey's survey of oilfield service leaders. Over 70% expected, under 25% found, 1% at scale.
+  setup('pace', (svg, w, v) => {
+    const cols = w < 560 ? 10 : 20, gap = Math.min(38, w / cols), r = gap * .35, found = v.full ? 1 : 24;
+    frame(svg, gap * cols, gap * 100 / cols);
+    for (let i = 0; i < 100; i++) add(svg, 'circle', { cx: gap * (i % cols + .5), cy: gap * (Math.floor(i / cols) + .5), r, fill: i < found ? BLUE : i < 70 ? TINT : '#fff', stroke: i < 70 ? BLUE : '#b9c5c1', 'stroke-width': 1.5 });
+    return v.full ? 'One company in 100 had reached scale.' : 'Leaders expected 70 companies in 100 to be on board. Fewer than 25 were.';
+  });
+
+  // The clock: METR's 50% time horizon doubles every 3.6 months, with a likely range of 2.08 to 4.94.
+  const TOP = 110, END = 24, grow = (m, pace) => 2 ** (m / pace), times = n => n < 10 ? n.toFixed(1) : Math.round(n);
+  let dial = null;
+  const clock = setup('clock', (svg, w, v) => {
+    const h = 370, L = 50, R = 14, T = 44, B = 58, m = v.months, x = t => L + (w - L - R) * t / END, y = k => h - B - (h - T - B) * k / TOP;
+    const curve = (pace, to) => { const p = []; for (let i = 0; i <= 96; i++) p.push([x(to * i / 96), y(grow(to * i / 96, pace))]); return p; };
+    frame(svg, w, h);
+    add(svg, 'text', { x: 0, y: 14 }, 'Length of job it can finish');
+    add(svg, 'path', { d: path([...curve(2.08, 2.08 * Math.log2(TOP)), [x(END), y(TOP)], ...curve(4.94, END).reverse()]) + 'Z', fill: TINT });
+    for (const k of [0, 25, 50, 75, 100]) { add(svg, 'line', { x1: L, x2: w - R, y1: y(k), y2: y(k), stroke: k ? RULE : QUIET }); if (k) add(svg, 'text', { x: L - 10, y: y(k) + 5, 'text-anchor': 'end' }, k + '×'); }
+    for (const t of [0, 6, 12, 18, 24]) add(svg, 'text', { x: x(t), y: h - 34, 'text-anchor': 'middle' }, t);
+    add(svg, 'text', { x: (L + w - R) / 2, y: h - 8, 'text-anchor': 'middle' }, 'Months since your first test');
+    const mine = [], old = t => v.swap ? grow(Math.max(0, Math.ceil(t) - 1), 3.6) : 1;
+    if (v.swap) for (let i = 0; i < END; i++) mine.push([x(i), y(grow(i, 3.6))], [x(i + 1), y(grow(i, 3.6))]); else mine.push([x(0), y(1)], [x(END), y(1)]);
+    add(svg, 'path', { d: path(curve(3.6, END)), fill: 'none', stroke: BLUE, 'stroke-width': 2.5, 'stroke-linejoin': 'round' });
+    add(svg, 'path', { d: path(mine), fill: 'none', stroke: INK, 'stroke-width': 2, 'stroke-linejoin': 'round' });
+    const now = grow(m, 3.6), left = x(m) - L > 90;
+    add(svg, 'line', { x1: x(m), x2: x(m), y1: y(old(m)), y2: y(now), stroke: INK, 'stroke-width': 1.5, 'stroke-dasharray': '6 4' });
+    add(svg, 'circle', { cx: x(m), cy: y(old(m)), r: 6, fill: INK, stroke: '#fff', 'stroke-width': 2 });
+    add(svg, 'circle', { cx: x(m), cy: y(now), r: 8, fill: BLUE, stroke: '#fff', 'stroke-width': 2 });
+    add(svg, 'text', { x: x(m) + (left ? -15 : 13), y: y(now) - (left ? 6 : 14), 'text-anchor': left ? 'end' : 'start', class: 'strong' }, times(now / old(m)) + '×');
+    dial = { x, y, L, R, old };
+    return v.swap ? 'Swap monthly and the newest AI is never more than 1.2 times ahead of yours.' : 'Launch after ' + m + ' months and the newest AI does jobs ' + times(now) + ' times longer than yours.';
+  });
+  clock.svg.addEventListener('pointermove', e => {
+    const t = clamp(Math.round(END * (spot(clock, e)[0] - dial.L) / (clock.box.clientWidth - dial.L - dial.R)), 0, END);
+    show(clock, dial.x(t), dial.y(grow(t, 3.6)), ['Month ' + t, 'Newest AI ' + times(grow(t, 3.6)) + '×', 'Yours ' + times(dial.old(t)) + '×']);
+  });
+  clock.svg.addEventListener('pointerleave', () => { clock.tip.hidden = true; });
+
+  // The paycheck: first-year profit in $ million is half the cost times 9.8%. The sensors can also earn a share of the $23M a year they save.
+  const profit = cost => cost * .5 * .098, dollars = m => m < .1 ? '$' + comma(Math.round(m * 1000) * 1000) : '$' + m.toFixed(2) + 'M';
+  setup('pay', (svg, w, v) => {
+    const line = profit(50), sense = profit(.25) + 23 * v.slice / 100, x = m => (w - 84) * m / 5.8;
+    frame(svg, w, 160);
+    for (const y of [[62, 92], [124, 158]]) add(svg, 'line', { x1: x(line), x2: x(line), y1: y[0], y2: y[1], stroke: MUTED, 'stroke-width': 1.5, 'stroke-dasharray': '6 4' });
+    const bar = (y, name, m, color) => {
+      add(svg, 'text', { x: 0, y: y + 14, class: 'clear', style: 'fill:' + INK }, name);
+      add(svg, 'rect', { x: 0, y: y + 26, width: Math.max(3, x(m)), height: 34, rx: Math.min(4, x(m) / 2), fill: color });
+      add(svg, 'text', { x: Math.max(3, x(m)) + 10, y: y + 49, class: 'strong clear' }, dollars(m));
+    };
+    bar(0, 'Rebuild the line for $50 million', line, '#cdd6d3'); bar(98, 'Add sensors for $250,000', sense, BLUE);
+    if (!v.slice) return 'Rebuilding earns the utility $2.45 million a year. The sensors earn $12,000.';
+    return 'At ' + v.slice + '%, ' + (sense > line ? 'the sensors pay better, and customers keep $' + (23 - .23 * v.slice).toFixed(1) + ' million a year.' : 'the sensors earn $' + sense.toFixed(2) + ' million. Rebuilding still pays more.');
+  });
+
+  // The pile: 12 projects at three months each for the whole team. Run k at once and each batch takes 3k months.
+  let plan = [];
+  const pile = setup('pile', (svg, w, v) => {
+    const k = v.open, L = 28, row = 23, h = 12 * row + 28, x = t => L + (w - L) * t / 36, words = { 2: 'two', 3: 'three', 4: 'four', 6: 'six' };
+    frame(svg, w, h); plan = [];
+    for (let i = 0; i < 12; i++) {
+      const from = Math.floor(i / k) * 3 * k, live = from + 3 * k, y = i * row, block = (a, b, fill) => { if (b > a) add(svg, 'rect', { x: x(a) + 1, y, width: x(b) - x(a) - 2, height: row - 4, rx: 3, fill }); };
+      add(svg, 'text', { x: L - 8, y: y + 15, 'text-anchor': 'end' }, i + 1); block(0, from, PALE); block(from, live, '#cdd6d3'); block(live, 36, BLUE); plan.push([from, live]);
+    }
+    for (const t of [0, 12, 24, 36]) add(svg, 'text', { x: x(t), y: h - 4, 'text-anchor': t === 0 ? 'start' : t === 36 ? 'end' : 'middle' }, t === 12 ? 'Month 12' : t || 'Start');
+    return k === 1 ? 'Run one at a time and the first goes live in month 3.' : k === 12 ? 'Run 12 at once and nothing goes live until month 36. Run one at a time and the first is live in month 3.' : 'Run ' + words[k] + ' at once and the first ' + words[k] + ' go live in month ' + 3 * k + '.';
+  });
+  pile.svg.addEventListener('pointermove', e => {
+    const s = spot(pile, e), i = clamp(Math.floor(s[1] / 23), 0, 11), p = plan[i];
+    show(pile, s[0], i * 23, ['Project ' + (i + 1), p[0] ? 'Starts after month ' + p[0] : 'Starts right away', 'Live after month ' + p[1]]);
+  });
+  pile.svg.addEventListener('pointerleave', () => { pile.tip.hidden = true; });
+})();
+</script>
+</body>
+</html>
