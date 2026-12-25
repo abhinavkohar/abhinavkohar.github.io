@@ -36,6 +36,7 @@ a:hover { color: var(--signal); text-decoration-color: currentColor; }
 .shot { display: block; width: calc(var(--h) * .75); height: 100%; object-fit: cover; }
 nav { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
 nav a { text-decoration: none; }
+@media (min-width: 56.01rem) { nav { column-gap: 1rem; margin-right: -1.5rem; } }
 h1 { margin: 0 0 2rem; font-size: clamp(3.5rem, 8.6vw, 8.25rem); font-weight: 600; font-stretch: 112%; line-height: .9; letter-spacing: -.045em; }
 .who { margin-top: auto; padding-top: 3rem; }
 .lead { max-width: 34ch; margin: 0; text-wrap: balance; font-size: clamp(1.25rem, 1.75vw, 1.6rem); line-height: 1.32; letter-spacing: -.01em; }
@@ -100,7 +101,7 @@ main { padding-bottom: 7rem; }
 <body>
 <header class="hero">
 <div class="intro">
-<nav aria-label="Sections"><a href="#work">Work</a><a href="#views">Views</a><a href="#news">News</a><a href="#talks">Talks</a><a href="#experience">Experience</a><a href="#publications">Publications</a><a href="#patents">Patents</a><a href="#blog">Blog</a></nav>
+<nav aria-label="Sections"><a href="#work">Work</a><a href="#views">Views</a><a href="#news">News</a><a href="#talks">Talks</a><a href="#experience">Experience</a><a href="#publications">Publications</a><a href="#patents">Patents</a><a href="#blog">Blog</a><a href="#games">Games</a></nav>
 <div class="who">
 <div>
 <h1>Abhinav Kohar</h1>
@@ -219,6 +220,7 @@ main { padding-bottom: 7rem; }
 <section id="blog">
 <div><h2>Blog</h2><p class="own">Views here are my own, not my employer’s.</p></div>
 <ul>
+<li><time datetime="2026-12">Dec 2026</time><div><a class="what" href="blog/well-log-analysis-game/">Read a well log before your model does</a><div class="more">A free game that teaches well log analysis, with a neural network to beat</div></div></li>
 <li><time datetime="2026-12">Dec 2026</time><div><a class="what" href="blog/hierarchical-ai-agents/">Give your AI agents a chain of command</a><div class="more">One chart from a patent application on AI agents that pick in two steps and check the work at each level</div></div></li>
 <li><time datetime="2026-12">Dec 2026</time><div><a class="what" href="blog/ai-panel-of-experts/">Let each question pick its own panel</a><div class="more">One scoreboard that shows why the AI model with the best average can be the wrong pick</div></div></li>
 <li><time datetime="2026-12">Dec 2026</time><div><a class="what" href="blog/ai-agents-production-engineering/">One question for 200 wells</a><div class="more">AI agents for oil and gas production: one chart, and a worked example from a patent application</div></div></li>
@@ -229,6 +231,13 @@ main { padding-bottom: 7rem; }
 <li><time datetime="2026-12">Dec 2026</time><div><a class="what" href="blog/ai-startup-investment-theses-2027/">Five AI startup investment theses for 2027 and beyond</a><div class="more">Five bets for AI investors, each with a test that would prove me wrong</div></div></li>
 <li><time datetime="2026-12">Dec 2026</time><div><a class="what" href="blog/tokens-to-barrels/">From tokens to barrels</a><div class="more">Where generative AI pays in oil and gas: five charts from my paper</div></div></li>
 <li><time datetime="2026-12">Dec 2026</time><div><a class="what" href="blog/mental-models/">Five mental models for engineering leaders</a><div class="more">Five charts you can set to your own team, from AI coding tools to platform budgets</div></div></li>
+</ul>
+</section>
+
+<section id="games">
+<h2>Games</h2>
+<ul>
+<li><time datetime="2026-12">Dec 2026</time><div><a class="what" href="https://abhinavkohar.github.io/well-log-game/">Pay zone</a><div class="more">Learn to read a well log, then find more oil than a neural network does. <a href="blog/well-log-analysis-game/">Read the post</a> or <a href="https://github.com/abhinavkohar/well-log-game">see the code</a>.</div></div></li>
 </ul>
 </section>
 </main>
