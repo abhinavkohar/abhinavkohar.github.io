@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time Series Foundation Models for Predictive Maintenance</title>
+<meta name="author" content="Abhinav Kohar">
+<meta name="description" content="A time series foundation model flagged a pump failure 90 minutes early. Five interactive charts on how it works and how to test one before you buy.">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://abhinavkohar.github.io/blog/time-series-foundation-model/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Abhinav Kohar">
+<meta property="og:url" content="https://abhinavkohar.github.io/blog/time-series-foundation-model/">
+<meta property="og:title" content="A language model for machines">
+<meta property="og:description" content="We taught a small AI model to read a pump’s sensors like text. Five charts on what it caught, and how to test one before you buy.">
+<meta property="og:image" content="https://abhinavkohar.github.io/blog/time-series-foundation-model/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A language model for machines, beside a stepped line that runs level, starts to shake and then falls">
+<meta property="article:published_time" content="2026-12-24T19:33:59-06:00">
+<meta property="article:author" content="https://abhinavkohar.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%232446e0' d='M0 0h32v32H0z'/%3E%3Ccircle cx='16' cy='16' r='7.5' fill='%2316289a' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/mona-sans@5.3.1/files/mona-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"A language model for machines","description":"A time series foundation model flagged a pump failure 90 minutes early. Five interactive charts on how it works and how to test one before you buy.","image":"https://abhinavkohar.github.io/blog/time-series-foundation-model/share.jpg","datePublished":"2026-12-24T19:33:59-06:00","dateModified":"2026-12-24T19:33:59-06:00","inLanguage":"en","mainEntityOfPage":"https://abhinavkohar.github.io/blog/time-series-foundation-model/","author":{"@type":"Person","@id":"https://abhinavkohar.github.io/#abhinav-kohar","name":"Abhinav Kohar","url":"https://abhinavkohar.github.io/","jobTitle":"Head of AI Platform","worksFor":{"@type":"Organization","name":"SLB"}},"keywords":["time series foundation models","predictive maintenance","AI research","industrial AI","asset performance management","transfer learning"]}
+</script>
+<style>
+@font-face { font-family: "Mona Sans"; font-weight: 200 900; font-stretch: 75% 125%; font-display: swap; src: url(https://cdn.jsdelivr.net/npm/@fontsource-variable/mona-sans@5.3.1/files/mona-sans-latin-wdth-normal.woff2) format("woff2"); }
+:root { --ink: #1c2b2a; --muted: #586765; --rule: #dfe5e2; --signal: #2446e0; --deep: #16289a; --quiet: #8a9793; --edge: clamp(1.25rem, 5vw, 5rem); }
+* { box-sizing: border-box; }
+html { color-scheme: light; }
+body { margin: 0; background: #fff; color: var(--ink); font: 400 1.125rem/1.6 "Mona Sans", system-ui, sans-serif; }
+a { color: inherit; text-decoration: underline; text-decoration-color: #a9b6b2; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+a:hover { color: var(--signal); text-decoration-color: currentColor; }
+b { font-weight: 600; }
+:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+
+header { padding: 1.75rem var(--edge) 0; }
+nav a { font-size: 1.0625rem; text-decoration: none; }
+h1 { max-width: 15ch; margin: clamp(3.5rem, 12vh, 7rem) 0 1.75rem; font-size: clamp(2.75rem, 6.6vw, 6.25rem); font-weight: 600; font-stretch: 112%; line-height: .95; letter-spacing: -.045em; text-wrap: balance; }
+.dek { max-width: 34ch; margin: 0; font-size: clamp(1.25rem, 1.75vw, 1.6rem); line-height: 1.32; letter-spacing: -.01em; text-wrap: balance; }
+.meta { margin: 1rem 0 0; font-size: .9375rem; color: var(--muted); }
+.meta time, .meta span { margin-right: 1.25rem; }
+
+section { display: grid; grid-template-columns: minmax(9rem, 1fr) minmax(0, 3fr); gap: 1rem 2rem; max-width: 84rem; padding: 5.5rem var(--edge) 0; }
+h2 { position: sticky; top: 2rem; align-self: start; margin: 0; font-size: 1.375rem; font-weight: 600; line-height: 1.2; letter-spacing: -.015em; }
+.text { max-width: 52rem; }
+.text > p { max-width: 40rem; margin: 0 0 1.1rem; }
+.text > .claim { margin: 0 0 1.25rem; font-size: clamp(1.625rem, 2.6vw, 2.375rem); font-weight: 500; line-height: 1.15; letter-spacing: -.025em; text-wrap: balance; }
+
+.chart { display: none; margin: 2.25rem 0; padding: 1.5rem 0 1.25rem; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); }
+.js .chart { display: block; }
+.now { min-height: 1.25em; margin: 0 0 1.25rem; font-size: clamp(1.25rem, 1.9vw, 1.5rem); font-weight: 500; line-height: 1.25; letter-spacing: -.015em; text-wrap: balance; }
+.set { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: .5rem 3rem; font-size: 1rem; line-height: 1.35; }
+.dial { display: grid; grid-template-columns: 1fr auto; gap: 0 1rem; align-content: end; }
+.dial output { font-weight: 600; }
+.dial input { grid-column: 1 / -1; }
+input[type=range] { --at: 50%; appearance: none; width: 100%; height: 2.75rem; margin: 0; background: none; cursor: pointer; }
+input[type=range]:focus-visible { outline-offset: -5px; }
+input[type=range]::-webkit-slider-runnable-track { height: 2px; background: linear-gradient(var(--signal), var(--signal)) 0 0 / var(--at) 100% no-repeat #b9c5c1; }
+input[type=range]::-webkit-slider-thumb { appearance: none; width: 24px; height: 24px; margin-top: -11px; border: 5px solid #fff; border-radius: 50%; background: var(--deep); box-shadow: 0 0 0 2px var(--signal); }
+input[type=range]::-moz-range-track { height: 2px; background: #b9c5c1; }
+input[type=range]::-moz-range-progress { height: 2px; background: var(--signal); }
+input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border: 5px solid #fff; border-radius: 50%; background: var(--deep); box-shadow: 0 0 0 2px var(--signal); }
+
+.key { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin: 1rem 0 0; font-size: .9375rem; line-height: 1.4; }
+.key span { display: inline-flex; gap: .5rem; align-items: center; }
+.key i { flex: none; width: 1rem; height: 1rem; border-radius: 3px; }
+.key .line { height: 3px; border-radius: 2px; }
+.key .dot { border-radius: 50%; }
+.plot { position: relative; margin-top: 1.25rem; }
+svg { display: block; overflow: visible; font: 500 15px "Mona Sans", system-ui, sans-serif; }
+svg text { fill: var(--muted); }
+svg .strong { fill: var(--ink); font-size: 17px; font-weight: 600; }
+svg .clear { paint-order: stroke; stroke: #fff; stroke-width: 6px; stroke-linejoin: round; }
+.tip { position: absolute; z-index: 1; display: grid; padding: .5rem .75rem; background: #fff; border: 1px solid var(--ink); font-size: .9375rem; line-height: 1.4; white-space: nowrap; pointer-events: none; }
+.tip[hidden] { display: none; }
+.tip b { font-weight: 600; }
+.tip span { color: var(--muted); }
+figcaption { margin-top: 1rem; font-size: .9375rem; line-height: 1.45; color: var(--muted); }
+nav { display: flex; justify-content: space-between; align-items: baseline; max-width: calc(84rem - 2 * var(--edge)); }
+button { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; text-decoration: underline; text-decoration-color: #a9b6b2; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+button:hover { color: var(--signal); text-decoration-color: currentColor; }
+nav button { padding: .5rem 0; margin: -.5rem 0; font-size: 1.0625rem; }
+.share { display: flex; flex-wrap: wrap; gap: 0 1.75rem; max-width: 40rem; margin: -.5rem 0 0; }
+.share > * { padding: .5rem 0; }
+.menu { position: absolute; inset: 4.25rem max(var(--edge), 100% - 84rem + var(--edge)) auto auto; margin: 0; padding: .5rem 1.25rem; border: 1px solid var(--ink); background: #fff; color: inherit; }
+.menu > * { display: block; padding: .5rem 0; }
+.more { max-width: 40rem; margin: 0; padding: 0; list-style: none; }
+.more li { padding: .7rem 0; border-top: 1px solid var(--rule); }
+.more li:first-child { padding-top: 0; border-top: 0; }
+main { padding-bottom: 7rem; }
+
+@media (max-width: 56rem) {
+  section { grid-template-columns: minmax(0, 1fr); padding-top: 4rem; }
+  .now { min-height: 2.5em; }
+  h2 { position: static; color: var(--muted); font-size: 1.125rem; }
+}
+@media (max-width: 40rem) { .meta time, .meta span { display: block; } }
+.tick { display: flex; gap: .75rem; align-items: center; grid-column: 1 / -1; padding: .5rem 0; }
+.tick input { flex: none; width: 1.35rem; height: 1.35rem; margin: 0; accent-color: var(--signal); }
+#minutes svg { cursor: ew-resize; touch-action: pan-y; }
+</style>
+</head>
+<body>
+<header>
+<nav><a href="../../">Abhinav Kohar</a></nav>
+<h1>A language model for machines</h1>
+<p class="dek">We taught a small AI model to read a pump’s sensors like text, and it flagged a breakdown 70 minutes before the alarm did.</p>
+<p class="meta"><time datetime="2026-12-24">December 24, 2026</time> <span>AI research</span> The main ideas from <a href="https://doi.org/10.2118/229309-MS">a paper</a> I wrote with eight colleagues at SLB. Views here are my own, not my employer’s.</p>
+</header>
+
+<main>
+<section>
+<h2>The warning</h2>
+<div class="text">
+<h3 class="claim">Buy your crew 70 minutes</h3>
+<p>Gas got into an electric pump deep in an oil well, and the pump shut itself down. Engineers call that a gas lock. The pump’s alarm had gone off about 20 minutes before. When we replayed the data, our model raised a flag about 90 minutes before, and it had never seen an example labeled gas lock.</p>
+<figure class="chart" id="minutes">
+<p class="now" aria-live="polite"></p>
+<div class="set">
+<div class="dial"><label for="need">Minutes your crew needs to act</label><output for="need"></output><input type="range" id="need" min="5" max="120" step="5" value="45"></div>
+</div>
+<p class="key"><span><i style="background:#2446e0"></i>Work done before the pump stops</span><span><i style="background:#fff;box-shadow:inset 0 0 0 1.5px #2446e0"></i>Too late</span></p>
+<div class="plot"><svg role="img" aria-label="Two bars, one starting 90 minutes before the pump stops and one starting 20 minutes before. Each lasts as long as your crew needs, and the second runs past the stop."></svg></div>
+<figcaption>Both warnings come from our paper. The 45 minutes is my example. You can drag the bars too.</figcaption>
+</figure>
+<p>Each hour down puts off $2,500 to $3,800 in sales at a typical onshore well, with oil at $75. Before you shop for AI, time your crew’s last response. If they need two hours, our model is too late as well. It holds no record either: in 2020, a team that trained a model on two years of one pump’s data <a href="https://onepetro.org/OTCONF/proceedings-abstract/20OTC/1-20OTC/D011S013R006/107790">caught three gas locks about five hours ahead</a>, on average.</p>
+</div>
+</section>
+
+<section>
+<h2>The words</h2>
+<div class="text">
+<h3 class="claim">Give the machine 100 words</h3>
+<p>An alarm knows two words: fine and low. We gave our model 100. Each reading of pressure or motor current becomes one of 100 levels, so a day of data reads like a long sentence.</p>
+<p>Then we hid 15% of the words and had the model fill the gaps, the kind of exercise that teaches language models to read. A blind guess is right 1% or 2% of the time. The model got to between 60% and 70%.</p>
+<figure class="chart" id="words">
+<p class="now" aria-live="polite"></p>
+<div class="set">
+<div class="dial"><label for="vocab">Words the machine knows</label><output for="vocab"></output><input type="range" id="vocab" min="0" max="6" value="6" data-steps="2 4 8 16 32 64 100"></div>
+</div>
+<p class="key"><span><i class="line" style="background:#8a9793"></i>The reading</span><span><i class="line" style="background:#2446e0"></i>The word it becomes</span></p>
+<div class="plot"><svg role="img" aria-label="Pump pressure over four hours. It holds steady, starts to shake 90 minutes before the pump stops, and drops below the alarm limit 20 minutes before."></svg><div class="tip" hidden></div></div>
+<figcaption>I drew this trace to match the paper’s account of the gas lock. Trouble shows at the first word the calm hours never used.</figcaption>
+</figure>
+<p>Find the longest minute-by-minute log your company keeps. That is your training text. Expect the method to move, though: Amazon’s first <a href="https://arxiv.org/abs/2403.07815">Chronos model</a> used a fixed vocabulary like ours, and <a href="https://arxiv.org/abs/2510.15821">its 2025 successor</a> reads chunks of numbers instead.</p>
+</div>
+</section>
+
+<section>
+<h2>The stranger</h2>
+<div class="text">
+<h3 class="claim">Train on other machines first</h3>
+<p>We trained the model on eight other machines, among them pumps and compressors, plus simulated breakdowns. Then we had it forecast the next hour on a pump it had never met. A standard neural network took the same test after studying that pump for four months. The stranger won.</p>
+<figure class="chart" id="stranger">
+<p class="now" aria-live="polite"></p>
+<div class="set">
+<div class="tick"><input type="checkbox" id="study"><label for="study">Let our model study the pump for four months too</label></div>
+</div>
+<div class="plot"><svg role="img" aria-label="Average forecast miss: 14.5% for the network that studied the pump, 13% for our model before it met the pump, and 12% after four months with it."></svg></div>
+<figcaption>Average miss across the pump’s sensors, from Table 1 of the paper. Shorter is better.</figcaption>
+</figure>
+<p>The stranger was cheap to raise: about ten days on one graphics card of a type <a href="https://nvidianews.nvidia.com/news/nvidia-launches-revolutionary-volta-gpu-platform-fueling-next-era-of-ai-and-high-performance-computing">launched in 2017</a>. The training data counts for more. When Berlin researchers <a href="https://www.esann.org/sites/default/files/proceedings/2026/ES2026-310.pdf">tried three foundation models on a milling machine</a> this April with past readings alone, one beat a plain guess of the average, and it had seen factory data in training. Ask what a model grew up on before you ask how big it is.</p>
+</div>
+</section>
+
+<section>
+<h2>The proof</h2>
+<div class="text">
+<h3 class="claim">Ask for 20 breakdowns</h3>
+<p>Our model caught one breakdown out of one. A model that misses half of all breakdowns would pass that test half the time, so treat our result as a start.</p>
+<figure class="chart" id="proof">
+<p class="now" aria-live="polite"></p>
+<div class="set">
+<div class="dial"><label for="tested">Breakdowns you test it on</label><output for="tested"></output><input type="range" id="tested" min="0" max="7" value="0" data-steps="1 2 5 10 20 30 60 100"></div>
+<div class="dial"><label for="missed">Breakdowns it misses</label><output for="missed"></output><input type="range" id="missed" min="0" max="5" value="0"></div>
+</div>
+<p class="key"><span><i class="dot" style="background:#2446e0"></i>You can count on it</span><span><i class="dot" style="background:#fff;box-shadow:inset 0 0 0 1.5px #8a9793"></i>Could go either way</span></p>
+<div class="plot"><svg role="img" aria-label="One hundred dots, one for each future breakdown. After a test on one breakdown you can count on five of them. After 20 out of 20 you can count on 86."></svg></div>
+<figcaption>The lowest catch rate that fits the test with 95% confidence.</figcaption>
+</figure>
+<p>These pumps last <a href="https://onepetro.org/OTCONF/proceedings-abstract/20OTC/1-20OTC/D011S013R006/107790">two years on average</a>, so one pump takes 40 years to show you 20 breakdowns. A fleet of 40 takes one. Oil companies have pooled records on <a href="https://jpt.spe.org/twa/paying-mind-lift-systems-mature-fields-yields-profit">more than 100,000 pump installations</a> through joint projects that began in the late 1990s. I would add the sensor readings from each pump’s last week.</p>
+</div>
+</section>
+
+<section>
+<h2>The alarms</h2>
+<div class="text">
+<h3 class="claim">Count the false ones</h3>
+<p>McKinsey described a company that expected its model to save more than $1 million a year. False alarms added <a href="https://www.mckinsey.com/capabilities/operations/our-insights/establishing-the-right-analytics-based-maintenance-strategy">1,000 extra service jobs a year</a> and wiped that out.</p>
+<figure class="chart" id="alarms">
+<p class="now" aria-live="polite"></p>
+<div class="set">
+<div class="dial"><label for="pumps">Pumps you watch</label><output for="pumps"></output><input type="range" id="pumps" min="25" max="200" step="25" value="50"></div>
+<div class="dial"><label for="often">False alarms from each pump</label><output for="often"></output><input type="range" id="often" min="0" max="3" value="2" data-steps="1 4 12 52" data-words="One a year|One a quarter|One a month|One a week"></div>
+</div>
+<p class="key"><span><i class="dot" style="background:#2446e0"></i>Real breakdown</span><span><i class="dot" style="background:#b9c5c1"></i>False alarm</span></p>
+<div class="plot"><svg role="img" aria-label="A 30-day calendar with one dot for each alarm. Two of the 52 alarms are real breakdowns."></svg></div>
+<figcaption>An example month. Assumes a pump breaks down every two years and the model catches each breakdown.</figcaption>
+</figure>
+<p>Ask any vendor how many false alarms to expect from each pump each month. Our paper can’t tell you, because we tested one pump.</p>
+</div>
+</section>
+
+<section>
+<h2>The paper</h2>
+<div class="text">
+<p><a href="https://doi.org/10.2118/229309-MS">The paper</a> covers one pump and one breakdown, replayed after the event. Pradeep Shetty is its first author. We presented it in November 2025 at ADIPEC, an energy conference in Abu Dhabi that picks papers from their abstracts, so it has not been through peer review.</p>
+<p>I work at SLB, which <a href="https://www.slb.com/products-and-services/innovating-in-oil-and-gas/completions/artificial-lift/electrical-submersible-pumps">sells pumps like this one</a> and watches them for customers.</p>
+</div>
+</section>
+
+<section>
+<h2>Keep reading</h2>
+<ul class="more">
+<li><a href="../oil-gas-ai-adoption/">Energy is slow at AI by design</a>, and three rules I would break</li>
+<li><a href="../ai-startup-investment-theses-2027/">Five AI startup investment theses for 2027 and beyond</a></li>
+<li><a href="../tokens-to-barrels/">From tokens to barrels</a>, on what generative AI is worth to oil and gas</li>
+</ul>
+</section>
+</main>
+
+<script>
+(() => {
+  // Share: a button at the top and links at the end. Phones open their own share sheet. Plain links, so nothing here tracks readers.
+  const url = document.querySelector('link[rel=canonical]').href, title = document.querySelector('h1').textContent, u = encodeURIComponent(url), t = encodeURIComponent(title), main = document.querySelector('main');
+  const make = (name, attrs, ...kids) => { const e = document.createElement(name); for (const k in attrs) e.setAttribute(k, attrs[k]); e.append(...kids); return e; };
+  const places = { LinkedIn: 'https://www.linkedin.com/sharing/share-offsite/?url=' + u, X: 'https://x.com/intent/post?text=' + t + '&url=' + u, Facebook: 'https://www.facebook.com/sharer/sharer.php?u=' + u, WhatsApp: 'https://wa.me/?text=' + t + '%20' + u, Reddit: 'https://www.reddit.com/submit?title=' + t + '&url=' + u };
+  const links = () => {
+    const copy = make('button', { type: 'button', 'aria-live': 'polite' }, 'Copy link');
+    copy.addEventListener('click', async () => { try { await navigator.clipboard.writeText(url); copy.textContent = 'Link copied'; } catch { prompt('Copy this link', url); } setTimeout(() => { copy.textContent = 'Copy link'; }, 2500); });
+    return [...Object.keys(places).map(p => make('a', { href: places[p], target: '_blank', rel: 'noopener', 'aria-label': 'Share on ' + p }, p)), make('a', { href: 'mailto:?subject=' + t + '&body=' + u, 'aria-label': 'Share by email' }, 'Email'), copy];
+  };
+  const row = make('div', { class: 'share' }, ...links()), button = make('button', { type: 'button' }, 'Share');
+  main.insertBefore(make('section', {}, make('h2', {}, 'Share'), row), main.lastElementChild);
+  if (navigator.share && matchMedia('(pointer: coarse)').matches) button.addEventListener('click', () => { navigator.share({ title, url }).catch(() => {}); });
+  else if ('popover' in button) { const menu = make('div', { class: 'menu', popover: 'auto' }, ...links()); document.body.append(menu); button.popoverTargetElement = menu; }
+  else button.addEventListener('click', () => row.scrollIntoView({ block: 'center' }));
+  document.querySelector('nav').append(button);
+})();
+</script>
+
+<script>
+(() => {
+  document.documentElement.classList.add('js');
+  const NS = 'http://www.w3.org/2000/svg', INK = '#1c2b2a', MUTED = '#586765', RULE = '#dfe5e2', PALE = '#eef2f0', QUIET = '#8a9793', BLUE = '#2446e0', TINT = '#dfe4fb';
+  const add = (parent, name, attrs, text) => { const e = document.createElementNS(NS, name); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; parent.append(e); return e; };
+  const path = pts => 'M' + pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L');
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const comma = n => n.toLocaleString('en-US');
+  const short = n => n < 10 ? Math.round(n * 10) / 10 : Math.round(n);
+
+  // Each chart redraws from its own controls, at the real pixel width, so labels stay readable on a phone.
+  const setup = (id, draw) => {
+    const fig = document.getElementById(id), svg = fig.querySelector('svg'), box = svg.parentNode, tip = fig.querySelector('.tip'), inputs = [...fig.querySelectorAll('input')], now = fig.querySelector('.now');
+    const go = () => {
+      const v = {}, w = Math.floor(box.clientWidth); if (!w) return;
+      for (const i of inputs) {
+        if (i.type === 'checkbox') { v[i.id] = i.checked; continue; }
+        v[i.id] = i.dataset.steps ? +i.dataset.steps.split(' ')[i.value] : +i.value;
+        const text = i.dataset.words ? i.dataset.words.split('|')[i.value] : (i.dataset.pre || '') + comma(v[i.id]) + (i.dataset.unit || ''); i.setAttribute('aria-valuetext', text); fig.querySelector('output[for=' + i.id + ']').textContent = text;
+        i.style.setProperty('--at', 100 * (i.value - i.min) / (i.max - i.min) + '%');
+      }
+      if (tip) tip.hidden = true;
+      const say = draw(svg, w, v); if (now.textContent !== say) now.textContent = say;
+    };
+    fig.addEventListener('input', go); new ResizeObserver(go).observe(box);
+    return { svg, box, tip, inputs, go };
+  };
+  const frame = (svg, w, h) => { svg.setAttribute('width', w); svg.setAttribute('height', h); svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h); svg.replaceChildren(); };
+  const show = (c, x, y, lines) => {
+    c.tip.replaceChildren(...lines.map((s, i) => { const e = document.createElement(i ? 'span' : 'b'); e.textContent = s; return e; })); c.tip.hidden = false;
+    c.tip.style.left = clamp(x - c.tip.offsetWidth / 2, 0, c.box.clientWidth - c.tip.offsetWidth) + 'px'; c.tip.style.top = y - c.tip.offsetHeight - 14 + 'px';
+  };
+  const spot = (c, e) => { const r = c.svg.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+
+  // The warning: the alarm came 20 minutes before the stop, our model's flag 90 minutes before. Each bar starts at a warning and lasts as long as the crew needs.
+  const FROM = -95, SPAN = 200;
+  const verdict = (name, left, unit) => left > 0 ? name + ' leaves ' + left + unit + ' to spare.' : left < 0 ? name + ' comes ' + -left + unit + ' too late.' : name + ' comes right on time.';
+  const minutes = setup('minutes', (svg, w, v) => {
+    const x = t => w * (t - FROM) / SPAN, stop = x(0), H = 196;
+    frame(svg, w, H);
+    add(svg, 'line', { x1: 0, x2: w, y1: 164, y2: 164, stroke: RULE });
+    add(svg, 'line', { x1: stop, x2: stop, y1: 8, y2: 164, stroke: INK, 'stroke-width': 1.5, 'stroke-dasharray': '6 4' });
+    for (const t of [-60, 60]) { add(svg, 'line', { x1: x(t), x2: x(t), y1: 164, y2: 170, stroke: QUIET }); add(svg, 'text', { x: x(t), y: 188, 'text-anchor': 'middle' }, w < 340 ? (t < 0 ? '1 h before' : '1 h after') : t < 0 ? '1 hour before' : '1 hour after'); }
+    add(svg, 'text', { x: stop, y: 188, 'text-anchor': 'middle', style: 'fill:' + INK }, 'Pump stops');
+    const row = (y, name, start) => {
+      const end = v.need - start, a = x(-start), b = x(Math.min(0, end)), c = x(Math.max(0, end)), label = end < 0 ? -end + ' min early' : end > 0 ? end + ' min late' : 'On time', wide = label.length * 9.4, tail = Math.max(b, end > 0 ? c : 0), fits = tail + 10 + wide < w;
+      add(svg, 'text', { x: a, y: y - 9, class: 'clear', style: 'fill:' + INK }, name);
+      if (end > 0) add(svg, 'rect', { x: stop + .75, y: y + .75, width: Math.max(1, c - stop - 1.5), height: 30.5, rx: 3.5, fill: '#fff', stroke: BLUE, 'stroke-width': 1.5 });
+      add(svg, 'rect', { x: a, y, width: b - a, height: 32, rx: 4, fill: BLUE });
+      add(svg, 'text', fits ? { x: tail + 10, y: y + 22, class: 'strong clear' } : { x: w, y: y - 9, 'text-anchor': 'end', class: 'strong clear' }, label);
+    };
+    row(32, 'Our model’s flag', 90); row(112, 'The alarm', 20);
+    return verdict('Our model', 90 - v.need, ' minutes') + ' ' + verdict('The alarm', 20 - v.need, '');
+  });
+  const pull = e => {
+    const p = spot(minutes, e), t = FROM + SPAN * p[0] / minutes.box.clientWidth, start = p[1] < 88 ? 90 : 20;
+    minutes.inputs[0].value = clamp(5 * Math.round((t + start) / 5), 5, 120); minutes.go();
+  };
+  minutes.svg.addEventListener('pointerdown', e => { minutes.svg.setPointerCapture(e.pointerId); pull(e); });
+  minutes.svg.addEventListener('pointermove', e => { if (minutes.svg.hasPointerCapture(e.pointerId)) pull(e); });
+
+  // Random numbers with a fixed seed, so each visitor sees the same picture
+  const dice = seed => () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+
+  // The words: one reading a minute for four hours. I drew it to match the paper: the pressure shakes and sinks from 90 minutes before the stop and passes the alarm limit 20 minutes before.
+  const LIMIT = .4, CALM = 150, LAST = 240, U = dice(2);
+  const trace = Array.from({ length: LAST }, (_, t) => {
+    const u = Math.max(0, (t - CALM) / 90), rest = .74 + .008 * Math.sin(t / 15) + .008 * (U() - .5);
+    return rest - .58 * u ** 2 + (t < CALM ? 0 : (.03 + .03 * u) * (Math.sin(t * 2 * Math.PI / 13 + 4) + .55 * Math.sin(t * 2 * Math.PI / 7.3)));
+  });
+  // Two words split at the alarm limit. More words split the range into equal levels.
+  const word = (p, n) => n === 2 ? (p < LIMIT ? 0 : 1) : clamp(Math.floor(p * n), 0, n - 1), level = (k, n) => n === 2 ? (k ? .74 : .2) : (k + .5) / n;
+  let scene = null;
+  const words = setup('words', (svg, w, v) => {
+    const n = v.vocab, h = 340, L = 74, R = 10, T = 34, B = 56, x = t => L + (w - L - R) * t / LAST, y = p => h - B - (h - T - B) * p, said = trace.map(p => word(p, n)), calm = new Set(said.slice(0, CALM)), odd = said.findIndex((k, t) => t >= CALM && !calm.has(k)), left = LAST - odd;
+    frame(svg, w, h);
+    add(svg, 'text', { x: 0, y: 14 }, 'Pressure');
+    add(svg, 'line', { x1: L, x2: w - R, y1: y(0), y2: y(0), stroke: QUIET });
+    for (const k of [0, n - 1]) add(svg, 'text', { x: L - 10, y: y(level(k, n)) + 5, 'text-anchor': 'end' }, n === 2 ? (k ? 'Fine' : 'Low') : 'Word ' + (k + 1));
+    for (let i = 0; i <= 4; i++) add(svg, 'text', { x: x(60 * i), y: h - 32, 'text-anchor': i === 4 ? 'end' : 'middle' }, 4 - i);
+    add(svg, 'text', { x: (L + w - R) / 2, y: h - 6, 'text-anchor': 'middle' }, 'Hours before the pump stops');
+    add(svg, 'line', { x1: L, x2: w - R, y1: y(LIMIT), y2: y(LIMIT), stroke: MUTED, 'stroke-width': 1.5, 'stroke-dasharray': '6 4' });
+    add(svg, 'text', { x: L + 6, y: y(LIMIT) + 21 }, 'Alarm limit');
+    add(svg, 'path', { d: path(trace.map((p, t) => [x(t + .5), y(p)])), fill: 'none', stroke: QUIET, 'stroke-width': 1.5, 'stroke-linejoin': 'round' });
+    add(svg, 'path', { d: path(said.flatMap((k, t) => [[x(t), y(level(k, n))], [x(t + 1), y(level(k, n))]])), fill: 'none', stroke: BLUE, 'stroke-width': 2.5, 'stroke-linejoin': 'round' });
+    add(svg, 'line', { x1: x(odd), x2: x(odd), y1: T - 10, y2: y(0), stroke: INK, 'stroke-width': 1.5 });
+    const label = left + ' minutes before', half = label.length * 4.7;
+    add(svg, 'text', { x: clamp(x(odd), L + half, w - half), y: 16, 'text-anchor': 'middle', class: 'strong clear' }, label);
+    scene = { x, y, n, said, L, R };
+    return 'With ' + n + ' words, trouble shows ' + left + ' minutes before the pump stops.';
+  });
+  words.svg.addEventListener('pointermove', e => {
+    const s = scene, t = clamp(Math.floor(LAST * (spot(words, e)[0] - s.L) / (words.box.clientWidth - s.L - s.R)), 0, LAST - 1), k = s.said[t];
+    show(words, s.x(t + .5), s.y(level(k, s.n)), [s.n === 2 ? (k ? 'Fine' : 'Low') : 'Word ' + (k + 1) + ' of ' + s.n, (LAST - t) + ' minutes before the stop']);
+  });
+  words.svg.addEventListener('pointerleave', () => { words.tip.hidden = true; });
+
+  // The stranger: forecast MAPE from Table 1
+  setup('stranger', (svg, w, v) => {
+    const x = m => (w - 76) * m / 14.5;
+    frame(svg, w, 160);
+    add(svg, 'line', { x1: x(14.5), x2: x(14.5), y1: 62, y2: 158, stroke: MUTED, 'stroke-width': 1.5, 'stroke-dasharray': '6 4' });
+    const bar = (y, name, m, color) => {
+      add(svg, 'text', { x: 0, y: y + 14, class: 'clear', style: 'fill:' + INK }, name);
+      add(svg, 'rect', { x: 0, y: y + 26, width: x(m), height: 34, rx: 4, fill: color });
+      add(svg, 'text', { x: x(m) + 10, y: y + 49, class: 'strong clear' }, m + '%');
+    };
+    bar(0, 'The network that studied this pump', 14.5, '#cdd6d3'); bar(98, v.study ? 'Our model after four months with it' : 'Our model, which had never met it', v.study ? 12 : 13, BLUE);
+    return v.study ? 'Give our model the same four months and it misses by 12%.' : 'The stranger missed by 13% on average. The network missed by 14.5%.';
+  });
+
+  // The proof: the lowest catch rate p for which a result this good still happens 5% of the time (one-sided Clopper-Pearson)
+  const floor = (hits, n) => {
+    if (!hits) return 0; let a = 0, b = 1;
+    for (let i = 0; i < 50; i++) { const p = (a + b) / 2; let sum = 0, term = p ** n; for (let k = n; k >= hits; k--) { sum += term; term *= k / (n - k + 1) * (1 - p) / p; } if (sum < .05) a = p; else b = p; }
+    return a;
+  };
+  setup('proof', (svg, w, v) => {
+    const n = v.tested, miss = Math.min(v.missed, n), sure = Math.floor(100 * floor(n - miss, n) + .001), cols = w < 560 ? 10 : 20, gap = Math.min(38, w / cols), r = gap * .35;
+    document.querySelector('#proof output[for=missed]').textContent = miss;
+    frame(svg, gap * cols, gap * 100 / cols);
+    for (let i = 0; i < 100; i++) add(svg, 'circle', { cx: gap * (i % cols + .5), cy: gap * (Math.floor(i / cols) + .5), r, fill: i < sure ? BLUE : '#fff', stroke: i < sure ? BLUE : QUIET, 'stroke-width': 1.5 });
+    return 'It caught ' + (n - miss) + ' of ' + n + '. ' + (sure ? 'You can count on it for ' + sure + (sure === 1 ? ' breakdown' : ' breakdowns') + ' in 100.' : 'You can’t count on it yet.');
+  });
+
+  // The alarms: a 30-day month. Each alarm gets a day and a place in the queue, and more alarms never move the earlier ones to another day.
+  const V = dice(11), fake = Array.from({ length: 900 }, () => ({ day: Math.floor(30 * V()), at: V() })), real = [16, 5, 25, 11, 29, 2, 20, 8].map(day => ({ day, at: V(), real: true })), COUNT = ['None', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight'];
+  setup('alarms', (svg, w, v) => {
+    const hits = Math.round(v.pumps / 24), calls = fake.slice(0, Math.round(v.pumps * v.often / 12)).concat(real.slice(0, hits)), days = Array.from({ length: 30 }, () => []), cw = (w - 1) / 7, ch = w < 560 ? 44 : 52, T = 24;
+    for (const c of calls) days[c.day].push(c);
+    const most = Math.max(...days.map(d => d.length)); let s = 18; while (Math.floor((cw - 10) / s) * Math.floor((ch - 8) / s) < most) s -= .25;
+    const across = Math.floor((cw - 10) / s);
+    frame(svg, w, T + 5 * ch + 1);
+    ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].forEach((d, i) => add(svg, 'text', { x: i * cw + 5, y: 13 }, d));
+    days.forEach((d, i) => {
+      const x = cw * (i % 7), y = T + ch * Math.floor(i / 7);
+      add(svg, 'rect', { x: x + .5, y: y + .5, width: cw, height: ch, fill: 'none', stroke: RULE });
+      d.sort((a, b) => a.at - b.at).forEach((c, k) => add(svg, 'circle', { cx: x + 5 + s * (k % across + .5), cy: y + 4 + s * (Math.floor(k / across) + .5), r: s * .4, fill: c.real ? BLUE : '#b9c5c1' }));
+    });
+    return 'Your crew gets ' + comma(calls.length) + ' alarms a month. ' + COUNT[hits] + (hits === 1 ? ' is real.' : ' are real.');
+  });
+})();
+</script>
+</body>
+</html>
