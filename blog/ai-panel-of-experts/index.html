@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM Panel of Experts: Let Each Question Pick Its Models</title>
+<meta name="author" content="Abhinav Kohar">
+<meta name="description" content="An LLM panel of experts picks AI models by subject for each question. Try the scoreboard and see why the best average can be the wrong pick.">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://abhinavkohar.github.io/blog/ai-panel-of-experts/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Abhinav Kohar">
+<meta property="og:url" content="https://abhinavkohar.github.io/blog/ai-panel-of-experts/">
+<meta property="og:title" content="Let each question pick its own panel">
+<meta property="og:description" content="The AI model with the best average can come second on every subject you care about. Move two sliders on this scoreboard to see how.">
+<meta property="og:image" content="https://abhinavkohar.github.io/blog/ai-panel-of-experts/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Let each question pick its own panel, beside a scoreboard of squares where each row lights up a different one">
+<meta property="article:published_time" content="2026-12-24T19:53:48-06:00">
+<meta property="article:author" content="https://abhinavkohar.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%232446e0' d='M0 0h32v32H0z'/%3E%3Ccircle cx='16' cy='16' r='7.5' fill='%2316289a' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/mona-sans@5.3.1/files/mona-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"Let each question pick its own panel","description":"An LLM panel of experts picks AI models by subject for each question. Try the scoreboard and see why the best average can be the wrong pick.","image":"https://abhinavkohar.github.io/blog/ai-panel-of-experts/share.jpg","datePublished":"2026-12-24T19:53:48-06:00","dateModified":"2026-12-24T19:53:48-06:00","inLanguage":"en","mainEntityOfPage":"https://abhinavkohar.github.io/blog/ai-panel-of-experts/","author":{"@type":"Person","@id":"https://abhinavkohar.github.io/#abhinav-kohar","name":"Abhinav Kohar","url":"https://abhinavkohar.github.io/","jobTitle":"Head of AI Platform","worksFor":{"@type":"Organization","name":"SLB"}},"keywords":["LLM panel of experts","choosing an AI model","LLM evaluation","generative AI","engineering leadership"]}
+</script>
+<style>
+@font-face { font-family: "Mona Sans"; font-weight: 200 900; font-stretch: 75% 125%; font-display: swap; src: url(https://cdn.jsdelivr.net/npm/@fontsource-variable/mona-sans@5.3.1/files/mona-sans-latin-wdth-normal.woff2) format("woff2"); }
+:root { --ink: #1c2b2a; --muted: #586765; --rule: #dfe5e2; --signal: #2446e0; --deep: #16289a; --quiet: #8a9793; --edge: clamp(1.25rem, 5vw, 5rem); }
+* { box-sizing: border-box; }
+html { color-scheme: light; }
+body { margin: 0; background: #fff; color: var(--ink); font: 400 1.125rem/1.6 "Mona Sans", system-ui, sans-serif; }
+a { color: inherit; text-decoration: underline; text-decoration-color: #a9b6b2; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+a:hover { color: var(--signal); text-decoration-color: currentColor; }
+b { font-weight: 600; }
+:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+
+header { padding: 1.75rem var(--edge) 0; }
+nav a { font-size: 1.0625rem; text-decoration: none; }
+h1 { max-width: 15ch; margin: clamp(3.5rem, 12vh, 7rem) 0 1.75rem; font-size: clamp(2.75rem, 6.6vw, 6.25rem); font-weight: 600; font-stretch: 112%; line-height: .95; letter-spacing: -.045em; text-wrap: balance; }
+.dek { max-width: 34ch; margin: 0; font-size: clamp(1.25rem, 1.75vw, 1.6rem); line-height: 1.32; letter-spacing: -.01em; text-wrap: balance; }
+.meta { margin: 1rem 0 0; font-size: .9375rem; color: var(--muted); }
+.meta time, .meta span { margin-right: 1.25rem; }
+
+section { display: grid; grid-template-columns: minmax(9rem, 1fr) minmax(0, 3fr); gap: 1rem 2rem; max-width: 84rem; padding: 5.5rem var(--edge) 0; }
+h2 { position: sticky; top: 2rem; align-self: start; margin: 0; font-size: 1.375rem; font-weight: 600; line-height: 1.2; letter-spacing: -.015em; }
+.text { max-width: 52rem; }
+.text > p { max-width: 40rem; margin: 0 0 1.1rem; }
+.text > .claim { margin: 0 0 1.25rem; font-size: clamp(1.625rem, 2.6vw, 2.375rem); font-weight: 500; line-height: 1.15; letter-spacing: -.025em; text-wrap: balance; }
+
+.chart { display: none; margin: 2.25rem 0; padding: 1.5rem 0 1.25rem; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); }
+.js .chart { display: block; }
+.now { min-height: 1.25em; margin: 0 0 1.25rem; font-size: clamp(1.25rem, 1.9vw, 1.5rem); font-weight: 500; line-height: 1.25; letter-spacing: -.015em; text-wrap: balance; }
+.set { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: .5rem 3rem; font-size: 1rem; line-height: 1.35; }
+.dial { display: grid; grid-template-columns: 1fr auto; gap: 0 1rem; align-content: end; }
+.dial output { font-weight: 600; }
+.dial input { grid-column: 1 / -1; }
+input[type=range] { --at: 50%; appearance: none; width: 100%; height: 2.75rem; margin: 0; background: none; cursor: pointer; }
+input[type=range]:focus-visible { outline-offset: -5px; }
+input[type=range]::-webkit-slider-runnable-track { height: 2px; background: linear-gradient(var(--signal), var(--signal)) 0 0 / var(--at) 100% no-repeat #b9c5c1; }
+input[type=range]::-webkit-slider-thumb { appearance: none; width: 24px; height: 24px; margin-top: -11px; border: 5px solid #fff; border-radius: 50%; background: var(--deep); box-shadow: 0 0 0 2px var(--signal); }
+input[type=range]::-moz-range-track { height: 2px; background: #b9c5c1; }
+input[type=range]::-moz-range-progress { height: 2px; background: var(--signal); }
+input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border: 5px solid #fff; border-radius: 50%; background: var(--deep); box-shadow: 0 0 0 2px var(--signal); }
+
+.key { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin: 1rem 0 0; font-size: .9375rem; line-height: 1.4; }
+.key span { display: inline-flex; gap: .5rem; align-items: center; }
+.key i { flex: none; width: 1rem; height: 1rem; border-radius: 3px; }
+.key .line { height: 3px; border-radius: 2px; }
+.key .dot { border-radius: 50%; }
+.plot { position: relative; margin-top: 1.25rem; }
+svg { display: block; overflow: visible; font: 500 15px "Mona Sans", system-ui, sans-serif; }
+svg text { fill: var(--muted); }
+svg .strong { fill: var(--ink); font-size: 17px; font-weight: 600; }
+svg .clear { paint-order: stroke; stroke: #fff; stroke-width: 6px; stroke-linejoin: round; }
+.tip { position: absolute; z-index: 1; display: grid; padding: .5rem .75rem; background: #fff; border: 1px solid var(--ink); font-size: .9375rem; line-height: 1.4; white-space: nowrap; pointer-events: none; }
+.tip[hidden] { display: none; }
+.tip b { font-weight: 600; }
+.tip span { color: var(--muted); }
+figcaption { margin-top: 1rem; font-size: .9375rem; line-height: 1.45; color: var(--muted); }
+nav { display: flex; justify-content: space-between; align-items: baseline; max-width: calc(84rem - 2 * var(--edge)); }
+button { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; text-decoration: underline; text-decoration-color: #a9b6b2; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+button:hover { color: var(--signal); text-decoration-color: currentColor; }
+nav button { padding: .5rem 0; margin: -.5rem 0; font-size: 1.0625rem; }
+.share { display: flex; flex-wrap: wrap; gap: 0 1.75rem; max-width: 40rem; margin: -.5rem 0 0; }
+.share > * { padding: .5rem 0; }
+.menu { position: absolute; inset: 4.25rem max(var(--edge), 100% - 84rem + var(--edge)) auto auto; margin: 0; padding: .5rem 1.25rem; border: 1px solid var(--ink); background: #fff; color: inherit; }
+.menu > * { display: block; padding: .5rem 0; }
+.more { max-width: 40rem; margin: 0; padding: 0; list-style: none; }
+.more li { padding: .7rem 0; border-top: 1px solid var(--rule); }
+.more li:first-child { padding-top: 0; border-top: 0; }
+main { padding-bottom: 7rem; }
+
+@media (max-width: 56rem) {
+  section { grid-template-columns: minmax(0, 1fr); padding-top: 4rem; }
+  .now { min-height: 2.5em; }
+  h2 { position: static; color: var(--muted); font-size: 1.125rem; }
+}
+@media (max-width: 40rem) { .meta time, .meta span { display: block; } }
+</style>
+</head>
+<body>
+<header>
+<nav><a href="../../">Abhinav Kohar</a></nav>
+<h1>Let each question pick its own panel</h1>
+<p class="dek">The AI model with the best average can come second on every subject you care about.</p>
+<p class="meta"><time datetime="2026-12-24">December 24, 2026</time> <span>Generative AI</span> The main ideas from <a href="https://patents.google.com/patent/WO2026060092A1/en">a patent application</a> that names me and three colleagues as inventors. Views here are my own, not my employer’s.</p>
+</header>
+
+<main>
+<section>
+<h2>The purchase</h2>
+<div class="text">
+<h3 class="claim">Stop buying the best average</h3>
+<p>You want one AI model for the whole team, so you compare average scores and pick the winner. Below, that is Model&nbsp;A. A different model beats it on each subject. The alternative is an LLM panel of experts, a group of AI models picked fresh for each question.</p>
+<figure class="chart" id="scoreboard">
+<p class="now" aria-live="polite"></p>
+<div class="set">
+<div class="dial"><label for="about">The question</label><output for="about"></output><input type="range" id="about" min="0" max="8" value="1" data-words="All drilling|Two thirds drilling|Half drilling|One third drilling|All subsurface|One third production|Half production|Two thirds production|All production"></div>
+<div class="dial"><label for="give">Points you’d give up to pay less</label><output for="give"></output><input type="range" id="give" min="0" max="20" value="0"></div>
+</div>
+<p class="key"><span><i style="background:#2446e0"></i>Picked for this question</span><span><i style="background:#fff;box-shadow:inset 0 0 0 1.5px #1c2b2a"></i>Best average</span></p>
+<div class="plot"><svg role="img" aria-label="A scoreboard of five example models on three subjects. Model A has the best average, 85. Model B leads on drilling with 94, Model C on the subsurface with 91 and Model D on production with 95. A question that is two thirds drilling and one third subsurface goes to B and C."></svg></div>
+<figcaption>Right answers to 100 test questions. All models and numbers are my examples. Subsurface means the rock below ground. In the patent application a subject can get several models, and this chart gives it one.</figcaption>
+</figure>
+<p>Model&nbsp;A comes second on each subject, and that is enough to win on average. Drag the question to production and Model&nbsp;D takes it alone. On the drilling question you might still choose Model&nbsp;A to save money: if you’d give up 10 points, it costs 4 cents where B and C cost 17 together. In the patent application a user can set how much cost counts, and you should settle that number before you compare models.</p>
+</div>
+</section>
+
+<section>
+<h2>The panel</h2>
+<div class="text">
+<h3 class="claim">Ask four models, send one answer</h3>
+<p>Say an engineer wants to know what could go wrong when they drill through a layer of rock. The patent application’s version of that question starts “What are the potential drilling hazards in the XYZ formation” and asks for an answer based on sound-wave scans of the rock and records from nearby wells.</p>
+<p>A classifier, a small model that sorts questions, works out which subjects this one touches and how much each counts. The application illustrates the weights with a case where the first subject counts double, the same mix the chart starts with. In that case a moderator, the software that runs the panel, picks three models from the scoreboard for the first subject and one for the second.</p>
+<p>All four can answer at the same time, each with instructions and examples for its subject. The software searches the company’s own documents five times, once for each answer and once for the question, and adds what it finds. One more model merges it all into a single answer, and it can give one expert twice the weight of another. That job can go to the model with the best scores across subjects, which is Model&nbsp;A on my scoreboard.</p>
+</div>
+</section>
+
+<section>
+<h2>The scoreboard</h2>
+<div class="text">
+<h3 class="claim">Build one and name its owner</h3>
+<p>You can build a scoreboard this month. Put your subjects down the side and your models across the top, then test each model on questions your people have asked, with answers they approved. Write two numbers in each box: how often the model is right and what an answer costs. If one model wins each row, buy it and skip the panel.</p>
+<p>Then name the person who keeps it current. The application calls that role a curator, and a technical expert can fill it. People’s thumbs-up and comments go to the curator. Questions with approved answers join the test and the models take it again, so next month’s panel for the same question can differ from this month’s.</p>
+</div>
+</section>
+
+<section>
+<h2>The application</h2>
+<div class="text">
+<p><a href="https://patents.google.com/patent/WO2026060092A1/en">The application</a> was published on March&nbsp;19, 2026, and is pending. SLB filed it, and it names four inventors. It reports no measured results and no comparison with a single model, so test the idea on your own questions first.</p>
+<p>I work at SLB, which sells AI software to energy companies.</p>
+</div>
+</section>
+
+<section>
+<h2>Keep reading</h2>
+<ul class="more">
+<li><a href="../hierarchical-ai-agents/">Give your AI agents a chain of command</a>, on who picks and who checks</li>
+<li><a href="../generative-ai-platform-architecture/">Build each connection once</a>, on why AI apps should share one platform</li>
+<li><a href="../ai-agents-production-engineering/">One question for 200 wells</a>, on AI agents for oil and gas production</li>
+</ul>
+</section>
+</main>
+
+<script>
+(() => {
+  // Share: a button at the top and links at the end. Phones open their own share sheet. Plain links, so nothing here tracks readers.
+  const url = document.querySelector('link[rel=canonical]').href, title = document.querySelector('h1').textContent, u = encodeURIComponent(url), t = encodeURIComponent(title), main = document.querySelector('main');
+  const make = (name, attrs, ...kids) => { const e = document.createElement(name); for (const k in attrs) e.setAttribute(k, attrs[k]); e.append(...kids); return e; };
+  const places = { LinkedIn: 'https://www.linkedin.com/sharing/share-offsite/?url=' + u, X: 'https://x.com/intent/post?text=' + t + '&url=' + u, Facebook: 'https://www.facebook.com/sharer/sharer.php?u=' + u, WhatsApp: 'https://wa.me/?text=' + t + '%20' + u, Reddit: 'https://www.reddit.com/submit?title=' + t + '&url=' + u };
+  const links = () => {
+    const copy = make('button', { type: 'button', 'aria-live': 'polite' }, 'Copy link');
+    copy.addEventListener('click', async () => { try { await navigator.clipboard.writeText(url); copy.textContent = 'Link copied'; } catch { prompt('Copy this link', url); } setTimeout(() => { copy.textContent = 'Copy link'; }, 2500); });
+    return [...Object.keys(places).map(p => make('a', { href: places[p], target: '_blank', rel: 'noopener', 'aria-label': 'Share on ' + p }, p)), make('a', { href: 'mailto:?subject=' + t + '&body=' + u, 'aria-label': 'Share by email' }, 'Email'), copy];
+  };
+  const row = make('div', { class: 'share' }, ...links()), button = make('button', { type: 'button' }, 'Share');
+  main.insertBefore(make('section', {}, make('h2', {}, 'Share'), row), main.lastElementChild);
+  if (navigator.share && matchMedia('(pointer: coarse)').matches) button.addEventListener('click', () => { navigator.share({ title, url }).catch(() => {}); });
+  else if ('popover' in button) { const menu = make('div', { class: 'menu', popover: 'auto' }, ...links()); document.body.append(menu); button.popoverTargetElement = menu; }
+  else button.addEventListener('click', () => row.scrollIntoView({ block: 'center' }));
+  document.querySelector('nav').append(button);
+})();
+</script>
+
+<script>
+(() => {
+  document.documentElement.classList.add('js');
+  const NS = 'http://www.w3.org/2000/svg', INK = '#1c2b2a', MUTED = '#586765', RULE = '#dfe5e2', PALE = '#eef2f0', QUIET = '#8a9793', BLUE = '#2446e0', TINT = '#dfe4fb';
+  const add = (parent, name, attrs, text) => { const e = document.createElementNS(NS, name); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; parent.append(e); return e; };
+  const path = pts => 'M' + pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L');
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const comma = n => n.toLocaleString('en-US');
+  const short = n => n < 10 ? Math.round(n * 10) / 10 : Math.round(n);
+
+  // Each chart redraws from its own controls, at the real pixel width, so labels stay readable on a phone.
+  const setup = (id, draw) => {
+    const fig = document.getElementById(id), svg = fig.querySelector('svg'), box = svg.parentNode, tip = fig.querySelector('.tip'), inputs = [...fig.querySelectorAll('input')], now = fig.querySelector('.now');
+    const go = () => {
+      const v = {}, w = Math.floor(box.clientWidth); if (!w) return;
+      for (const i of inputs) {
+        v[i.id] = i.dataset.steps ? +i.dataset.steps.split(' ')[i.value] : +i.value;
+        const text = i.dataset.words ? i.dataset.words.split('|')[i.value] : (i.dataset.pre || '') + comma(v[i.id]) + (i.dataset.unit || ''); i.setAttribute('aria-valuetext', text); fig.querySelector('output[for=' + i.id + ']').textContent = text;
+        i.style.setProperty('--at', 100 * (i.value - i.min) / (i.max - i.min) + '%');
+      }
+      if (tip) tip.hidden = true;
+      const say = draw(svg, w, v); if (now.textContent !== say) now.textContent = say;
+    };
+    fig.addEventListener('input', go); new ResizeObserver(go).observe(box);
+    return { svg, box, tip, inputs, go };
+  };
+  const frame = (svg, w, h) => { svg.setAttribute('width', w); svg.setAttribute('height', h); svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h); svg.replaceChildren(); };
+  const show = (c, x, y, lines) => {
+    c.tip.replaceChildren(...lines.map((s, i) => { const e = document.createElement(i ? 'span' : 'b'); e.textContent = s; return e; })); c.tip.hidden = false;
+    c.tip.style.left = clamp(x - c.tip.offsetWidth / 2, 0, c.box.clientWidth - c.tip.offsetWidth) + 'px'; c.tip.style.top = y - c.tip.offsetHeight - 14 + 'px';
+  };
+  const spot = (c, e) => { const r = c.svg.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+
+  // The scoreboard: right answers out of 100 test questions for five example models, and what one answer costs in cents. All of it is example data.
+  const NAMES = ['A', 'B', 'C', 'D', 'E'], SUBJECTS = ['Drilling', 'Subsurface', 'Production'], SCORES = [[85, 94, 61, 58, 75], [86, 66, 91, 63, 76], [85, 57, 64, 95, 78]], CENTS = [4, 9, 8, 9, 1];
+  const MEANS = NAMES.map((n, m) => Math.round(SCORES.reduce((sum, row) => sum + row[m], 0) / 3)), LEADER = MEANS.indexOf(Math.max(...MEANS));
+  // How the question splits across the three subjects at each step of the first slider, in sixths
+  const GAP = String.fromCharCode(160), SPLIT = [[6, 0, 0], [4, 2, 0], [3, 3, 0], [2, 4, 0], [0, 6, 0], [0, 4, 2], [0, 3, 3], [0, 2, 4], [0, 0, 6]];
+  // The best model for a subject, or the cheapest one that is close enough to it
+  const pick = (row, give) => row.map((s, m) => m).filter(m => row[m] >= Math.max(...row) - give).sort((a, b) => CENTS[a] - CENTS[b])[0];
+  setup('scoreboard', (svg, w, v) => {
+    const wide = w >= 560, L = wide ? 208 : 112, col = (w - L) / 5, rowH = wide ? 46 : 50, T = 30, box = 38, R = L - 14, mid = m => L + col * (m + .5), split = SPLIT[v.about], panel = [];
+    frame(svg, w, T + 3 * rowH + 98);
+    if (!wide) add(svg, 'text', { x: 0, y: 15 }, 'Model');
+    NAMES.forEach((n, m) => add(svg, 'text', { x: mid(m), y: 15, 'text-anchor': 'middle', style: 'fill:' + INK }, wide ? 'Model ' + n : n));
+    SUBJECTS.forEach((name, i) => {
+      const y = T + rowH * i, on = split[i] > 0, best = pick(SCORES[i], v.give), ink = 'fill:' + (on ? INK : MUTED), long = wide ? R : R - 46;
+      add(svg, 'text', { x: 0, y: y + (wide ? 18 : 14), style: ink }, name);
+      add(svg, 'text', { x: R, y: y + (wide ? 18 : 34), 'text-anchor': 'end', style: ink }, Math.round(100 * split[i] / 6) + '%');
+      add(svg, 'rect', { x: 0, y: y + 27, width: long, height: 4, rx: 2, fill: RULE });
+      if (on) { add(svg, 'rect', { x: 0, y: y + 27, width: long * split[i] / 6, height: 4, rx: 2, fill: BLUE }); panel.push([split[i], best]); }
+      SCORES[i].forEach((s, m) => {
+        const hit = on && m === best;
+        add(svg, 'rect', { x: L + col * m + 2, y, width: col - 4, height: box, rx: 4, fill: hit ? BLUE : on ? PALE : '#fff' });
+        add(svg, 'text', { x: mid(m), y: y + 25, 'text-anchor': 'middle', class: hit ? 'strong' : '', style: 'fill:' + (hit ? '#fff' : on ? INK : MUTED) }, s);
+      });
+    });
+    const y = T + 3 * rowH + 2, paid = panel.map(p => p[1]);
+    add(svg, 'line', { x1: 0, x2: w, y1: y, y2: y, stroke: RULE });
+    add(svg, 'text', { x: 0, y: y + 35, style: 'fill:' + INK }, 'Average');
+    add(svg, 'text', { x: 0, y: y + 78, style: 'fill:' + INK }, wide ? 'Price of an answer' : 'Price');
+    NAMES.forEach((n, m) => {
+      if (m === LEADER) add(svg, 'rect', { x: L + col * m + 2.75, y: y + 10.75, width: col - 5.5, height: box - 1.5, rx: 4, fill: '#fff', stroke: INK, 'stroke-width': 1.5 });
+      add(svg, 'text', { x: mid(m), y: y + 35, 'text-anchor': 'middle', class: m === LEADER ? 'strong' : '' }, MEANS[m]);
+      add(svg, 'text', { x: mid(m), y: y + 78, 'text-anchor': 'middle', class: paid.includes(m) ? 'strong' : '' }, CENTS[m] + '¢');
+    });
+    // Each model on the panel is paid once. Compare with the panel you get when price does not count.
+    const bill = list => [...new Set(list)].reduce((sum, m) => sum + CENTS[m], 0), best = bill(SCORES.flatMap((row, i) => split[i] ? [pick(row, 0)] : [])), now = bill(paid);
+    const seats = [...new Set(panel.sort((a, b) => b[0] - a[0]).map(p => NAMES[p[1]]))], goes = 'This question goes to ' + (seats.length > 1 ? 'Models ' + seats.join(' and ') : 'Model' + GAP + seats[0] + ' alone');
+    return now < best ? goes + ', for ' + now + '¢ instead of ' + best + '¢.' : 'Model' + GAP + NAMES[LEADER] + ' has the best average. ' + goes + '.';
+  });
+})();
+</script>
+</body>
+</html>
