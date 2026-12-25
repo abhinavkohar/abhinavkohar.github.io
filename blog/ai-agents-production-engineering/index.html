@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Agents for Oil and Gas Production: A Worked Example</title>
+<meta name="author" content="Abhinav Kohar">
+<meta name="description" content="How AI agents for oil and gas production can turn one typed question into a list of the pumps at risk. With a chart you can set to your own wells.">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://abhinavkohar.github.io/blog/ai-agents-production-engineering/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Abhinav Kohar">
+<meta property="og:url" content="https://abhinavkohar.github.io/blog/ai-agents-production-engineering/">
+<meta property="og:title" content="One question for 200 wells">
+<meta property="og:description" content="One engineer looks after 200 wells. See how many get no look in a week, and how one typed question can change that.">
+<meta property="og:image" content="https://abhinavkohar.github.io/blog/ai-agents-production-engineering/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="One question for 200 wells, beside 200 dots with 40 of them bright">
+<meta property="article:published_time" content="2026-12-24T19:43:35-06:00">
+<meta property="article:author" content="https://abhinavkohar.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%232446e0' d='M0 0h32v32H0z'/%3E%3Ccircle cx='16' cy='16' r='7.5' fill='%2316289a' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/mona-sans@5.3.1/files/mona-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"One question for 200 wells","description":"How AI agents for oil and gas production can turn one typed question into a list of the pumps at risk. With a chart you can set to your own wells.","image":"https://abhinavkohar.github.io/blog/ai-agents-production-engineering/share.jpg","datePublished":"2026-12-24T19:43:35-06:00","dateModified":"2026-12-24T19:43:35-06:00","inLanguage":"en","mainEntityOfPage":"https://abhinavkohar.github.io/blog/ai-agents-production-engineering/","author":{"@type":"Person","@id":"https://abhinavkohar.github.io/#abhinav-kohar","name":"Abhinav Kohar","url":"https://abhinavkohar.github.io/","jobTitle":"Head of AI Platform","worksFor":{"@type":"Organization","name":"SLB"}},"keywords":["AI agents","oil and gas production","production engineering","generative AI","large language models"]}
+</script>
+<style>
+@font-face { font-family: "Mona Sans"; font-weight: 200 900; font-stretch: 75% 125%; font-display: swap; src: url(https://cdn.jsdelivr.net/npm/@fontsource-variable/mona-sans@5.3.1/files/mona-sans-latin-wdth-normal.woff2) format("woff2"); }
+:root { --ink: #1c2b2a; --muted: #586765; --rule: #dfe5e2; --signal: #2446e0; --deep: #16289a; --quiet: #8a9793; --edge: clamp(1.25rem, 5vw, 5rem); }
+* { box-sizing: border-box; }
+html { color-scheme: light; }
+body { margin: 0; background: #fff; color: var(--ink); font: 400 1.125rem/1.6 "Mona Sans", system-ui, sans-serif; }
+a { color: inherit; text-decoration: underline; text-decoration-color: #a9b6b2; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+a:hover { color: var(--signal); text-decoration-color: currentColor; }
+b { font-weight: 600; }
+:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+
+header { padding: 1.75rem var(--edge) 0; }
+nav a { font-size: 1.0625rem; text-decoration: none; }
+h1 { max-width: 15ch; margin: clamp(3.5rem, 12vh, 7rem) 0 1.75rem; font-size: clamp(2.75rem, 6.6vw, 6.25rem); font-weight: 600; font-stretch: 112%; line-height: .95; letter-spacing: -.045em; text-wrap: balance; }
+.dek { max-width: 34ch; margin: 0; font-size: clamp(1.25rem, 1.75vw, 1.6rem); line-height: 1.32; letter-spacing: -.01em; text-wrap: balance; }
+.meta { margin: 1rem 0 0; font-size: .9375rem; color: var(--muted); }
+.meta time, .meta span { margin-right: 1.25rem; }
+
+section { display: grid; grid-template-columns: minmax(9rem, 1fr) minmax(0, 3fr); gap: 1rem 2rem; max-width: 84rem; padding: 5.5rem var(--edge) 0; }
+h2 { position: sticky; top: 2rem; align-self: start; margin: 0; font-size: 1.375rem; font-weight: 600; line-height: 1.2; letter-spacing: -.015em; }
+.text { max-width: 52rem; }
+.text > p { max-width: 40rem; margin: 0 0 1.1rem; }
+.text > .claim { margin: 0 0 1.25rem; font-size: clamp(1.625rem, 2.6vw, 2.375rem); font-weight: 500; line-height: 1.15; letter-spacing: -.025em; text-wrap: balance; }
+
+.chart { display: none; margin: 2.25rem 0; padding: 1.5rem 0 1.25rem; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); }
+.js .chart { display: block; }
+.now { min-height: 1.25em; margin: 0 0 1.25rem; font-size: clamp(1.25rem, 1.9vw, 1.5rem); font-weight: 500; line-height: 1.25; letter-spacing: -.015em; text-wrap: balance; }
+.set { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: .5rem 3rem; font-size: 1rem; line-height: 1.35; }
+.dial { display: grid; grid-template-columns: 1fr auto; gap: 0 1rem; align-content: end; }
+.dial output { font-weight: 600; }
+.dial input { grid-column: 1 / -1; }
+input[type=range] { --at: 50%; appearance: none; width: 100%; height: 2.75rem; margin: 0; background: none; cursor: pointer; }
+input[type=range]:focus-visible { outline-offset: -5px; }
+input[type=range]::-webkit-slider-runnable-track { height: 2px; background: linear-gradient(var(--signal), var(--signal)) 0 0 / var(--at) 100% no-repeat #b9c5c1; }
+input[type=range]::-webkit-slider-thumb { appearance: none; width: 24px; height: 24px; margin-top: -11px; border: 5px solid #fff; border-radius: 50%; background: var(--deep); box-shadow: 0 0 0 2px var(--signal); }
+input[type=range]::-moz-range-track { height: 2px; background: #b9c5c1; }
+input[type=range]::-moz-range-progress { height: 2px; background: var(--signal); }
+input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border: 5px solid #fff; border-radius: 50%; background: var(--deep); box-shadow: 0 0 0 2px var(--signal); }
+
+.key { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin: 1rem 0 0; font-size: .9375rem; line-height: 1.4; }
+.key span { display: inline-flex; gap: .5rem; align-items: center; }
+.key i { flex: none; width: 1rem; height: 1rem; border-radius: 3px; }
+.key .line { height: 3px; border-radius: 2px; }
+.key .dot { border-radius: 50%; }
+.plot { position: relative; margin-top: 1.25rem; }
+svg { display: block; overflow: visible; font: 500 15px "Mona Sans", system-ui, sans-serif; }
+svg text { fill: var(--muted); }
+svg .strong { fill: var(--ink); font-size: 17px; font-weight: 600; }
+svg .clear { paint-order: stroke; stroke: #fff; stroke-width: 6px; stroke-linejoin: round; }
+.tip { position: absolute; z-index: 1; display: grid; padding: .5rem .75rem; background: #fff; border: 1px solid var(--ink); font-size: .9375rem; line-height: 1.4; white-space: nowrap; pointer-events: none; }
+.tip[hidden] { display: none; }
+.tip b { font-weight: 600; }
+.tip span { color: var(--muted); }
+figcaption { margin-top: 1rem; font-size: .9375rem; line-height: 1.45; color: var(--muted); }
+nav { display: flex; justify-content: space-between; align-items: baseline; max-width: calc(84rem - 2 * var(--edge)); }
+button { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; text-decoration: underline; text-decoration-color: #a9b6b2; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+button:hover { color: var(--signal); text-decoration-color: currentColor; }
+nav button { padding: .5rem 0; margin: -.5rem 0; font-size: 1.0625rem; }
+.share { display: flex; flex-wrap: wrap; gap: 0 1.75rem; max-width: 40rem; margin: -.5rem 0 0; }
+.share > * { padding: .5rem 0; }
+.menu { position: absolute; inset: 4.25rem max(var(--edge), 100% - 84rem + var(--edge)) auto auto; margin: 0; padding: .5rem 1.25rem; border: 1px solid var(--ink); background: #fff; color: inherit; }
+.menu > * { display: block; padding: .5rem 0; }
+.more { max-width: 40rem; margin: 0; padding: 0; list-style: none; }
+.more li { padding: .7rem 0; border-top: 1px solid var(--rule); }
+.more li:first-child { padding-top: 0; border-top: 0; }
+main { padding-bottom: 7rem; }
+
+@media (max-width: 56rem) {
+  section { grid-template-columns: minmax(0, 1fr); padding-top: 4rem; }
+  .now { min-height: 2.5em; }
+  h2 { position: static; color: var(--muted); font-size: 1.125rem; }
+}
+@media (max-width: 40rem) { .meta time, .meta span { display: block; } }
+.tick { display: flex; gap: .75rem; align-items: center; grid-column: 1 / -1; padding: .5rem 0; }
+.tick input { flex: none; width: 1.35rem; height: 1.35rem; margin: 0; accent-color: var(--signal); }
+#week .key [hidden] { display: none; }
+</style>
+</head>
+<body>
+<header>
+<nav><a href="../../">Abhinav Kohar</a></nav>
+<h1>One question for 200 wells</h1>
+<p class="dek">At half an hour each, one engineer can’t review them all in a week, so have AI agents send back a short list.</p>
+<p class="meta"><time datetime="2026-12-24">December 24, 2026</time> <span>AI agents</span> The main ideas from <a href="https://patents.google.com/patent/US20260078660A1/en">a patent application</a> that names me and four colleagues as inventors. Views here are my own, not my employer’s.</p>
+</header>
+
+<main>
+<section>
+<h2>The week</h2>
+<div class="text">
+<h3 class="claim">Count the wells you skip</h3>
+<p>Take a production engineer, the person who works out why an oil or gas well makes less than it should. Give them 200 wells and half an hour to review each one. That is 100 hours of work, and the week has 40.</p>
+<figure class="chart" id="week">
+<p class="now" aria-live="polite"></p>
+<div class="set">
+<div class="dial"><label for="wells">Wells one engineer looks after</label><output for="wells"></output><input type="range" id="wells" min="50" max="300" step="50" value="200"></div>
+<div class="dial"><label for="minutes">Minutes to review one well</label><output for="minutes"></output><input type="range" id="minutes" min="10" max="60" step="5" value="30"></div>
+<div class="tick"><input type="checkbox" id="ask"><label for="ask">Ask an AI agent where to start</label></div>
+</div>
+<p class="key"><span><i class="dot" style="background:#2446e0"></i>You review it</span><span><i class="dot" style="background:#cdd6d3"></i>The agent checked it</span><span><i class="dot" style="background:#fff;box-shadow:inset 0 0 0 1.5px #2446e0"></i>Listed, still waiting</span><span><i class="dot" style="background:#fff;box-shadow:inset 0 0 0 1.5px #8a9793"></i>No look</span></p>
+<div class="plot"><svg role="img" aria-label="A five-day week above one dot for each well. At 30 minutes a review, the week runs out after 80 of 200 wells and 120 get no look."></svg></div>
+<figcaption>All three numbers are my examples, including the one well in five that the agent lists. Assumes a 40-hour week with no meetings and an agent that misses nothing.</figcaption>
+</figure>
+<p>Tick the box. The agent checks all 200 wells and lists 40, and you finish those by noon on Wednesday. Now push both sliders to the right. The list alone fills your week and 20 wells still wait.</p>
+</div>
+</section>
+
+<section>
+<h2>The question</h2>
+<div class="text">
+<h3 class="claim">Ask the whole field at once</h3>
+<p>The patent application describes AI agents for oil and gas production that turn one typed question into a list like that. In one example, somebody asks which pumps are at risk of cavitation and what to do right now. Cavitation means that vapor bubbles form and collapse inside a pump and damage it.</p>
+<p>The question has two halves. An agent built on a large language model reads it, along with what is on the person’s screen, and picks a tool for each half. One goes through the records and returns the pumps at risk, with the dates each one ran and how severe its risk is. The other searches documents such as operating manuals and returns the fixes: slow the pump down, or raise the pressure of the liquid coming in.</p>
+<p>The agent can ask for more information first, and its answer names the sources. Sort the list by severity, and the 20 wells that wait are the mildest.</p>
+<p>Two more tools take what-if questions. One runs a physics model of the wells and pipes, so you can ask what happens to total production if you slow one pump. The other runs machine learning models and physics calculations, for questions such as how a well’s carbon dioxide emissions change if it switches from electricity to natural gas.</p>
+</div>
+</section>
+
+<section>
+<h2>The decision</h2>
+<div class="text">
+<h3 class="claim">Choose who slows the pump</h3>
+<p>The application describes more than one ending. The agent can recommend the fix, or it can make the fix happen at the well site. Decide which one you allow before anybody types a question. I would start with the recommendation, so an engineer opens the sources and slows the pump.</p>
+<p>This month, pick one question your team answers by hand each week. Name the table that holds the list and the manual that holds the fix. If you can’t find one of them, start there. Then time five reviews and put your own numbers in the chart, which works for machines or customer accounts as well as wells.</p>
+</div>
+</section>
+
+<section>
+<h2>The application</h2>
+<div class="text">
+<p>The US patent office published <a href="https://patents.google.com/patent/US20260078660A1/en">application 2026/0078660</a> on March 19, 2026. SLB filed it, and it names five inventors. It is still pending, so there is no granted patent. It measures no time saved and reports no field trial, so treat my chart as arithmetic.</p>
+<p>I work at SLB, which sells AI software to energy companies.</p>
+</div>
+</section>
+
+<section>
+<h2>Keep reading</h2>
+<ul class="more">
+<li><a href="../hierarchical-ai-agents/">Give your AI agents a chain of command</a>, on who picks and who checks</li>
+<li><a href="../time-series-foundation-model/">A language model for machines</a>, on AI that reads sensors like text</li>
+<li><a href="../automated-wellbore-analysis/">Decide how wrong your AI can be</a>, from a patent application on reading oil wells</li>
+</ul>
+</section>
+</main>
+
+<script>
+(() => {
+  // Share: a button at the top and links at the end. Phones open their own share sheet. Plain links, so nothing here tracks readers.
+  const url = document.querySelector('link[rel=canonical]').href, title = document.querySelector('h1').textContent, u = encodeURIComponent(url), t = encodeURIComponent(title), main = document.querySelector('main');
+  const make = (name, attrs, ...kids) => { const e = document.createElement(name); for (const k in attrs) e.setAttribute(k, attrs[k]); e.append(...kids); return e; };
+  const places = { LinkedIn: 'https://www.linkedin.com/sharing/share-offsite/?url=' + u, X: 'https://x.com/intent/post?text=' + t + '&url=' + u, Facebook: 'https://www.facebook.com/sharer/sharer.php?u=' + u, WhatsApp: 'https://wa.me/?text=' + t + '%20' + u, Reddit: 'https://www.reddit.com/submit?title=' + t + '&url=' + u };
+  const links = () => {
+    const copy = make('button', { type: 'button', 'aria-live': 'polite' }, 'Copy link');
+    copy.addEventListener('click', async () => { try { await navigator.clipboard.writeText(url); copy.textContent = 'Link copied'; } catch { prompt('Copy this link', url); } setTimeout(() => { copy.textContent = 'Copy link'; }, 2500); });
+    return [...Object.keys(places).map(p => make('a', { href: places[p], target: '_blank', rel: 'noopener', 'aria-label': 'Share on ' + p }, p)), make('a', { href: 'mailto:?subject=' + t + '&body=' + u, 'aria-label': 'Share by email' }, 'Email'), copy];
+  };
+  const row = make('div', { class: 'share' }, ...links()), button = make('button', { type: 'button' }, 'Share');
+  main.insertBefore(make('section', {}, make('h2', {}, 'Share'), row), main.lastElementChild);
+  if (navigator.share && matchMedia('(pointer: coarse)').matches) button.addEventListener('click', () => { navigator.share({ title, url }).catch(() => {}); });
+  else if ('popover' in button) { const menu = make('div', { class: 'menu', popover: 'auto' }, ...links()); document.body.append(menu); button.popoverTargetElement = menu; }
+  else button.addEventListener('click', () => row.scrollIntoView({ block: 'center' }));
+  document.querySelector('nav').append(button);
+})();
+</script>
+
+<script>
+(() => {
+  document.documentElement.classList.add('js');
+  const NS = 'http://www.w3.org/2000/svg', INK = '#1c2b2a', MUTED = '#586765', RULE = '#dfe5e2', PALE = '#eef2f0', QUIET = '#8a9793', BLUE = '#2446e0', TINT = '#dfe4fb';
+  const add = (parent, name, attrs, text) => { const e = document.createElementNS(NS, name); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; parent.append(e); return e; };
+  const path = pts => 'M' + pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L');
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const comma = n => n.toLocaleString('en-US');
+  const short = n => n < 10 ? Math.round(n * 10) / 10 : Math.round(n);
+
+  // Each chart redraws from its own controls, at the real pixel width, so labels stay readable on a phone.
+  const setup = (id, draw) => {
+    const fig = document.getElementById(id), svg = fig.querySelector('svg'), box = svg.parentNode, tip = fig.querySelector('.tip'), inputs = [...fig.querySelectorAll('input')], now = fig.querySelector('.now');
+    const go = () => {
+      const v = {}, w = Math.floor(box.clientWidth); if (!w) return;
+      for (const i of inputs) {
+        if (i.type === 'checkbox') { v[i.id] = i.checked; continue; }
+        v[i.id] = i.dataset.steps ? +i.dataset.steps.split(' ')[i.value] : +i.value;
+        const text = i.dataset.words ? i.dataset.words.split('|')[i.value] : (i.dataset.pre || '') + comma(v[i.id]) + (i.dataset.unit || ''); i.setAttribute('aria-valuetext', text); fig.querySelector('output[for=' + i.id + ']').textContent = text;
+        i.style.setProperty('--at', 100 * (i.value - i.min) / (i.max - i.min) + '%');
+      }
+      if (tip) tip.hidden = true;
+      const say = draw(svg, w, v); if (now.textContent !== say) now.textContent = say;
+    };
+    fig.addEventListener('input', go); new ResizeObserver(go).observe(box);
+    return { svg, box, tip, inputs, go };
+  };
+  const frame = (svg, w, h) => { svg.setAttribute('width', w); svg.setAttribute('height', h); svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h); svg.replaceChildren(); };
+  const show = (c, x, y, lines) => {
+    c.tip.replaceChildren(...lines.map((s, i) => { const e = document.createElement(i ? 'span' : 'b'); e.textContent = s; return e; })); c.tip.hidden = false;
+    c.tip.style.left = clamp(x - c.tip.offsetWidth / 2, 0, c.box.clientWidth - c.tip.offsetWidth) + 'px'; c.tip.style.top = y - c.tip.offsetHeight - 14 + 'px';
+  };
+  const spot = (c, e) => { const r = c.svg.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+
+  // The week: 40 hours of reviews, and one dot for each well. Ask the agent and one well in each group of five goes on its list. SPOT says which one, so it stays put as the field grows.
+  const HOURS = 40, DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'], SPOT = '041231341041041241241200031231430420123430022443012124330001', listed = i => i % 5 === +SPOT[Math.floor(i / 5)];
+  const by = hours => ['on Monday', 'by Tuesday', 'by Wednesday', 'by Thursday', 'by Friday'][clamp(Math.ceil(hours / 8) - 1, 0, 4)], names = document.querySelectorAll('#week .key span');
+  setup('week', (svg, w, v) => {
+    const n = v.wells, need = v.ask ? n / 5 : n, done = Math.min(need, Math.floor(60 * HOURS / v.minutes)), left = need - done, spent = done * v.minutes / 60;
+    const cols = w < 560 ? 20 : 25, gap = w / cols, T = 102, cell = (w - 16) / 5;
+    frame(svg, w, T + gap * Math.ceil(n / cols));
+    DAYS.forEach((d, i) => {
+      const x = i * (cell + 4), full = clamp(spent / 8 - i, 0, 1) * cell;
+      add(svg, 'text', { x, y: 14 }, d);
+      add(svg, 'rect', { x, y: 25, width: cell, height: 26, rx: 4, fill: PALE });
+      if (full > 1) add(svg, 'rect', { x, y: 25, width: full, height: 26, rx: Math.min(4, full / 2), fill: BLUE });
+    });
+    add(svg, 'text', { x: 0, y: 88 }, 'Your ' + n + ' wells, one dot each');
+    let seen = 0;
+    for (let i = 0; i < n; i++) {
+      const wants = !v.ask || listed(i), mine = wants && seen++ < done, checked = v.ask && !wants;
+      add(svg, 'circle', { cx: gap * (i % cols + .5), cy: T + gap * (Math.floor(i / cols) + .5), r: gap * .35, fill: mine ? BLUE : checked ? '#cdd6d3' : '#fff', stroke: checked ? '#cdd6d3' : mine || v.ask ? BLUE : QUIET, 'stroke-width': 1.5 });
+    }
+    names[1].hidden = !v.ask; names[2].hidden = !v.ask || !left; names[3].hidden = v.ask || !left;
+    if (v.ask) return left ? 'The agent lists ' + need + ' wells. You get to ' + done + ' this week and ' + left + ' wait.' : 'The agent checks all ' + n + ' and lists ' + need + '. You review those ' + by(spent) + '.';
+    return left ? 'You get to ' + done + ' of your ' + n + ' wells this week. The other ' + left + ' get no look.' : 'You get to all ' + n + ' wells ' + by(spent) + '.';
+  });
+})();
+</script>
+</body>
+</html>
