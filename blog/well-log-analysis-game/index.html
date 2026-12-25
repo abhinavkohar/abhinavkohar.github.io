@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Well Log Analysis for Beginners: Learn It With a Game</title>
+<meta name="author" content="Abhinav Kohar">
+<meta name="description" content="Learn well log analysis with four interactive charts and a free browser game: gamma ray, resistivity, density and neutron logs, and a network to beat.">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://abhinavkohar.github.io/blog/well-log-analysis-game/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Abhinav Kohar">
+<meta property="og:url" content="https://abhinavkohar.github.io/blog/well-log-analysis-game/">
+<meta property="og:title" content="Read a well log before your model does">
+<meta property="og:description" content="Four curves show you where the oil is. Learn to read them in a free browser game, then try to beat a small neural network.">
+<meta property="og:image" content="https://abhinavkohar.github.io/blog/well-log-analysis-game/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Read a well log before your model does, beside the curves of a well log">
+<meta property="article:published_time" content="2026-12-24T20:16:22-06:00">
+<meta property="article:author" content="https://abhinavkohar.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%232446e0' d='M0 0h32v32H0z'/%3E%3Ccircle cx='16' cy='16' r='7.5' fill='%2316289a' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/mona-sans@5.3.1/files/mona-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"Read a well log before your model does","description":"Learn well log analysis with four interactive charts and a free browser game: gamma ray, resistivity, density and neutron logs, and a network to beat.","image":"https://abhinavkohar.github.io/blog/well-log-analysis-game/share.jpg","datePublished":"2026-12-24T20:16:22-06:00","dateModified":"2026-12-24T20:16:22-06:00","inLanguage":"en","mainEntityOfPage":"https://abhinavkohar.github.io/blog/well-log-analysis-game/","author":{"@type":"Person","@id":"https://abhinavkohar.github.io/#abhinav-kohar","name":"Abhinav Kohar","url":"https://abhinavkohar.github.io/","jobTitle":"Head of AI Platform","worksFor":{"@type":"Organization","name":"SLB"}},"keywords":["well log analysis","well log interpretation","petrophysics","gamma ray log","resistivity log","density neutron log","machine learning","AI in energy"]}
+</script>
+<style>
+@font-face { font-family: "Mona Sans"; font-weight: 200 900; font-stretch: 75% 125%; font-display: swap; src: url(https://cdn.jsdelivr.net/npm/@fontsource-variable/mona-sans@5.3.1/files/mona-sans-latin-wdth-normal.woff2) format("woff2"); }
+:root { --ink: #1c2b2a; --muted: #586765; --rule: #dfe5e2; --signal: #2446e0; --deep: #16289a; --quiet: #8a9793; --edge: clamp(1.25rem, 5vw, 5rem); }
+* { box-sizing: border-box; }
+html { color-scheme: light; }
+body { margin: 0; background: #fff; color: var(--ink); font: 400 1.125rem/1.6 "Mona Sans", system-ui, sans-serif; }
+a { color: inherit; text-decoration: underline; text-decoration-color: #a9b6b2; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+a:hover { color: var(--signal); text-decoration-color: currentColor; }
+b { font-weight: 600; }
+:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+
+header { padding: 1.75rem var(--edge) 0; }
+nav a { font-size: 1.0625rem; text-decoration: none; }
+h1 { max-width: 15ch; margin: clamp(3.5rem, 12vh, 7rem) 0 1.75rem; font-size: clamp(2.75rem, 6.6vw, 6.25rem); font-weight: 600; font-stretch: 112%; line-height: .95; letter-spacing: -.045em; text-wrap: balance; }
+.dek { max-width: 34ch; margin: 0; font-size: clamp(1.25rem, 1.75vw, 1.6rem); line-height: 1.32; letter-spacing: -.01em; text-wrap: balance; }
+.meta { margin: 1rem 0 0; font-size: .9375rem; color: var(--muted); }
+.meta time, .meta span { margin-right: 1.25rem; }
+
+section { display: grid; grid-template-columns: minmax(9rem, 1fr) minmax(0, 3fr); gap: 1rem 2rem; max-width: 84rem; padding: 5.5rem var(--edge) 0; }
+h2 { position: sticky; top: 2rem; align-self: start; margin: 0; font-size: 1.375rem; font-weight: 600; line-height: 1.2; letter-spacing: -.015em; }
+.text { max-width: 52rem; }
+.text > p { max-width: 40rem; margin: 0 0 1.1rem; }
+.text > .claim { margin: 0 0 1.25rem; font-size: clamp(1.625rem, 2.6vw, 2.375rem); font-weight: 500; line-height: 1.15; letter-spacing: -.025em; text-wrap: balance; }
+
+.chart { display: none; margin: 2.25rem 0; padding: 1.5rem 0 1.25rem; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); }
+.js .chart { display: block; }
+.now { min-height: 1.25em; margin: 0 0 1.25rem; font-size: clamp(1.25rem, 1.9vw, 1.5rem); font-weight: 500; line-height: 1.25; letter-spacing: -.015em; text-wrap: balance; }
+.set { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: .5rem 3rem; font-size: 1rem; line-height: 1.35; }
+.dial { display: grid; grid-template-columns: 1fr auto; gap: 0 1rem; align-content: end; }
+.dial output { font-weight: 600; }
+.dial input { grid-column: 1 / -1; }
+input[type=range] { --at: 50%; appearance: none; width: 100%; height: 2.75rem; margin: 0; background: none; cursor: pointer; }
+input[type=range]:focus-visible { outline-offset: -5px; }
+input[type=range]::-webkit-slider-runnable-track { height: 2px; background: linear-gradient(var(--signal), var(--signal)) 0 0 / var(--at) 100% no-repeat #b9c5c1; }
+input[type=range]::-webkit-slider-thumb { appearance: none; width: 24px; height: 24px; margin-top: -11px; border: 5px solid #fff; border-radius: 50%; background: var(--deep); box-shadow: 0 0 0 2px var(--signal); }
+input[type=range]::-moz-range-track { height: 2px; background: #b9c5c1; }
+input[type=range]::-moz-range-progress { height: 2px; background: var(--signal); }
+input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border: 5px solid #fff; border-radius: 50%; background: var(--deep); box-shadow: 0 0 0 2px var(--signal); }
+
+.key { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin: 1rem 0 0; font-size: .9375rem; line-height: 1.4; }
+.key span { display: inline-flex; gap: .5rem; align-items: center; }
+.key i { flex: none; width: 1rem; height: 1rem; border-radius: 3px; }
+.key .line { height: 3px; border-radius: 2px; }
+.key .dot { border-radius: 50%; }
+.plot { position: relative; margin-top: 1.25rem; }
+svg { display: block; overflow: visible; font: 500 15px "Mona Sans", system-ui, sans-serif; }
+svg text { fill: var(--muted); }
+svg .strong { fill: var(--ink); font-size: 17px; font-weight: 600; }
+svg .clear { paint-order: stroke; stroke: #fff; stroke-width: 6px; stroke-linejoin: round; }
+.tip { position: absolute; z-index: 1; display: grid; padding: .5rem .75rem; background: #fff; border: 1px solid var(--ink); font-size: .9375rem; line-height: 1.4; white-space: nowrap; pointer-events: none; }
+.tip[hidden] { display: none; }
+.tip b { font-weight: 600; }
+.tip span { color: var(--muted); }
+figcaption { margin-top: 1rem; font-size: .9375rem; line-height: 1.45; color: var(--muted); }
+nav { display: flex; justify-content: space-between; align-items: baseline; max-width: calc(84rem - 2 * var(--edge)); }
+button { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; text-decoration: underline; text-decoration-color: #a9b6b2; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+button:hover { color: var(--signal); text-decoration-color: currentColor; }
+nav button { padding: .5rem 0; margin: -.5rem 0; font-size: 1.0625rem; }
+.share { display: flex; flex-wrap: wrap; gap: 0 1.75rem; max-width: 40rem; margin: -.5rem 0 0; }
+.share > * { padding: .5rem 0; }
+.menu { position: absolute; inset: 4.25rem max(var(--edge), 100% - 84rem + var(--edge)) auto auto; margin: 0; padding: .5rem 1.25rem; border: 1px solid var(--ink); background: #fff; color: inherit; }
+.menu > * { display: block; padding: .5rem 0; }
+.more { max-width: 40rem; margin: 0; padding: 0; list-style: none; }
+.more li { padding: .7rem 0; border-top: 1px solid var(--rule); }
+.more li:first-child { padding-top: 0; border-top: 0; }
+main { padding-bottom: 7rem; }
+
+@media (max-width: 56rem) {
+  section { grid-template-columns: minmax(0, 1fr); padding-top: 4rem; }
+  .now { min-height: 2.5em; }
+  h2 { position: static; color: var(--muted); font-size: 1.125rem; }
+}
+@media (max-width: 40rem) { .meta time, .meta span { display: block; } }
+.tick { display: flex; gap: .75rem; align-items: center; grid-column: 1 / -1; padding: .5rem 0; }
+.tick input { flex: none; width: 1.35rem; height: 1.35rem; margin: 0; accent-color: var(--signal); }
+</style>
+</head>
+<body>
+<header>
+<nav><a href="../../">Abhinav Kohar</a></nav>
+<h1>Read a well log before your model does</h1>
+<p class="dek">Four curves show you where the oil is. I made a game that teaches you to read them, with a small neural network to beat.</p>
+<p class="meta"><time datetime="2026-12-24">December 24, 2026</time> <span>AI in energy</span> <a href="https://abhinavkohar.github.io/well-log-game/">Play the game</a>, free in your browser. Views here are my own, not my employer’s.</p>
+</header>
+
+<main>
+<section>
+<h2>The first log</h2>
+<div class="text">
+<p>On September 5, 1927, three men lowered a probe into an oil well in Alsace. They stopped it at each meter and wrote down how much the rock resisted an electric current. Back in Paris, Henri Doll <a href="https://www.kgs.ku.edu/Publications/Bulletins/LA/01_logging.html">joined the dots by hand</a>, and that was the first well log. The three worked for the company that became SLB. I work there now, and it still sells well logging.</p>
+<p>If you train AI on the underground, logs like that one are what your model reads. Learn to read one yourself first. I made a game for it, called <a href="https://abhinavkohar.github.io/well-log-game/">Pay zone</a>: four short lessons, and then you pick where to open a well.</p>
+<p>This page is the short version. Here you change the rock and watch the curves. In the game you get the curves and have to name the rock.</p>
+</div>
+</section>
+
+<section>
+<h2>The gamma ray</h2>
+<div class="text">
+<h3 class="claim">Find the sand first</h3>
+<p>Shale gives off gamma rays, because its clay holds potassium and thorium. Clean sand gives off few, and sand is where oil has room to sit, so you start with the low readings. The scale goes back to <a href="https://www.kgs.ku.edu/PRS/ReadRocks/GRLog.html">a pit of radioactive cement at the University of Houston</a>, set so that a common shale reads about 100.</p>
+<figure class="chart" id="gamma">
+<p class="now" aria-live="polite"></p>
+<div class="set">
+<div class="dial"><label for="cut">Call it sand below</label><output for="cut"></output><input type="range" id="cut" min="20" max="130" step="5" value="75" data-unit=" API"></div>
+</div>
+<p class="key"><span><i style="background:#fff;box-shadow:inset 0 0 0 1.5px #8a9793"></i>Sand</span><span><i style="background:#cdd6d3"></i>Shale</span><span><i style="background:#2446e0"></i>Wrong call</span></p>
+<div class="plot"><svg role="img" aria-label="A gamma ray log over 120 feet, beside your call and the real rock. Three sands read low. A fourth, the hot sand, reads as high as shale, so a cutoff misses it."></svg></div>
+<figcaption>A made-up well. You can drag the line on the log too.</figcaption>
+</figure>
+<p>Move the line and one bed stays wrong until you give away the shale around it. It is sand with radioactive minerals such as feldspar in it, and <a href="https://wiki.aapg.org/Quick-look_lithology_from_logs">those can lift a sand to the reading of the shale beside it</a>. No cutoff on this one curve will find it for you. You need the other three.</p>
+</div>
+</section>
+
+<section>
+<h2>The current</h2>
+<div class="text">
+<h3 class="claim">Measure against the wet sand</h3>
+<p>Salt water carries electric current and oil blocks it. G. E. Archie of Shell <a href="https://doi.org/10.2118/942054-G">worked out the rule in 1942</a>. Swap three quarters of the water in a sand for oil, and its resistivity goes up 16 times.</p>
+<figure class="chart" id="current">
+<p class="now" aria-live="polite"></p>
+<div class="set">
+<div class="dial"><label for="left">Water left in the upper sand</label><output for="left"></output><input type="range" id="left" min="10" max="100" step="5" value="25" data-unit="%"></div>
+<div class="dial"><label for="salt">Salt in the water</label><output for="salt"></output><input type="range" id="salt" min="0" max="4" value="2" data-steps="0.5 0.2 0.1 0.05 0.025" data-words="A sixth of the sea|Half the sea|Like the sea|Twice the sea|Five times the sea"></div>
+</div>
+<p class="key"><span><i style="background:#2446e0"></i>Oil in the pores</span><span><i style="background:#cdd6d3"></i>Water in the pores</span></p>
+<div class="plot"><svg role="img" aria-label="Resistivity through two sands. The upper one, with a quarter of its water left, reads 16 times as high as the lower one, which is full of water."></svg></div>
+<figcaption>Two clean sands with 25% porosity, at 150°F. Leaves out clay, which carries current too.</figcaption>
+</figure>
+<p>Now add salt. Both sands drop together and the gap between them holds. A reading of 5 can be water in one well and oil in the next, so find the wet sand in your own well and measure from there.</p>
+</div>
+</section>
+
+<section>
+<h2>The room</h2>
+<div class="text">
+<h3 class="claim">Check that the rock has pores</h3>
+<p>Solid rock blocks current too, because it holds no water. Two more tools measure the room inside. One bounces gamma rays off the rock to work out how dense it is. The other fires neutrons, which slow down when they hit hydrogen.</p>
+<p>On a scale set for sandstone, the two lines meet when the pores hold liquid. Gas <a href="https://www.slb.com/resource-library/oilfield-review/defining-series/defining-log-interpretation">has less hydrogen than oil or water</a>, so the lines cross.</p>
+<figure class="chart" id="room">
+<p class="now" aria-live="polite"></p>
+<div class="set">
+<div class="dial"><label for="pores">Room in the sand, or porosity</label><output for="pores"></output><input type="range" id="pores" min="3" max="35" value="25" data-unit="%"></div>
+<div class="dial"><label for="fluid">What fills it</label><output for="fluid"></output><input type="range" id="fluid" min="0" max="2" value="2" data-words="Water|Oil|Gas"></div>
+</div>
+<p class="key"><span><i class="line" style="background:#1c2b2a"></i>Density</span><span><i class="line" style="background:linear-gradient(90deg,#1c2b2a 40%,#fff 0 60%,#1c2b2a 0)"></i>Neutron</span><span><i style="background:#dfe4fb"></i>Gas makes them cross</span></p>
+<div class="plot"><svg role="img" aria-label="Density and neutron lines through a sand between two shales. They run together when water or oil fills the sand, and cross when gas does."></svg></div>
+<figcaption>A clean sand between two shales. Clay holds water, so shale fools the neutron tool and the lines sit far apart.</figcaption>
+</figure>
+<p>Slide the room down to 3%. Both lines go to the right, and you have the rock that fools anyone who stops at resistivity.</p>
+</div>
+</section>
+
+<section>
+<h2>The rival</h2>
+<div class="text">
+<h3 class="claim">Beat the network</h3>
+<p>In the game you play against a neural network with 171 weights. It trains in your browser on the wells before yours, and it reads one foot at a time. It finds all the pay in the first two wells. Then the rock changes.</p>
+<figure class="chart" id="rival">
+<p class="now" aria-live="polite"></p>
+<div class="set">
+<div class="dial"><label for="played">Wells played</label><output for="played"></output><input type="range" id="played" min="1" max="20" value="8"></div>
+<div class="tick"><input type="checkbox" id="notes"><label for="notes">Show a script that follows the game’s field notes</label></div>
+</div>
+<p class="key"><span><i style="background:#2446e0"></i>The network’s points</span><span><i style="background:#fff;box-shadow:inset 0 0 0 1.5px #8a9793"></i>Points on offer</span></p>
+<div class="plot"><svg role="img" aria-label="The network’s score in wells 1 to 20. It takes all 30 points in wells 1 and 2, stumbles in wells 3 to 6 and again in well 8, and then misses less."></svg><div class="tip" hidden></div></div>
+<figcaption>A foot of oil or gas scores 1 and a foot of water costs 1. The script has a head start, because its rules come from knowing how the wells are made.</figcaption>
+</figure>
+<p>Well 5 beats it because the water is three times as salty as the sea. Each sand reads low, so the network plugs a well with 13 feet of oil sand in it. You can catch that one by measuring against the wet sand. Redraw the first six wells 200 times with other random numbers, and the network loses that oil all 200 times.</p>
+<p>Stronger models trip on odd rock too. In 2020, 148 teams entered models that name rock from logs offshore Norway. <a href="https://sodir.no/globalassets/2-force/2020/seminars/contest-machine-learning/blog-post-litho-facies-competition-geological-summary.pdf">The best got 80% right</a> on ten wells it had not seen, and the organizers wrote that all of the models struggled with coal, among other rocks. You will meet coal in well 3.</p>
+</div>
+</section>
+
+<section>
+<h2>Your turn</h2>
+<div class="text">
+<h3 class="claim">Call a well</h3>
+<p><a href="https://abhinavkohar.github.io/well-log-game/">Play Pay zone</a> from the gamma ray, or skip to the wells if you can read a log. Well 7 is the same for everybody, so send it to a colleague and compare scores. The <a href="https://github.com/abhinavkohar/well-log-game">code is on GitHub</a>.</p>
+<p>The wells are invented, and they leave out damaged hole, limestone and a lot more. The Kansas Geological Survey built <a href="https://www.kgs.ku.edu/PRS/ReadRocks/portal.html">a game like this in 2003</a> as a Java applet, which today’s browsers won’t run. Its tutorial is still online, and it goes deeper than this page.</p>
+</div>
+</section>
+
+<section>
+<h2>Keep reading</h2>
+<ul class="more">
+<li><a href="../hierarchical-ai-agents/">Give your AI agents a chain of command</a>, on who picks and who checks</li>
+<li><a href="../ai-panel-of-experts/">Let each question pick its own panel</a>, on picking AI models by subject</li>
+<li><a href="../ai-agents-production-engineering/">One question for 200 wells</a>, on AI agents for oil and gas production</li>
+</ul>
+</section>
+</main>
+
+<script>
+(() => {
+  // Share: a button at the top and links at the end. Phones open their own share sheet. Plain links, so nothing here tracks readers.
+  const url = document.querySelector('link[rel=canonical]').href, title = document.querySelector('h1').textContent, u = encodeURIComponent(url), t = encodeURIComponent(title), main = document.querySelector('main');
+  const make = (name, attrs, ...kids) => { const e = document.createElement(name); for (const k in attrs) e.setAttribute(k, attrs[k]); e.append(...kids); return e; };
+  const places = { LinkedIn: 'https://www.linkedin.com/sharing/share-offsite/?url=' + u, X: 'https://x.com/intent/post?text=' + t + '&url=' + u, Facebook: 'https://www.facebook.com/sharer/sharer.php?u=' + u, WhatsApp: 'https://wa.me/?text=' + t + '%20' + u, Reddit: 'https://www.reddit.com/submit?title=' + t + '&url=' + u };
+  const links = () => {
+    const copy = make('button', { type: 'button', 'aria-live': 'polite' }, 'Copy link');
+    copy.addEventListener('click', async () => { try { await navigator.clipboard.writeText(url); copy.textContent = 'Link copied'; } catch { prompt('Copy this link', url); } setTimeout(() => { copy.textContent = 'Copy link'; }, 2500); });
+    return [...Object.keys(places).map(p => make('a', { href: places[p], target: '_blank', rel: 'noopener', 'aria-label': 'Share on ' + p }, p)), make('a', { href: 'mailto:?subject=' + t + '&body=' + u, 'aria-label': 'Share by email' }, 'Email'), copy];
+  };
+  const row = make('div', { class: 'share' }, ...links()), button = make('button', { type: 'button' }, 'Share');
+  main.insertBefore(make('section', {}, make('h2', {}, 'Share'), row), main.lastElementChild);
+  if (navigator.share && matchMedia('(pointer: coarse)').matches) button.addEventListener('click', () => { navigator.share({ title, url }).catch(() => {}); });
+  else if ('popover' in button) { const menu = make('div', { class: 'menu', popover: 'auto' }, ...links()); document.body.append(menu); button.popoverTargetElement = menu; }
+  else button.addEventListener('click', () => row.scrollIntoView({ block: 'center' }));
+  document.querySelector('nav').append(button);
+})();
+</script>
+
+<script>
+(() => {
+  document.documentElement.classList.add('js');
+  const NS = 'http://www.w3.org/2000/svg', INK = '#1c2b2a', MUTED = '#586765', RULE = '#dfe5e2', PALE = '#eef2f0', QUIET = '#8a9793', BLUE = '#2446e0', TINT = '#dfe4fb';
+  const add = (parent, name, attrs, text) => { const e = document.createElementNS(NS, name); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; parent.append(e); return e; };
+  const path = pts => 'M' + pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L');
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const comma = n => n.toLocaleString('en-US');
+  const short = n => n < 10 ? Math.round(n * 10) / 10 : Math.round(n);
+
+  // Each chart redraws from its own controls, at the real pixel width, so labels stay readable on a phone.
+  const setup = (id, draw) => {
+    const fig = document.getElementById(id), svg = fig.querySelector('svg'), box = svg.parentNode, tip = fig.querySelector('.tip'), inputs = [...fig.querySelectorAll('input')], now = fig.querySelector('.now');
+    const go = () => {
+      const v = {}, w = Math.floor(box.clientWidth); if (!w) return;
+      for (const i of inputs) {
+        if (i.type === 'checkbox') { v[i.id] = i.checked; continue; }
+        v[i.id] = i.dataset.steps ? +i.dataset.steps.split(' ')[i.value] : +i.value;
+        const text = i.dataset.words ? i.dataset.words.split('|')[i.value] : (i.dataset.pre || '') + comma(v[i.id]) + (i.dataset.unit || ''); i.setAttribute('aria-valuetext', text); fig.querySelector('output[for=' + i.id + ']').textContent = text;
+        i.style.setProperty('--at', 100 * (i.value - i.min) / (i.max - i.min) + '%');
+      }
+      if (tip) tip.hidden = true;
+      const say = draw(svg, w, v); if (now.textContent !== say) now.textContent = say;
+    };
+    fig.addEventListener('input', go); new ResizeObserver(go).observe(box);
+    return { svg, box, tip, inputs, go };
+  };
+  const frame = (svg, w, h) => { svg.setAttribute('width', w); svg.setAttribute('height', h); svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h); svg.replaceChildren(); };
+  const show = (c, x, y, lines) => {
+    c.tip.replaceChildren(...lines.map((s, i) => { const e = document.createElement(i ? 'span' : 'b'); e.textContent = s; return e; })); c.tip.hidden = false;
+    c.tip.style.left = clamp(x - c.tip.offsetWidth / 2, 0, c.box.clientWidth - c.tip.offsetWidth) + 'px'; c.tip.style.top = y - c.tip.offsetHeight - 14 + 'px';
+  };
+  const spot = (c, e) => { const r = c.svg.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+
+  // Each chart draws a log from made-up beds, with the same equations as the game. A tool averages the rock around it, so edges come out rounded.
+  const ease = (d, soft) => 1 / (1 + Math.exp(-3 * d / soft));
+  const curve = (beds, soft) => { let top = 0; const edges = beds.map(b => { const at = top; top += b[0]; return at; }); return d => beds.reduce((v, b, k) => k ? v + (b[1] - beds[k - 1][1]) * ease(d - edges[k], soft) : b[1], 0); };
+  const steps = (n, by) => Array.from({ length: Math.round(n / by) + 1 }, (_, i) => i * by);
+  const dice = seed => () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const column = (svg, x, y, w, h, fill, text) => { add(svg, 'rect', { x, y, width: w, height: h, fill, stroke: INK, 'stroke-width': 1 }); if (text && h > 17) add(svg, 'text', { x: x + w / 2, y: y + h / 2 + 5, 'text-anchor': 'middle', style: 'fill:' + INK }, text); };
+
+  // The gamma ray: nine beds with a reading for each foot. The hot sand sits between two shales and reads like them.
+  const ROCK = [[14, 108, 'Shale'], [16, 30, 'Sand'], [12, 104, 'Shale'], [10, 34, 'Sand'], [16, 110, 'Shale'], [14, 100, 'Hot sand'], [12, 106, 'Shale'], [16, 28, 'Sand'], [10, 105, 'Shale']];
+  const G = dice(4), rough = Array.from({ length: 122 }, () => G() - .5), smooth = curve(ROCK, 2.2), reads = Array.from({ length: 120 }, (_, f) => smooth(f + .5) + 9 * (rough[f] + rough[f + 1] + rough[f + 2]) / 1.5);
+  const isSand = ROCK.flatMap(b => Array(b[0]).fill(b[2] !== 'Shale')), isHot = ROCK.flatMap(b => Array(b[0]).fill(b[2] === 'Hot sand'));
+  let span = null;
+  const gamma = setup('gamma', (svg, w, v) => {
+    const h = 420, T = 46, B = 6, L = 0, side = clamp(w * .17, 72, 130), gap = w < 520 ? 10 : 24, R = w - 2 * (side + gap), x = g => L + (R - L) * clamp(g, 0, 150) / 150, y = f => T + (h - T - B) * f / 120, cut = v.cut;
+    frame(svg, w, h);
+    add(svg, 'text', { x: L, y: 14, style: 'fill:' + INK }, 'Gamma ray'); add(svg, 'text', { x: R + gap, y: 14, style: 'fill:' + INK }, 'Your call'); add(svg, 'text', { x: R + 2 * gap + side, y: 14, style: 'fill:' + INK }, 'The rock');
+    for (const g of [0, 50, 100, 150]) { add(svg, 'line', { x1: x(g), x2: x(g), y1: T, y2: h - B, stroke: RULE }); add(svg, 'text', { x: x(g), y: T - 10, 'text-anchor': g ? g === 150 ? 'end' : 'middle' : 'start' }, g); }
+    const line = reads.map((g, f) => [x(g), y(f + .5)]);
+    add(svg, 'path', { d: path([[x(0), y(0)], [x(reads[0]), y(0)], ...line, [x(reads[119]), y(120)], [x(0), y(120)]]) + 'Z', fill: PALE });
+    add(svg, 'path', { d: path([[x(reads[0]), y(0)], ...line, [x(reads[119]), y(120)]]), fill: 'none', stroke: INK, 'stroke-width': 2, 'stroke-linejoin': 'round' });
+    add(svg, 'line', { x1: x(cut), x2: x(cut), y1: T, y2: h - B, stroke: BLUE, 'stroke-width': 2.5 }); add(svg, 'circle', { cx: x(cut), cy: y(60), r: 8, fill: BLUE, stroke: '#fff', 'stroke-width': 2 });
+    // Your call, merged into runs of feet that look alike
+    const call = reads.map((g, f) => (g < cut) === isSand[f] ? (g < cut ? '#fff' : '#cdd6d3') : BLUE), cx = R + gap;
+    for (let f = 0, from = 0; f < 120; f++) if (call[f + 1] !== call[f]) { add(svg, 'rect', { x: cx, y: y(from), width: side, height: y(f + 1) - y(from), fill: call[f] }); from = f + 1; }
+    add(svg, 'rect', { x: cx, y: T, width: side, height: h - T - B, fill: 'none', stroke: INK });
+    let top = 0; for (const b of ROCK) { column(svg, cx + side + gap, y(top), side - 1, y(top + b[0]) - y(top), b[2] === 'Shale' ? '#cdd6d3' : '#fff', b[2]); top += b[0]; }
+    span = { L, R };
+    const count = test => reads.filter((g, f) => test(f) && (g < cut) !== isSand[f]).length, wrong = count(() => true), hot = count(f => isHot[f]), shale = count(f => !isSand[f]), clean = wrong - hot - shale;
+    return 'At ' + cut + ' API you name ' + (120 - wrong) + ' of 120 feet right' + (clean > 12 ? ' and miss most of the sand.' : shale > 12 ? ' and call ' + shale + ' feet of shale sand.' : hot > 7 ? ' and miss the hot sand.' : '.');
+  });
+  const slide = e => { const c = gamma.inputs[0]; c.value = 5 * Math.round(150 * (spot(gamma, e)[0] - span.L) / (span.R - span.L) / 5); gamma.go(); };
+  gamma.svg.addEventListener('pointerdown', e => { if (spot(gamma, e)[0] > span.R) return; gamma.svg.setPointerCapture(e.pointerId); slide(e); });
+  gamma.svg.addEventListener('pointermove', e => { if (gamma.svg.hasPointerCapture(e.pointerId)) slide(e); });
+
+  // The current: Archie's equation with 25% porosity and both exponents at 2. The salt slider sets the resistivity of the water.
+  setup('current', (svg, w, v) => {
+    const h = 340, T = 46, B = 6, side = clamp(w * .2, 84, 160), gap = w < 520 ? 12 : 28, R = w - side - gap, x = r => R * clamp(Math.log10(r / .2) / 3, 0, 1), y = d => T + (h - T - B) * d / 80;
+    const wet = v.salt / .0625, oil = wet / (v.left / 100) ** 2, times = oil / wet, log = curve([[9, 3], [24, oil], [14, 3], [24, wet], [9, 3]].map(b => [b[0], Math.log10(b[1])]), 1.8), show2 = r => r < 10 ? r.toFixed(1) : Math.round(r);
+    frame(svg, w, h);
+    add(svg, 'text', { x: 0, y: 14, style: 'fill:' + INK }, 'Resistivity, ohm-m'); add(svg, 'text', { x: R + gap, y: 14, style: 'fill:' + INK }, 'In the pores');
+    for (const r of [.2, 1, 10, 100]) { add(svg, 'line', { x1: x(r), x2: x(r), y1: T, y2: h - B, stroke: RULE }); add(svg, 'text', { x: x(r), y: T - 10, 'text-anchor': r < 1 ? 'start' : 'middle' }, r); }
+    add(svg, 'line', { x1: R, x2: R, y1: T, y2: h - B, stroke: RULE });
+    add(svg, 'path', { d: path(steps(80, .5).map(d => [x(10 ** log(d)), y(d)])), fill: 'none', stroke: INK, 'stroke-width': 2, 'stroke-linejoin': 'round' });
+    if (times > 1.05) {
+      add(svg, 'line', { x1: x(wet), x2: x(wet), y1: y(21), y2: y(59), stroke: MUTED, 'stroke-width': 1.5, 'stroke-dasharray': '6 4' });
+      add(svg, 'line', { x1: x(wet), x2: x(oil), y1: y(21), y2: y(21), stroke: BLUE, 'stroke-width': 2.5 });
+      if (x(oil) - x(wet) > 60) add(svg, 'text', { x: (x(wet) + x(oil)) / 2, y: y(21) - 9, 'text-anchor': 'middle', class: 'strong clear' }, (times < 10 ? short(times) : Math.round(times)) + '×');
+    }
+    for (const [d, r, color] of [[21, oil, BLUE], [59, wet, INK]]) { const text = show2(r), right = x(r) + 60 < R; add(svg, 'circle', { cx: x(r), cy: y(d), r: 7, fill: color, stroke: '#fff', 'stroke-width': 2 }); add(svg, 'text', right ? { x: x(r) + 13, y: y(d) + 6, class: 'strong clear' } : { x: x(r) - 13, y: y(d) + 24, 'text-anchor': 'end', class: 'strong clear' }, text); }
+    const cx = R + gap, block = (from, share) => { const y0 = y(from), t = y(from + 24) - y0; add(svg, 'rect', { x: cx, y: y0, width: side, height: t, fill: '#cdd6d3' }); add(svg, 'rect', { x: cx + side * share, y: y0, width: side * (1 - share), height: t, fill: BLUE }); add(svg, 'rect', { x: cx + .5, y: y0, width: side - 1, height: t, fill: 'none', stroke: INK }); };
+    block(9, v.left / 100); block(47, 1);
+    return times < 1.05 ? 'Both sands read ' + show2(wet) + ' ohm-m. Both are full of water.' : 'The upper sand reads ' + show2(oil) + ' ohm-m, ' + (times < 10 ? short(times) : Math.round(times)) + ' times the wet one.';
+  });
+
+  // The room: density and neutron on a sandstone scale, so both read as porosity. Each fluid has a density and a share of the hydrogen in water.
+  setup('room', (svg, w, v) => {
+    const h = 300, T = 46, B = 6, p = v.pores / 100, name = ['water', 'oil', 'gas'][v.fluid], f = [[1.05, 1], [.9, .97], [.7, .55]][v.fluid], x = s => w * (.45 - s) / .6, y = d => T + (h - T - B) * d / 58;
+    const dense = (2.65 - (1 - p) * 2.65 - p * f[0]) / 1.65, neutron = p * f[1], a = curve([[14, .09], [30, dense], [14, .09]], 1.4), b = curve([[14, .36], [30, neutron], [14, .36]], 2), ds = steps(58, .5), gap = Math.round(100 * (dense - neutron));
+    frame(svg, w, h);
+    add(svg, 'text', { x: 0, y: 14, style: 'fill:' + INK }, 'Room the two tools report');
+    for (const s of [.45, .3, .15, 0]) { add(svg, 'line', { x1: x(s), x2: x(s), y1: T, y2: h - B, stroke: RULE }); add(svg, 'text', { x: x(s), y: T - 10, 'text-anchor': s === .45 ? 'start' : 'middle' }, Math.round(100 * s) + '%'); }
+    add(svg, 'line', { x1: w, x2: w, y1: T, y2: h - B, stroke: RULE });
+    const fill = (test, color) => { let run = []; for (const d of [...ds, null]) { if (d != null && test(a(d) - b(d))) { run.push(d); continue; } if (run.length > 1) add(svg, 'path', { d: path([...run.map(e => [x(a(e)), y(e)]), ...run.reverse().map(e => [x(b(e)), y(e)])]) + 'Z', fill: color }); run = []; } };
+    fill(s => s < 0, PALE); fill(s => s > .035, TINT);
+    add(svg, 'path', { d: path(ds.map(d => [x(a(d)), y(d)])), fill: 'none', stroke: INK, 'stroke-width': 2, 'stroke-linejoin': 'round' });
+    add(svg, 'path', { d: path(ds.map(d => [x(b(d)), y(d)])), fill: 'none', stroke: INK, 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-dasharray': '7 5' });
+    for (const [d, text] of [[7, 'Shale'], [29, 'Sand'], [51, 'Shale']]) add(svg, 'text', { x: w - 8, y: y(d) + 5, 'text-anchor': 'end', class: 'clear', style: 'fill:' + INK }, text);
+    return p < .08 ? 'Both lines sit at the right. This rock has no room for ' + (name === 'water' ? 'oil' : name) + ' to flow from.' : v.fluid === 2 ? 'Gas drives the lines ' + gap + ' points apart, and they cross.' : (name === 'oil' ? 'Oil' : 'Water') + ' fills the room, and the lines run together near ' + v.pores + '%.';
+  });
+
+  // The rival: scores from the game, wells 1 to 20. test.js in the game's repository prints them.
+  const NET = [30, 30, 10, 24, 0, -29, 30, 0, 23, 30, 22, 11, 10, 13, 14, 18, 24, 20, 30, 26], BEST = [30, 30, 30, 30, 13, 10, 30, 30, 30, 30, 22, 12, 10, 22, 14, 19, 24, 21, 30, 26];
+  const NEW = { 3: 'The first coal', 4: 'The first hot sand', 5: 'Far saltier water', 6: 'Little salt, and no oil', 8: 'Three shaly sands' }, total = (list, n) => list.slice(0, n).reduce((a, b) => a + b, 0);
+  const rival = setup('rival', (svg, w, v) => {
+    const h = 300, T = 10, L = 34, y = p => T + 118 * (32 - p) / 32, cw = (w - L) / 20, bw = Math.min(26, cw * .7);
+    frame(svg, w, h);
+    for (const p of [30, 0, -30]) { add(svg, 'line', { x1: L, x2: w, y1: y(p), y2: y(p), stroke: p ? RULE : INK }); add(svg, 'text', { x: L - 8, y: y(p) + 5, 'text-anchor': 'end' }, p < 0 ? '−30' : p); }
+    BEST.forEach((best, i) => {
+      const x = L + cw * (i + .5) - bw / 2, on = i < v.played, p = NET[i];
+      add(svg, 'rect', { x: x + .75, y: y(best), width: bw - 1.5, height: y(0) - y(best), fill: '#fff', stroke: on ? QUIET : RULE, 'stroke-width': 1.5 });
+      if (on && p) add(svg, 'rect', { x, y: Math.min(y(0), y(p)), width: bw, height: Math.abs(y(p) - y(0)), fill: BLUE });
+      if (on && v.notes) add(svg, 'circle', { cx: x + bw / 2, cy: y(best), r: 5, fill: INK, stroke: '#fff', 'stroke-width': 1.5 });
+      if (i === 0 || i % 5 === 4) add(svg, 'text', { x: x + bw / 2, y: h - 12, 'text-anchor': 'middle' }, i ? i + 1 : w < 520 ? '1' : 'Well 1');
+    });
+    const n = v.played; return 'After ' + (n === 1 ? 'one well' : n + ' wells') + ' the network has ' + total(NET, n) + ' of ' + total(BEST, n) + ' points.' + (v.notes ? ' The script has them all.' : '');
+  });
+  rival.svg.addEventListener('pointermove', e => {
+    const cw = (rival.box.clientWidth - 34) / 20, i = clamp(Math.floor((spot(rival, e)[0] - 34) / cw), 0, 19);
+    show(rival, 34 + cw * (i + .5), 10 + 118 * (32 - BEST[i]) / 32, ['Well ' + (i + 1), 'Network ' + String(NET[i]).replace('-', '−') + ' of ' + BEST[i], ...(NEW[i + 1] ? [NEW[i + 1]] : [])]);
+  });
+  rival.svg.addEventListener('pointerleave', () => { rival.tip.hidden = true; });
+})();
+</script>
+</body>
+</html>
