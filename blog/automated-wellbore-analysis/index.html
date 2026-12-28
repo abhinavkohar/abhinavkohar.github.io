@@ -23,7 +23,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%232446e0' d='M0 0h32v32H0z'/%3E%3Ccircle cx='16' cy='16' r='7.5' fill='%2316289a' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
 <link rel="preload" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/mona-sans@5.3.1/files/mona-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BlogPosting","headline":"Decide how wrong your AI can be","description":"Automated wellbore analysis with AI agents, in plain words: one chart on what a strict error limit costs, and a test to run on 100 old cases.","image":"https://abhinavkohar.github.io/blog/automated-wellbore-analysis/share.jpg","datePublished":"2026-12-24T19:54:33-06:00","dateModified":"2026-12-24T19:54:33-06:00","inLanguage":"en","mainEntityOfPage":"https://abhinavkohar.github.io/blog/automated-wellbore-analysis/","author":{"@type":"Person","@id":"https://abhinavkohar.github.io/#abhinav-kohar","name":"Abhinav Kohar","url":"https://abhinavkohar.github.io/","jobTitle":"Head of AI Platform","worksFor":{"@type":"Organization","name":"SLB"}},"keywords":["automated wellbore analysis","AI agents","well log interpretation","AI for oil and gas","AI evaluation","engineering leadership"]}
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"Decide how wrong your AI can be","description":"Automated wellbore analysis with AI agents, in plain words: one chart on what a strict error limit costs, and a test to run on 100 old cases.","image":"https://abhinavkohar.github.io/blog/automated-wellbore-analysis/share.jpg","datePublished":"2026-12-24T19:54:33-06:00","dateModified":"2026-12-27T21:26:35-06:00","inLanguage":"en","mainEntityOfPage":"https://abhinavkohar.github.io/blog/automated-wellbore-analysis/","author":{"@type":"Person","@id":"https://abhinavkohar.github.io/#abhinav-kohar","name":"Abhinav Kohar","url":"https://abhinavkohar.github.io/","jobTitle":"Head of AI Platform","worksFor":{"@type":"Organization","name":"SLB"}},"keywords":["automated wellbore analysis","AI agents","well log interpretation","AI for oil and gas","AI evaluation","engineering leadership"]}
 </script>
 <style>
 @font-face { font-family: "Mona Sans"; font-weight: 200 900; font-stretch: 75% 125%; font-display: swap; src: url(https://cdn.jsdelivr.net/npm/@fontsource-variable/mona-sans@5.3.1/files/mona-sans-latin-wdth-normal.woff2) format("woff2"); }
@@ -124,7 +124,7 @@ main { padding-bottom: 7rem; }
 </div>
 <p class="key"><span><i class="dot" style="background:#b9c5c1"></i>Answered at once</span><span><i class="dot" style="background:#dfe4fb;box-shadow:inset 0 0 0 1.5px #2446e0"></i>Slow if you halve the limit</span><span><i class="dot" style="background:#2446e0"></i>Slow path</span></p>
 <div class="plot"><svg role="img" aria-label="One hundred dots, one for each well, stacked by how far off the fast model is. Most sit between 2% and 8%. A line at 10% leaves 13 wells for the slow path. A line at 5% would leave 52."></svg><div class="tip" hidden></div></div>
-<figcaption>My example: I simulated these 100 wells with a fixed seed and picked the three hours. The application gives no error rates or times. You can drag the line.</figcaption>
+<figcaption>My example: I simulated these 100 wells with a fixed seed and picked the three hours. You can drag the line.</figcaption>
 </figure>
 <p>Cut the limit to 5% and 52 wells take the slow path, up from 13, because 5% sits in the middle of the crowd. About a week of work becomes four. You set that bill with the limit, so agree on it first with whoever pays for the mistakes and the hours.</p>
 </div>
@@ -155,7 +155,6 @@ main { padding-bottom: 7rem; }
 <h2>The application</h2>
 <div class="text">
 <p><a href="https://patents.google.com/patent/US20260080134A1/en">“Automated wellbore analysis”</a> is a pending US patent application that names five inventors. Schlumberger Technology Corporation, an SLB company, filed it in September 2025, and the patent office published it on March 19, 2026.</p>
-<p>It reports no measured results, such as error rates or hours saved.</p>
 <p>I work at SLB, which sells AI software to energy companies.</p>
 </div>
 </section>
