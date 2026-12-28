@@ -23,7 +23,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%232446e0' d='M0 0h32v32H0z'/%3E%3Ccircle cx='16' cy='16' r='7.5' fill='%2316289a' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
 <link rel="preload" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/mona-sans@5.3.1/files/mona-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BlogPosting","headline":"A language model for machines","description":"A time series foundation model flagged a pump failure 90 minutes early. Five interactive charts on how it works and how to test one before you buy.","image":"https://abhinavkohar.github.io/blog/time-series-foundation-model/share.jpg","datePublished":"2026-12-24T19:33:59-06:00","dateModified":"2026-12-24T19:33:59-06:00","inLanguage":"en","mainEntityOfPage":"https://abhinavkohar.github.io/blog/time-series-foundation-model/","author":{"@type":"Person","@id":"https://abhinavkohar.github.io/#abhinav-kohar","name":"Abhinav Kohar","url":"https://abhinavkohar.github.io/","jobTitle":"Head of AI Platform","worksFor":{"@type":"Organization","name":"SLB"}},"keywords":["time series foundation models","predictive maintenance","AI research","industrial AI","asset performance management","transfer learning"]}
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"A language model for machines","description":"A time series foundation model flagged a pump failure 90 minutes early. Five interactive charts on how it works and how to test one before you buy.","image":"https://abhinavkohar.github.io/blog/time-series-foundation-model/share.jpg","datePublished":"2026-12-24T19:33:59-06:00","dateModified":"2026-12-27T21:26:35-06:00","inLanguage":"en","mainEntityOfPage":"https://abhinavkohar.github.io/blog/time-series-foundation-model/","author":{"@type":"Person","@id":"https://abhinavkohar.github.io/#abhinav-kohar","name":"Abhinav Kohar","url":"https://abhinavkohar.github.io/","jobTitle":"Head of AI Platform","worksFor":{"@type":"Organization","name":"SLB"}},"keywords":["time series foundation models","predictive maintenance","AI research","industrial AI","asset performance management","transfer learning"]}
 </script>
 <style>
 @font-face { font-family: "Mona Sans"; font-weight: 200 900; font-stretch: 75% 125%; font-display: swap; src: url(https://cdn.jsdelivr.net/npm/@fontsource-variable/mona-sans@5.3.1/files/mona-sans-latin-wdth-normal.woff2) format("woff2"); }
@@ -126,7 +126,7 @@ main { padding-bottom: 7rem; }
 <div class="plot"><svg role="img" aria-label="Two bars, one starting 90 minutes before the pump stops and one starting 20 minutes before. Each lasts as long as your crew needs, and the second runs past the stop."></svg></div>
 <figcaption>Both warnings come from our paper. The 45 minutes is my example. You can drag the bars too.</figcaption>
 </figure>
-<p>Each hour down puts off $2,500 to $3,800 in sales at a typical onshore well, with oil at $75. Before you shop for AI, time your crew’s last response. If they need two hours, our model is too late as well. It holds no record either: in 2020, a team that trained a model on two years of one pump’s data <a href="https://onepetro.org/OTCONF/proceedings-abstract/20OTC/1-20OTC/D011S013R006/107790">caught three gas locks about five hours ahead</a>, on average.</p>
+<p>Each hour down puts off $2,500 to $3,800 in sales at a typical onshore well, with oil at $75. Before you shop for AI, time your crew’s last response. If they need two hours, our model is too late as well. In 2020, a team that trained a model on two years of one pump’s data <a href="https://onepetro.org/OTCONF/proceedings-abstract/20OTC/1-20OTC/D011S013R006/107790">caught three gas locks about five hours ahead</a>, on average.</p>
 </div>
 </section>
 
@@ -170,7 +170,7 @@ main { padding-bottom: 7rem; }
 <h2>The proof</h2>
 <div class="text">
 <h3 class="claim">Ask for 20 breakdowns</h3>
-<p>Our model caught one breakdown out of one. A model that misses half of all breakdowns would pass that test half the time, so treat our result as a start.</p>
+<p>Our model caught one breakdown out of one. A model that misses half of all breakdowns would pass that test half the time.</p>
 <figure class="chart" id="proof">
 <p class="now" aria-live="polite"></p>
 <div class="set">
@@ -200,14 +200,14 @@ main { padding-bottom: 7rem; }
 <div class="plot"><svg role="img" aria-label="A 30-day calendar with one dot for each alarm. Two of the 52 alarms are real breakdowns."></svg></div>
 <figcaption>An example month. Assumes a pump breaks down every two years and the model catches each breakdown.</figcaption>
 </figure>
-<p>Ask any vendor how many false alarms to expect from each pump each month. Our paper can’t tell you, because we tested one pump.</p>
+<p>Ask any vendor how many false alarms to expect from each pump each month.</p>
 </div>
 </section>
 
 <section>
 <h2>The paper</h2>
 <div class="text">
-<p><a href="https://doi.org/10.2118/229309-MS">The paper</a> covers one pump and one breakdown, replayed after the event. Pradeep Shetty is its first author. We presented it in November 2025 at ADIPEC, an energy conference in Abu Dhabi that picks papers from their abstracts, so it has not been through peer review.</p>
+<p><a href="https://doi.org/10.2118/229309-MS">The paper</a> was presented in November 2025 at ADIPEC, an energy conference in Abu Dhabi. Pradeep Shetty is its first author.</p>
 <p>I work at SLB, which <a href="https://www.slb.com/products-and-services/innovating-in-oil-and-gas/completions/artificial-lift/electrical-submersible-pumps">sells pumps like this one</a> and watches them for customers.</p>
 </div>
 </section>
